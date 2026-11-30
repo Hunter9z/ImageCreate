@@ -1,0 +1,3778 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xưởng Ảnh Krea 2 — Localhost</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --card: #1d212d;
+      --border: #2a3040;
+      --text: #e6e9f2;
+      --muted: #9aa3b8;
+      --accent: #6c8cff;
+      --accent-hover: #839eff;
+      --anime: #3b82f6;
+      --mecha: #a855f7;
+      --thuymac: #64748b;
+      --kiemtroi: #f59e0b;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--err); }
+    .dot.ok { background: var(--ok); }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 275px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 20px;
+      width: 100%;
+      align-items: start;
+    }
+    .app-shell > div { min-width: 0; }
+    .layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      width: 100%;
+    }
+    .layout > main { min-width: 0; }
+    @media (max-width: 1180px) {
+      .app-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sys-bars {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--muted);
+    }
+    .sys-meter { display: inline-flex; align-items: center; gap: 6px; }
+    .sys-track {
+      display: inline-block;
+      width: 78px;
+      height: 10px;
+      background: #0b0d13;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .sys-fill { display: block; height: 100%; width: 0%; border-radius: 999px; transition: width 0.3s; }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #0f1117;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 0.25s;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      height: fit-content;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: both; min-height: 90px; min-width: 100%; max-width: 90vw; line-height: 1.45; position: relative; z-index: 10; }
+
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .toggle-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary {
+      width: 100%;
+      padding: 11px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-size: 14px;
+    }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+    .jobs-box { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .job-item {
+      padding: 9px 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .job-status { font-weight: 600; }
+    .job-status.running { color: #facc15; }
+    .job-status.queued { color: var(--muted); }
+    .job-status.done { color: var(--ok); }
+    .job-status.error, .job-status.cancelled { color: var(--err); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img-wrap {
+      position: relative;
+      background: #090b10;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .style-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(15, 17, 23, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .style-anime_phim { background: rgba(59, 130, 246, 0.88); }
+    .style-mecha { background: rgba(168, 85, 247, 0.88); }
+    .style-thuy_mac { background: rgba(100, 116, 139, 0.9); }
+    .style-kiem_troi { background: rgba(245, 158, 11, 0.9); color: #111; }
+    .style-niji_sweet { background: rgba(236, 72, 153, 0.88); }
+    .style-anime_in_real { background: rgba(14, 165, 233, 0.88); }
+    .style-horror { background: rgba(127, 29, 29, 0.92); color: #fecaca; }
+
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .prompt-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #d6dcf0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .prompt-box.hidden { display: none; }
+    .style-h3_image { background: rgba(16, 185, 129, 0.9); color: #052e16; }
+    .style-rmbg { background: rgba(236, 72, 153, 0.9); color: #fff; }
+    .checker-bg {
+      background-color: #1a1d26;
+      background-image: linear-gradient(45deg, #252a38 25%, transparent 25%),
+        linear-gradient(-45deg, #252a38 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #252a38 75%),
+        linear-gradient(-45deg, transparent 75%, #252a38 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .ref-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ref-thumb {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .ref-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ref-thumb .ref-tag {
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      right: 2px;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(15, 17, 23, 0.85);
+      color: #4ade80;
+      border-radius: 4px;
+      padding: 1px 2px;
+    }
+    .ref-thumb .ref-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.9);
+      color: #fff;
+      font-size: 11px;
+      line-height: 16px;
+      text-align: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .ref-add {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ref-add:hover { border-color: var(--accent); color: var(--text); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      max-width: 1100px;
+      max-height: 92vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-inner img { max-height: calc(68vh / var(--ui-zoom, 1)); max-width: 100%; width: auto; height: auto; display: block; user-select: none; }
+    .modal-img-wrap {
+      position: relative;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .modal-canvas-box {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+    #maskCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .inpaint-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 12px;
+    }
+    .inpaint-bar.open { display: flex; }
+    .loupe {
+      position: fixed;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(0,0,0,0.4);
+      pointer-events: none;
+      background-repeat: no-repeat;
+      display: none;
+      z-index: 70;
+    }
+    .modal-foot { padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .compare-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      background: #000;
+      cursor: ew-resize;
+      user-select: none;
+      line-height: 0;
+    }
+    .compare-wrap img {
+      max-height: calc(68vh / var(--ui-zoom, 1));
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    .compare-after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      clip-path: inset(0 0 0 50%);
+    }
+    .compare-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(0,0,0,0.8);
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 17, 23, 0.9);
+      border: 1px solid #fff;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .compare-tag {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(15, 17, 23, 0.82);
+      color: #fff;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <div class="brand">🎨 Xưởng Ảnh Krea 2</div>
+      <div class="tabs" id="workspaceTabs">
+        <button type="button" class="tab active" data-ws="create">🎨 Xưởng tạo ảnh</button>
+        <button type="button" class="tab" data-ws="edit">✏️ Xưởng Edit / Chỉnh sửa</button>
+        <button type="button" class="tab" data-ws="rmbg">✂️ Xưởng Tách nền (RMBG)</button>
+        <button type="button" class="tab" data-ws="settings">⚙️ Cài đặt &amp; Model</button>
+        <a href="https://www.youtube.com/@U30HocAI" target="_blank" rel="noopener noreferrer" title="YouTube: U30 Học AI" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.45); color:#ef4444; text-decoration:none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/tuan.mach.9" target="_blank" rel="noopener noreferrer" title="Facebook: Tuấn Mạch" style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:rgba(59,130,246,0.14); border:1px solid rgba(59,130,246,0.45); color:#3b82f6; text-decoration:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div class="sys-bars" id="sysStatsBar" title="Tài nguyên hệ thống">
+        <span class="sys-meter">CPU <span class="sys-track"><span class="sys-fill" id="cpuFill" style="background:linear-gradient(90deg,#06b6d4,#3b82f6);"></span></span> <b id="cpuText" style="color:#38bdf8;">0%</b></span>
+        <span class="sys-meter">RAM <span class="sys-track"><span class="sys-fill" id="ramFill" style="background:linear-gradient(90deg,#a855f7,#ec4899);"></span></span> <b id="ramText" style="color:#e879f9;">0/0G</b></span>
+        <span class="sys-meter">VRAM <span class="sys-track"><span class="sys-fill" id="vramFill" style="background:linear-gradient(90deg,#22c55e,#eab308);"></span></span> <b id="vramText" style="color:#4ade80;">0/0G</b></span>
+      </div>
+      <div class="status-pill" style="gap:4px; padding:3px 6px;">
+        <button type="button" class="btn sm" id="zoomOutBtn" title="Thu nhỏ giao diện" style="padding:2px 8px;">−</button>
+        <span id="zoomLabel" style="min-width:42px; text-align:center; font-weight:600; color:var(--text);">100%</span>
+        <button type="button" class="btn sm" id="zoomInBtn" title="Phóng to giao diện" style="padding:2px 8px;">+</button>
+        <button type="button" class="btn sm" id="zoomResetBtn" title="Mặc định 100%" style="padding:2px 7px;">100%</button>
+      </div>
+      <div class="status-pill">
+        <span id="comfyDot" class="dot"></span>
+        <span id="comfyStatus">Đang kiểm tra ComfyUI...</span>
+      </div>
+      <button type="button" class="btn sm" id="restartAppBtn" title="Khởi động lại riêng Web App (giữ nguyên ComfyUI cổng 8188)" style="border-color:#38bdf8; color:#7dd3fc;">🔄 Restart App</button>
+      <button type="button" class="btn sm" id="shutdownAppBtn" title="Tắt cả Web App (8788) và ComfyUI (8188)" style="border-color:var(--err); color:var(--err);">🛑 Tắt App</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="panel" id="taskSidebar" style="position:sticky; top:70px; max-height:calc(100vh / var(--ui-zoom, 1) - 90px); overflow-y:auto;">
+      <div style="font-size:14px; font-weight:700; margin-bottom:10px;">📋 Danh sách Task</div>
+      <div class="jobs-box" id="jobsBox" style="margin-top:0;">
+        <div style="font-size:12px; color:var(--muted);">Chưa có task nào.</div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="layout" id="wsCreate">
+    <aside class="panel">
+      <div class="field">
+        <label>Style</label>
+        <select id="style"></select>
+      </div>
+
+      <div class="field">
+        <label>Tỉ lệ ảnh</label>
+        <select id="aspectRatio"></select>
+      </div>
+
+      <label class="toggle-row">
+        <span>Nhờ AI viết prompt từ ý tưởng</span>
+        <input type="checkbox" id="useAiPrompt" />
+      </label>
+
+      <label class="toggle-row">
+        <span>📷 Image to Prompt (tải ảnh để lấy prompt)</span>
+        <input type="checkbox" id="useImg2Prompt" />
+      </label>
+
+      <div id="img2PromptWrap" style="display:none; margin-bottom:12px; background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px;">
+        <div class="row" style="gap:8px; align-items:center;">
+          <input type="file" id="img2PromptFile" accept="image/*" style="display:none;" />
+          <button type="button" class="btn sm" id="img2PromptPickBtn" style="flex:0 0 auto;">📁 Chọn ảnh</button>
+          <span id="img2PromptName" style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;">Chưa chọn ảnh</span>
+        </div>
+        <img id="img2PromptPreview" src="" alt="" style="display:none; max-width:100%; max-height:160px; border-radius:8px; margin-top:8px; object-fit:contain;" />
+        <button type="button" class="btn sm" id="runImg2PromptBtn" style="width:100%; margin-top:8px; border-color:#38bdf8; color:#7dd3fc;">✨ Phân tích ảnh thành Prompt</button>
+      </div>
+
+      <div class="field" id="ideaWrap" style="display:none; position:relative;">
+        <label>Ý tưởng cho AI (gõ <b>@</b> để chèn nhanh bố cục mẫu, vd: @đường dẫn)</label>
+        <textarea id="idea" placeholder="Ví dụ: cô gái mặc áo khoác dài đứng trên sân ga đêm mưa @đường dẫn..."></textarea>
+      </div>
+
+      <div class="field" id="manualWrap" style="position:relative;">
+        <label>Prompt tự viết / Prompt bổ sung (gõ <b>@</b> để chèn nhanh bố cục mẫu)</label>
+        <textarea id="manualPrompt" placeholder="Nhập prompt đầy đủ (hoặc gõ @đường dẫn, @tam giác, @mecha hộ vệ...)"></textarea>
+        <div id="createAtMenu" style="display:none; position:absolute; left:0; right:0; top:100%; margin-top:4px; background:var(--panel); border:1px solid var(--accent); border-radius:9px; padding:4px; z-index:40; box-shadow:0 10px 25px rgba(0,0,0,0.5); max-height:220px; overflow-y:auto;"></div>
+      </div>
+
+      <div id="extraPromptsContainer"></div>
+      <div class="field">
+        <button type="button" class="btn sm" id="addPromptBtn" style="width:100%;">+ Thêm ô nhập prompt nữa (chạy nhiều prompt)</button>
+      </div>
+
+      <label class="toggle-row" style="display:none;">
+        <span>Tăng nét x1.5 (Krea 2)</span>
+        <input type="checkbox" id="upscale" checked />
+      </label>
+
+      <label class="toggle-row" style="display:none;">
+        <span>Upscale 4K (RelayVSR x2)</span>
+        <input type="checkbox" id="upscale4k" />
+      </label>
+
+      <label class="toggle-row" id="noFlowersWrap" style="display:none;">
+        <span>Không ép hoa ở tiền cảnh (Anime Mix)</span>
+        <input type="checkbox" id="noFlowers" checked />
+      </label>
+
+      <label class="toggle-row" id="h3PeWrap" style="display:none;">
+        <span>Bật tăng cường prompt (PE — Qwen3.5 9B)</span>
+        <input type="checkbox" id="enablePe" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Dùng ảnh tham chiếu</span>
+        <input type="checkbox" id="useRef" />
+      </label>
+
+      <div class="field" style="margin-top:-4px;">
+        <button type="button" class="btn sm" id="openSketchBtn" style="width:100%; border-color:#38bdf8; color:#7dd3fc;">🎨 Vẽ phác thảo bố cục</button>
+      </div>
+
+      <div id="refOptions" style="display:none; margin-bottom:12px;">
+        <div class="field">
+          <label>Ảnh tham chiếu (bấm + để thêm, bấm ảnh để chèn &lt;Picture n&gt; nếu dùng H3)</label>
+          <div class="ref-strip" id="createRefStrip"></div>
+          <input type="file" id="refFile" accept="image/*" multiple style="display:none;" />
+        </div>
+        <label class="toggle-row">
+          <span>Chỉ lấy nhân vật (tắt = toàn bối cảnh)</span>
+          <input type="checkbox" id="onlyCharacter" checked />
+        </label>
+        <div class="field">
+          <label>Denoise toàn bối cảnh (0.1 – 1.0)</label>
+          <input type="number" id="denoise" min="0.1" max="1.0" step="0.05" value="0.75" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Seed</label>
+        <div class="row">
+          <input type="number" id="seed" value="12345" />
+          <button type="button" class="btn" id="randSeedBtn" style="flex:0 0 auto;">Ngẫu nhiên</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary" id="generateBtn">Tạo ảnh</button>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-size:13px; font-weight:700;">⚡ Tạo hàng loạt (Batch)</div>
+          <button type="button" class="btn sm" id="toggleBatchBtn" style="flex:0 0 auto; padding:3px 10px;">Rút gọn</button>
+        </div>
+        <div id="batchBody">
+          <div class="field">
+            <label>Chế độ</label>
+            <select id="batchMode">
+              <option value="theme">Theo chủ đề</option>
+              <option value="random">Ngẫu nhiên hoàn toàn</option>
+            </select>
+          </div>
+          <div class="field" id="batchThemeWrap">
+            <label>Chủ đề (ví dụ: phố cổ đêm mưa, surreal liminal tôn giáo...)</label>
+            <input type="text" id="batchTheme" placeholder="Nhập chủ đề chung..." />
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Số lượng (1–40)</label>
+            <input type="number" id="batchCount" min="1" max="40" value="4" />
+          </div>
+          <button type="button" class="btn" id="batchBtn" style="width:100%; border-color:var(--accent);">Tạo hàng loạt</button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="toolbar">
+        <div class="tabs" id="filterTabs">
+          <button class="tab active" data-style="all">Tất cả</button>
+        </div>
+        <button class="btn sm" id="toggleAllPromptsBtn">Hiện tất cả prompt</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </main>
+  </div>
+
+  <!-- Workspace 2: Xưởng Edit / Chỉnh sửa (H3 Image) -->
+  <div class="layout" id="wsEdit" style="display:none;">
+    <aside class="panel">
+      <div style="font-size:15px; font-weight:700; margin-bottom:12px;">✏️ Xưởng Edit — H3 Image</div>
+
+      <div class="field">
+        <label>Ảnh gốc & ảnh tham chiếu (bấm vào ảnh để chèn thẻ &lt;Picture n&gt;)</label>
+        <div class="ref-strip" id="h3RefStrip"></div>
+        <input type="file" id="h3RefInput" accept="image/*" multiple style="display:none;" />
+      </div>
+
+      <div class="field" style="position:relative;">
+        <label>Lệnh sửa ảnh (gõ <b>@</b> để tag &lt;Picture 1&gt;, &lt;Picture 2&gt;...)</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+          <button type="button" class="btn sm h3-preset-btn" data-preset="charsheet" style="border-color:#10b981; color:#34d399;">🧩 Character Sheet (4 góc)</button>
+          <button type="button" class="btn sm h3-preset-btn" data-preset="swap_outfit">👔 Thay trang phục (Pic 2)</button>
+          <button type="button" class="btn sm h3-preset-btn" data-preset="bg">✂️ Tách nền</button>
+          <button type="button" class="btn sm h3-preset-btn" data-preset="outfit">👗 Chỉ giữ trang phục</button>
+          <button type="button" class="btn sm h3-preset-btn" data-preset="hand">🖐️ Sửa bàn tay</button>
+        </div>
+        <textarea id="h3EditPrompt" style="min-height:110px;" placeholder="Ví dụ: thay giày cô gái trong ảnh <Picture 1> thành <Picture 2> (gõ @ để chọn ảnh)"></textarea>
+        <div id="atMentionMenu" style="display:none; position:absolute; left:0; right:0; top:100%; margin-top:4px; background:var(--panel); border:1px solid var(--accent); border-radius:9px; padding:4px; z-index:40; box-shadow:0 10px 25px rgba(0,0,0,0.5); max-height:200px; overflow-y:auto;"></div>
+      </div>
+
+      <label class="toggle-row">
+        <span>Bật tăng cường prompt (PE — Qwen3.5 9B)</span>
+        <input type="checkbox" id="editEnablePe" />
+      </label>
+
+      <label class="toggle-row" title="Chỉ bật khi cần giữ nguyên tuyệt đối nền/trang phục cũ (như thay đồ hoặc sửa tay); tắt khi đổi tóc/kiểu dáng để tránh lem màu">
+        <span>Cưỡng chế nhất quán (EditComposite)</span>
+        <input type="checkbox" id="editForceConsistency" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Upscale 4K (RelayVSR x2)</span>
+        <input type="checkbox" id="editUpscale4k" />
+      </label>
+
+      <div class="field">
+        <label>Chế độ Seed khi sửa</label>
+        <div class="row">
+          <select id="editSeedMode">
+            <option value="old">Giữ seed cũ</option>
+            <option value="new">Tạo theo seed mới (ngẫu nhiên)</option>
+          </select>
+          <button type="button" class="btn sm" id="editRandSeedBtn" style="flex:0 0 auto;">Random</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Seed</label>
+        <input type="number" id="editSeed" value="12345" />
+      </div>
+      <button type="button" class="btn primary" id="runEditBtn">Chạy sửa ảnh H3 (theo seed cũ)</button>
+    </aside>
+
+    <main style="display:flex; flex-direction:column; gap:16px;">
+      <div class="panel" style="padding:14px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <span style="font-size:13px; font-weight:600; color:var(--muted);" id="editViewTitle">Ảnh gốc (&lt;Picture 1&gt;)</span>
+          <span id="editImgInfo" style="font-size:12px; color:var(--muted);">Chưa chọn ảnh</span>
+        </div>
+        <div class="modal-img-wrap" style="min-height:420px; border-radius:10px; border:1px solid var(--border);">
+          <div class="modal-canvas-box" id="editCanvasBox" style="display:none; max-width:100%;">
+            <img id="editImg" src="" alt="" style="max-height:calc(68vh / var(--ui-zoom, 1)); max-width:100%; width:auto; height:auto; display:block; user-select:none;" />
+          </div>
+          <div class="compare-wrap" id="editCompareWrap" style="display:none;">
+            <img id="editBeforeImg" src="" alt="Trước khi edit" />
+            <img id="editAfterImg" class="compare-after" src="" alt="Sau khi edit" />
+            <span class="compare-tag" style="left:12px;">Trước khi edit</span>
+            <span class="compare-tag" style="right:12px; background:rgba(16,185,129,0.9); color:#052e16;">Sau khi edit (H3)</span>
+            <div class="compare-line" id="editCompareLine"></div>
+            <div class="compare-handle" id="editCompareHandle">◀ Kéo so sánh ▶</div>
+          </div>
+          <div id="editEmptyHint" style="color:var(--muted); font-size:13px; padding:40px; text-align:center;">
+            Hãy bấm <b>✏️ Edit / Sửa ảnh</b> từ bất kỳ ảnh nào ở Xưởng tạo ảnh, hoặc bấm ô <b>+</b> ở cột trái để tải ảnh lên.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="editResultPanel" style="display:none; padding:14px;">
+        <div class="row" style="justify-content:space-between;">
+          <span style="font-size:13px; font-weight:700;">✅ Đã sửa xong — Kéo chuột ngang trên ảnh để so sánh Trước / Sau</span>
+          <button type="button" class="btn sm" id="editUseResultBtn" style="flex:0 0 auto;">Dùng ảnh sau edit làm &lt;Picture 1&gt;</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:10px;">🖼️ Ảnh đã chỉnh sửa (Xưởng Edit)</div>
+        <div class="gallery" id="editGallery"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Workspace 3: Xưởng Tách nền (ComfyUI-RMBG) -->
+  <div class="layout" id="wsRmbg" style="display:none;">
+    <aside class="panel">
+      <div style="font-size:15px; font-weight:700; margin-bottom:12px;">✂️ Xưởng Tách nền (RMBG)</div>
+
+      <div class="field">
+        <label>Tải ảnh cần tách nền từ máy (hoặc gửi từ gallery)</label>
+        <input type="file" id="rmbgUploadFile" accept="image/*" />
+      </div>
+
+      <div class="field">
+        <label>Chế độ tách</label>
+        <select id="rmbgMode">
+          <option value="rmbg">Tách nền chủ thể (RMBG)</option>
+          <option value="clothes">Tách trang phục (Clothes Segment)</option>
+        </select>
+      </div>
+
+      <div class="field" id="rmbgModelWrap">
+        <label>Model RMBG</label>
+        <select id="rmbgModel">
+          <option value="RMBG-2.0">RMBG-2.0 (khuyên dùng)</option>
+          <option value="INSPYRENET">INSPYRENET</option>
+          <option value="BEN">BEN</option>
+          <option value="BEN2">BEN2</option>
+        </select>
+      </div>
+
+      <div class="field" id="rmbgClothWrap" style="display:none;">
+        <label>Chọn phần trang phục giữ lại</label>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:12px;">
+          <label><input type="checkbox" class="cloth-cls" value="Upper-clothes" checked /> Áo trên</label>
+          <label><input type="checkbox" class="cloth-cls" value="Dress" checked /> Váy liền</label>
+          <label><input type="checkbox" class="cloth-cls" value="Skirt" checked /> Chân váy</label>
+          <label><input type="checkbox" class="cloth-cls" value="Pants" checked /> Quần</label>
+          <label><input type="checkbox" class="cloth-cls" value="Belt" checked /> Thắt lưng</label>
+          <label><input type="checkbox" class="cloth-cls" value="Hat" /> Mũ/Nón</label>
+          <label><input type="checkbox" class="cloth-cls" value="Scarf" /> Khăn</label>
+          <label><input type="checkbox" class="cloth-cls" value="Bag" /> Túi</label>
+          <label><input type="checkbox" class="cloth-cls" value="Left-shoe" /> Giày trái</label>
+          <label><input type="checkbox" class="cloth-cls" value="Right-shoe" /> Giày phải</label>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Nền đầu ra</label>
+          <select id="rmbgBgType">
+            <option value="Alpha">Trong suốt (PNG Alpha)</option>
+            <option value="Color">Màu nền tùy chọn</option>
+          </select>
+        </div>
+        <div class="field" id="rmbgColorWrap" style="margin-bottom:0; display:none;">
+          <label>Mã màu nền</label>
+          <input type="color" id="rmbgBgColor" value="#ffffff" style="height:36px; padding:2px;" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Độ phân giải xử lý</label>
+          <select id="rmbgRes">
+            <option value="1024">1024 px</option>
+            <option value="1536">1536 px</option>
+            <option value="2048">2048 px</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Độ nhạy (0.1–1.0)</label>
+          <input type="number" id="rmbgSens" min="0.1" max="1.0" step="0.05" value="1.0" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Làm mượt viền</label>
+          <input type="number" id="rmbgBlur" min="0" max="32" value="0" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Co/giãn viền</label>
+          <input type="number" id="rmbgOffset" min="-32" max="32" value="0" />
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <span>Làm sạch viền tóc (Refine Foreground)</span>
+        <input type="checkbox" id="rmbgRefine" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Đảo ngược vùng chọn (Invert)</span>
+        <input type="checkbox" id="rmbgInvert" />
+      </label>
+
+      <button type="button" class="btn primary" id="runRmbgBtn">✂️ Tách nền ngay</button>
+    </aside>
+
+    <main style="display:flex; flex-direction:column; gap:16px;">
+      <div class="panel" style="padding:14px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <span style="font-size:13px; font-weight:600; color:var(--muted);" id="rmbgViewTitle">Xem trước tách nền</span>
+          <span id="rmbgImgInfo" style="font-size:12px; color:var(--muted);">Chưa chọn ảnh</span>
+        </div>
+        <div class="modal-img-wrap checker-bg" style="min-height:420px; border-radius:10px; border:1px solid var(--border);">
+          <div class="modal-canvas-box" id="rmbgCanvasBox" style="display:none; max-width:100%;">
+            <img id="rmbgSrcImg" src="" alt="" style="max-height:calc(68vh / var(--ui-zoom, 1)); max-width:100%; width:auto; height:auto; display:block;" />
+          </div>
+          <div class="compare-wrap checker-bg" id="rmbgCompareWrap" style="display:none;">
+            <img id="rmbgBeforeImg" src="" alt="Trước" />
+            <img id="rmbgAfterImg" class="compare-after" src="" alt="Sau tách nền" />
+            <span class="compare-tag" style="left:12px;">Ảnh gốc</span>
+            <span class="compare-tag" style="right:12px; background:rgba(236,72,153,0.9); color:#fff;">Đã tách nền</span>
+            <div class="compare-line" id="rmbgCompareLine"></div>
+            <div class="compare-handle" id="rmbgCompareHandle">◀ Kéo so sánh ▶</div>
+          </div>
+          <div id="rmbgEmptyHint" style="color:var(--muted); font-size:13px; padding:40px; text-align:center;">
+            Tải ảnh lên ở cột trái hoặc bấm <b>✂️ Tách nền</b> từ bất kỳ ảnh nào ở Xưởng tạo ảnh.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:10px;">🖼️ Kết quả đã tách nền</div>
+        <div class="gallery" id="rmbgGallery"></div>
+      </div>
+    </main>
+  </div>
+    </div>
+  </div>
+
+  <div class="layout" id="wsSettings" style="display:none; grid-template-columns:1fr; max-width:1360px; margin:0 auto;">
+    <main style="display:flex; flex-direction:column; gap:18px;">
+      <div class="row" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div>
+          <div style="font-size:16px; font-weight:800;">⚙️ Cài đặt — Chi tiết Model &amp; LoRA theo Style</div>
+          <div id="settingsSummary" style="font-size:12px; color:var(--muted); margin-top:4px;">Đang kiểm tra thư mục model...</div>
+        </div>
+        <div class="row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" class="btn sm" id="openModelsRootBtn">📁 Mở thư mục Models</button>
+          <button type="button" class="btn sm" id="refreshModelsBtn" style="border-color:var(--accent);">🔄 Kiểm tra lại</button>
+        </div>
+      </div>
+
+      <div style="background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div style="font-size:14px; font-weight:700; margin-bottom:10px;">🧠 Các Model Lớn (UNET / CLIP / VAE / Upscaler / Detector)</div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:12px;">
+            <thead>
+              <tr style="text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">
+                <th style="padding:8px 6px;">Model</th>
+                <th style="padding:8px 6px;">Loại</th>
+                <th style="padding:8px 6px;">Dùng cho</th>
+                <th style="padding:8px 6px;">Dung lượng</th>
+                <th style="padding:8px 6px;">Trạng thái</th>
+                <th style="padding:8px 6px;">Liên kết</th>
+              </tr>
+            </thead>
+            <tbody id="baseModelsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px;">
+        <div style="font-size:14px; font-weight:700; margin-bottom:10px;">🎨 Chi tiết LoRA cho từng Style</div>
+        <div id="styleLorasContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:12px;"></div>
+      </div>
+    </main>
+  </div>
+
+  <button type="button" id="donateFloatBtn" title="Ủng hộ tác giả" style="position:fixed; right:16px; bottom:16px; z-index:45; padding:8px 14px; border-radius:999px; border:1px solid rgba(245,158,11,0.6); background:rgba(15,17,23,0.92); color:#fbbf24; font-weight:700; font-size:12px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,0.45); backdrop-filter:blur(6px);">☕ Donate</button>
+
+  <div class="modal" id="donateModal">
+    <div class="modal-inner" style="max-width:380px; padding:18px; gap:12px; text-align:center;">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <span style="font-size:14px; font-weight:800; color:#fbbf24;">☕ Ủng hộ tác giả (Donate)</span>
+        <button type="button" class="btn sm" id="donateCloseBtn" style="flex:0 0 auto;">Đóng</button>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:8px; display:flex; justify-content:center;">
+        <img src="/images/donate_qr.jpg" alt="TPBank VietQR - MACH TUAN" style="max-width:100%; max-height:340px; border-radius:8px; display:block;" />
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:13px; display:flex; flex-direction:column; gap:6px;">
+        <div>Ngân hàng: <b>TPBank</b></div>
+        <div>Chủ tài khoản: <b>MACH TUAN</b></div>
+        <div class="row" style="justify-content:center; align-items:center; gap:8px;">
+          <span>STK: <b id="donateStkText" style="color:#38bdf8; font-size:14px;">00451027304</b></span>
+          <button type="button" class="btn sm" id="copyDonateStkBtn" style="flex:0 0 auto; border-color:#38bdf8; color:#7dd3fc;">📋 Copy STK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="upscale4kModal">
+    <div class="modal-inner" style="max-width:420px; padding:18px; gap:12px;">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <span style="font-size:14px; font-weight:800; color:#4ade80;">⚡ Chọn bộ Upscale 4K</span>
+        <button type="button" class="btn sm" id="u4kCloseBtn" style="flex:0 0 auto;">Đóng</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn" id="u4kSeedvr2Btn" style="text-align:left; padding:12px 14px; border-color:#38bdf8; background:rgba(56,189,248,0.10);">
+          <div style="font-weight:800; color:#7dd3fc;">✨ SeedVR2 4K (Khuyên dùng — 7B Sharp)</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;">Tái tạo chi tiết sắc nét, da &amp; vật liệu chân thực hơn (~2160px cạnh ngắn).</div>
+        </button>
+        <button type="button" class="btn" id="u4kRelayBtn" style="text-align:left; padding:12px 14px; border-color:#22c55e; background:rgba(34,197,94,0.10);">
+          <div style="font-weight:800; color:#4ade80;">⚡ RelayVSR x2 (Nhanh, nhẹ)</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;">Phóng to nhanh gấp đôi kích thước gốc, giữ sát pixel ban đầu.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <div class="modal-img-wrap" id="modalImgWrap">
+        <div class="modal-canvas-box">
+          <img id="modalImg" src="" alt="" />
+          <canvas id="maskCanvas"></canvas>
+        </div>
+      </div>
+      <div class="loupe" id="loupeLens"></div>
+      <div class="modal-foot">
+        <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
+          <div id="modalMeta" style="font-size:12px; color:var(--muted);"></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; width:100%;">
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; background:var(--card); border:1px solid var(--border); border-radius:7px; padding:4px 8px; cursor:pointer;">
+              <input type="checkbox" id="loupeEnable" checked style="width:14px; height:14px; accent-color:var(--accent);" />
+              <span>Soi ảnh</span>
+            </label>
+            <select id="loupeZoom" title="Mức phóng to khi soi (hoặc cuộn chuột)" style="width:auto; padding:5px 8px; font-size:12px;">
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="2.5" selected>2.5x</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+              <option value="5">5x</option>
+              <option value="6">6x</option>
+            </select>
+            <button class="btn sm" id="modalRegenBtn" title="Tạo lại với seed khác, giữ nguyên prompt và style">🔄 Tạo lại</button>
+            <button class="btn sm" id="modalRefineFaceBtn" style="border-color:#a855f7; color:#d8b4fe;" title="Tự động nhận diện và vẽ lại khuôn mặt sắc nét">✨ Sửa mặt</button>
+            <button class="btn sm" id="modalUpscale4kBtn" style="border-color:#22c55e; color:#4ade80;" title="Upscale ảnh này lên 4K bằng RelayVSR x2">⚡ 4K</button>
+            <button class="btn sm" id="modalCompareBtn" style="display:none; border-color:#38bdf8; color:#38bdf8;">⚖️ So sánh 2K / 4K</button>
+            <button class="btn sm" id="modalGoEditBtn" style="border-color:#f59e0b; color:#fbbf24;">✏️ Edit / Sửa ảnh</button>
+            <button class="btn sm" id="modalGoRmbgBtn" style="border-color:#ec4899; color:#f472b6;">✂️ Tách nền</button>
+            <button class="btn sm" id="modalCharSheetBtn" style="border-color:#10b981; color:#34d399;" title="Dùng H3 Image tạo Character Sheet đa góc nhìn từ ảnh này">🧩 Character Sheet (H3)</button>
+            <button class="btn sm" id="modalOpenFolderBtn" title="Mở thư mục chứa ảnh">📁 Thư mục</button>
+            <button class="btn sm" id="modalDeleteBtn" style="border-color:var(--err); color:var(--err);" title="Xóa ảnh">🗑️ Xóa</button>
+            <select id="modalReuseStyle" style="width:auto; padding:5px 8px; font-size:12px;"></select>
+            <button class="btn sm" id="modalReuseBtn" style="background:var(--accent); border-color:var(--accent); color:#fff;">Dùng prompt cho style này</button>
+            <button class="btn sm" id="modalTogglePrompt">Hiện prompt</button>
+            <button class="btn sm" id="modalCopyPrompt">Copy prompt</button>
+            <button class="btn sm" id="modalClose">Đóng</button>
+          </div>
+        </div>
+        <div class="inpaint-bar" id="inpaintBar">
+          <span>Cỡ cọ:</span>
+          <input type="range" id="brushSize" min="10" max="120" value="40" style="width:90px;" />
+          <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+            <input type="checkbox" id="eraseMode" style="width:14px; height:14px;" />
+            <span>Tẩy</span>
+          </label>
+          <button class="btn sm" id="clearMaskBtn">Xóa mask</button>
+          <span>Denoise:</span>
+          <input type="number" id="inpaintDenoise" min="0.2" max="1.0" step="0.05" value="0.55" style="width:68px; padding:4px 6px; font-size:12px;" />
+          <input type="text" id="inpaintPrompt" value="clean natural hands with five fingers, matching surrounding lighting" placeholder="Mô tả chi tiết vùng cần sửa..." style="flex:1; min-width:220px; padding:5px 8px; font-size:12px;" />
+          <button class="btn sm" id="runInpaintBtn" style="background:#f59e0b; border-color:#f59e0b; color:#111; font-weight:700;">Chạy sửa vùng này</button>
+        </div>
+        <div class="prompt-box hidden" id="modalPrompt"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="compareModal">
+    <div class="modal-inner" style="padding:14px; gap:10px;">
+      <div class="row" style="justify-content:space-between;">
+        <span style="font-size:13px; font-weight:700;">⚖️ So sánh Trước (2K) / Sau (4K RelayVSR) — Rê chuột ngang để trượt</span>
+        <button class="btn sm" id="compareCloseBtn" style="flex:0 0 auto;">Đóng</button>
+      </div>
+      <div class="compare-wrap" id="compareWrap">
+        <img id="compareBeforeImg" src="" alt="Trước 2K" />
+        <img id="compareAfterImg" class="compare-after" src="" alt="Sau 4K" />
+        <span class="compare-tag" style="left:12px;">Trước (2K)</span>
+        <span class="compare-tag" style="right:12px; background:rgba(34,197,94,0.88); color:#111;">Sau (4K RelayVSR)</span>
+        <div class="compare-line" id="compareLine"></div>
+        <div class="compare-handle" id="compareHandle">◀ ▶</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="sketchModal">
+    <div class="modal-inner" style="padding:14px; gap:10px; max-width:96vw;">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; font-weight:700;">🎨 Vẽ phác thảo bố cục <span id="sketchRatioLabel" style="color:var(--muted); font-weight:400;"></span></span>
+        <div class="row" style="flex:0 0 auto; gap:6px;">
+          <button type="button" class="btn sm" id="sketchUseBtn" style="background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700;">✅ Dùng làm bố cục tham chiếu</button>
+          <button type="button" class="btn sm" id="sketchCloseBtn">Đóng</button>
+        </div>
+      </div>
+      <div class="row" style="flex-wrap:wrap; gap:8px; align-items:center; background:var(--card); padding:8px 10px; border-radius:10px; border:1px solid var(--border);">
+        <div class="row" style="flex:0 0 auto; gap:4px;" id="sketchTools">
+          <button type="button" class="btn sm sketch-tool-btn active" data-tool="pen" style="border-color:var(--accent);">✏️ Bút</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="line">📏 Thẳng</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="rect">▭ Hộp</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="circle">◯ Tròn</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="stamp_human" title="Bấm hoặc kéo để đặt mô hình Người">👤 Người</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="stamp_mecha" title="Bấm hoặc kéo để đặt mô hình Mecha">🤖 Mecha</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="stamp_beast" title="Bấm hoặc kéo để đặt mô hình Linh thú">🦊 Linh thú</button>
+          <button type="button" class="btn sm sketch-tool-btn" data-tool="eraser">🧹 Tẩy</button>
+        </div>
+        <div class="row" style="flex:0 0 auto; gap:5px; align-items:center;" id="sketchColors">
+          <button type="button" class="sketch-swatch active" data-color="#111827" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#111827;cursor:pointer;" title="Đen"></button>
+          <button type="button" class="sketch-swatch" data-color="#ef4444" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#ef4444;cursor:pointer;" title="Đỏ"></button>
+          <button type="button" class="sketch-swatch" data-color="#f97316" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#f97316;cursor:pointer;" title="Cam"></button>
+          <button type="button" class="sketch-swatch" data-color="#eab308" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#eab308;cursor:pointer;" title="Vàng"></button>
+          <button type="button" class="sketch-swatch" data-color="#22c55e" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#22c55e;cursor:pointer;" title="Xanh lá"></button>
+          <button type="button" class="sketch-swatch" data-color="#3b82f6" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#3b82f6;cursor:pointer;" title="Xanh dương"></button>
+          <button type="button" class="sketch-swatch" data-color="#a855f7" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#a855f7;cursor:pointer;" title="Tím"></button>
+          <button type="button" class="sketch-swatch" data-color="#ec4899" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#ec4899;cursor:pointer;" title="Hồng"></button>
+          <button type="button" class="sketch-swatch" data-color="#64748b" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#64748b;cursor:pointer;" title="Xám"></button>
+          <button type="button" class="sketch-swatch" data-color="#ffffff" style="width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:#ffffff;cursor:pointer;" title="Trắng"></button>
+          <input type="color" id="sketchColorPicker" value="#111827" style="width:26px;height:24px;padding:0;border:none;background:none;cursor:pointer;" title="Chọn màu tùy ý" />
+        </div>
+        <div class="row" style="flex:0 0 auto; gap:6px; align-items:center;">
+          <span style="font-size:12px; color:var(--muted);">Cỡ nét:</span>
+          <input type="range" id="sketchSize" min="2" max="40" value="8" style="width:90px;" />
+          <span id="sketchSizeVal" style="font-size:12px; min-width:26px;">8px</span>
+        </div>
+        <div class="row" style="flex:0 0 auto; gap:4px; margin-left:auto;">
+          <button type="button" class="btn sm" id="sketchCommitStampBtn" style="display:none; border-color:#22c55e; color:#4ade80;">✔️ Chốt mô hình</button>
+          <button type="button" class="btn sm" id="sketchDelStampBtn" style="display:none; border-color:var(--err); color:var(--err);">✖️ Xóa mô hình</button>
+          <button type="button" class="btn sm" id="sketchUndoBtn">↩️ Hoàn tác</button>
+          <button type="button" class="btn sm" id="sketchClearBtn">🗑️ Xóa trắng</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; background:var(--card); padding:7px 10px; border-radius:10px; border:1px solid var(--border);">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; color:#fda4af; font-weight:700;">🧑 Bố cục Có người</span>
+            <button type="button" class="btn sm" id="toggleCharPresetsBtn" style="flex:0 0 auto; padding:2px 10px;">Rút gọn</button>
+          </div>
+          <div id="charPresetsBody" class="row" style="flex-wrap:wrap; gap:5px; align-items:center;">
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="thirds" style="flex:0 0 auto; white-space:nowrap;">📐 1/3</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="symmetry" style="flex:0 0 auto; white-space:nowrap;">🏛️ Đối xứng</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="leading" style="flex:0 0 auto; white-space:nowrap;">🛤️ Đường dẫn</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="framing" style="flex:0 0 auto; white-space:nowrap;">🖼️ Khung trong khung</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="low_angle" style="flex:0 0 auto; white-space:nowrap;">🦅 Góc thấp</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="high_angle" style="flex:0 0 auto; white-space:nowrap;">🚁 Góc cao</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="ots" style="flex:0 0 auto; white-space:nowrap;">🎥 Qua vai (OTS)</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="closeup" style="flex:0 0 auto; white-space:nowrap;">🎭 Cận mặt</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="mecha_guardian" style="flex:0 0 auto; white-space:nowrap; border-color:#a855f7; color:#d8b4fe;">🤖 Mecha Hộ Vệ</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="spirit_beast" style="flex:0 0 auto; white-space:nowrap; border-color:#10b981; color:#6ee7b7;">🦊 Linh Thú</button>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px; padding-top:6px; border-top:1px solid var(--border);">
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; color:#7dd3fc; font-weight:700;">🏞️ Bố cục Phong cảnh</span>
+            <button type="button" class="btn sm" id="toggleLandPresetsBtn" style="flex:0 0 auto; padding:2px 10px;">Rút gọn</button>
+          </div>
+          <div id="landPresetsBody" class="row" style="flex-wrap:wrap; gap:5px; align-items:center;">
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_foreground" style="flex:0 0 auto; white-space:nowrap;">🌾 Tiền cảnh</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_visual_impact" style="flex:0 0 auto; white-space:nowrap;">⛰️ Ấn tượng (Đồi dốc)</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_river_lead" style="flex:0 0 auto; white-space:nowrap;">〰️ Đường dẫn (Sông)</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_negative_space" style="flex:0 0 auto; white-space:nowrap;">☁️ Không gian âm</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_frame_bridge" style="flex:0 0 auto; white-space:nowrap;">🌉 Khung trong khung</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_triangles" style="flex:0 0 auto; white-space:nowrap;">🔺 Tam giác</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_mountain_lake" style="flex:0 0 auto; white-space:nowrap;">🏔️ Núi &amp; Hồ</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_sunset_coast" style="flex:0 0 auto; white-space:nowrap;">🌅 Bờ biển / Hoàng hôn</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_forest_rays" style="flex:0 0 auto; white-space:nowrap;">🌲 Rừng sâu</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_city_street" style="flex:0 0 auto; white-space:nowrap;">🏙️ Phố đêm / Đô thị</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_temple_gate" style="flex:0 0 auto; white-space:nowrap;">🏯 Đền cổ</button>
+            <button type="button" class="btn sm sketch-preset-btn" data-preset="land_canyon_epic" style="flex:0 0 auto; white-space:nowrap;">🌌 Vực sâu / Thác nước</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center; align-items:center; background:#090b10; border-radius:10px; padding:10px; overflow:auto; max-height:70vh;">
+        <canvas id="sketchCanvas" style="background:#ffffff; border-radius:6px; cursor:crosshair; touch-action:none; max-width:100%; max-height:68vh; box-shadow:0 4px 20px rgba(0,0,0,0.45);"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      filterStyle: "all",
+      showAllPrompts: false,
+      visiblePrompts: new Set(),
+      refFilename: "",
+      items: [],
+      modalItem: null,
+      styles: [],
+      zoom: parseInt(localStorage.getItem("ui_zoom") || "100", 10),
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function applyZoom(val) {
+      state.zoom = Math.max(70, Math.min(150, val));
+      const z = state.zoom / 100;
+      document.documentElement.style.zoom = z.toString();
+      document.documentElement.style.setProperty("--ui-zoom", z.toString());
+      el("zoomLabel").textContent = `${state.zoom}%`;
+      localStorage.setItem("ui_zoom", String(state.zoom));
+    }
+    el("zoomOutBtn").onclick = () => applyZoom(state.zoom - 10);
+    el("zoomInBtn").onclick = () => applyZoom(state.zoom + 10);
+    el("zoomResetBtn").onclick = () => applyZoom(100);
+    applyZoom(state.zoom);
+
+    el("restartAppBtn").onclick = async () => {
+      const btn = el("restartAppBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang restart...";
+      try {
+        await fetch("/api/restart_app", { method: "POST" });
+      } catch (_) {}
+      const checkReady = async () => {
+        try {
+          const r = await fetch("/api/config", { cache: "no-store" });
+          if (r.ok) { location.reload(); return; }
+        } catch (_) {}
+        setTimeout(checkReady, 600);
+      };
+      setTimeout(checkReady, 1200);
+    };
+
+    el("shutdownAppBtn").onclick = async () => {
+      if (!confirm("Tắt cả Web App (8788) và ComfyUI (8188)?")) return;
+      const btn = el("shutdownAppBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang tắt...";
+      try {
+        await fetch("/api/shutdown_all", { method: "POST" });
+      } catch (_) {}
+      el("comfyDot").classList.remove("ok");
+      el("comfyStatus").textContent = "Đã tắt App & ComfyUI";
+      btn.textContent = "Đã tắt";
+    };
+
+    el("donateFloatBtn").onclick = () => el("donateModal").classList.add("open");
+    el("donateCloseBtn").onclick = () => el("donateModal").classList.remove("open");
+    el("donateModal").onclick = (e) => {
+      if (e.target === el("donateModal")) el("donateModal").classList.remove("open");
+    };
+    el("copyDonateStkBtn").onclick = async () => {
+      await navigator.clipboard.writeText("00451027304");
+      const btn = el("copyDonateStkBtn");
+      btn.textContent = "✅ Đã copy!";
+      setTimeout(() => { btn.textContent = "📋 Copy STK"; }, 1600);
+    };
+
+    async function loadConfig() {
+      const res = await fetch("/api/config");
+      const cfg = await res.json();
+      state.styles = cfg.styles || [];
+
+      const styleSel = el("style");
+      styleSel.innerHTML = "";
+      const reuseSel = el("modalReuseStyle");
+      reuseSel.innerHTML = "";
+      const tabs = el("filterTabs");
+      tabs.innerHTML = `<button class="tab ${state.filterStyle === "all" ? "active" : ""}" data-style="all">Tất cả</button>`;
+
+      cfg.styles.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.key;
+        opt.textContent = s.label;
+        styleSel.appendChild(opt);
+
+        const rOpt = document.createElement("option");
+        rOpt.value = s.key;
+        rOpt.textContent = s.label;
+        reuseSel.appendChild(rOpt);
+
+        const tab = document.createElement("button");
+        tab.className = `tab ${state.filterStyle === s.key ? "active" : ""}`;
+        tab.dataset.style = s.key;
+        tab.textContent = s.label;
+        tabs.appendChild(tab);
+      });
+
+      tabs.querySelectorAll(".tab").forEach((t) => {
+        t.onclick = () => {
+          state.filterStyle = t.dataset.style;
+          tabs.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+          t.classList.add("active");
+          loadHistory();
+        };
+      });
+
+      const arSel = el("aspectRatio");
+      arSel.innerHTML = "";
+      cfg.aspect_ratios.forEach((ar) => {
+        const opt = document.createElement("option");
+        opt.value = ar;
+        opt.textContent = ar;
+        arSel.appendChild(opt);
+      });
+
+      el("comfyDot").classList.toggle("ok", cfg.comfy_online);
+      el("comfyStatus").textContent = cfg.comfy_online
+        ? `ComfyUI Online (${cfg.gpu || "GPU"})`
+        : "ComfyUI Offline (127.0.0.1:8188)";
+    }
+
+    async function loadHistory() {
+      const res = await fetch(`/api/history?workspace=create&style=${encodeURIComponent(state.filterStyle)}`);
+      const data = await res.json();
+      state.items = data.items || [];
+      renderGallery();
+      loadEditHistory();
+      loadRmbgHistory();
+    }
+
+    async function loadEditHistory() {
+      const res = await fetch(`/api/history?workspace=edit`);
+      const data = await res.json();
+      const items = data.items || [];
+      const gal = el("editGallery");
+      if (!gal) return;
+      if (!items.length) {
+        gal.innerHTML = `<div class="empty">Chưa có ảnh nào được chỉnh sửa ở Xưởng Edit.</div>`;
+        return;
+      }
+      gal.innerHTML = "";
+      items.forEach((item) => {
+        const isShown = state.visiblePrompts.has(item.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="/images/${encodeURIComponent(item.filename)}" loading="lazy" alt="${item.style_label}" />
+            <span class="style-badge style-h3_image">${item.style_label}${item.is_4k ? " • 4K" : ""}</span>
+          </div>
+          <div class="card-body">
+            <div class="meta-line">
+              <span>${item.aspect_ratio.split(" ")[0]} • Seed ${item.seed}</span>
+              <span>${item.elapsed_sec}s</span>
+            </div>
+            <div class="card-actions">
+              ${item.before_filename ? `<button class="btn sm edit-cmp-btn" style="border-color:#38bdf8; color:#38bdf8;">⚖️ So sánh</button>` : ""}
+              <button class="btn sm edit-pick-btn">Dùng làm &lt;Picture 1&gt;</button>
+              <button class="btn sm toggle-prompt-btn">${isShown ? "Ẩn prompt" : "Hiện prompt"}</button>
+              <button class="btn sm open-folder-btn" title="Mở thư mục chứa ảnh">📁</button>
+              <button class="btn sm delete-btn" style="border-color:var(--err); color:var(--err);" title="Xóa ảnh">🗑️</button>
+            </div>
+            <div class="prompt-box ${isShown ? "" : "hidden"}"></div>
+          </div>
+        `;
+        card.querySelector(".prompt-box").textContent = item.prompt || "(Không có prompt)";
+        card.querySelector(".toggle-prompt-btn").onclick = () => {
+          if (state.visiblePrompts.has(item.id)) state.visiblePrompts.delete(item.id);
+          else state.visiblePrompts.add(item.id);
+          loadEditHistory();
+        };
+        const cmpBtn = card.querySelector(".edit-cmp-btn");
+        if (cmpBtn) cmpBtn.onclick = () => showEditResultInWorkspace(item);
+        card.querySelector(".edit-pick-btn").onclick = () => loadIntoEditWorkspace(item);
+        card.querySelector(".open-folder-btn").onclick = (e) => openImageFolder(item, e.currentTarget);
+        card.querySelector(".delete-btn").onclick = () => deleteImage(item);
+        card.querySelector(".card-img-wrap").onclick = () => openModal(item);
+        gal.appendChild(card);
+      });
+    }
+
+    function showEditResultInWorkspace(item) {
+      editState.resultItem = item;
+      el("editEmptyHint").style.display = "none";
+      el("editCanvasBox").style.display = "none";
+      el("editViewTitle").textContent = "So sánh Trước / Sau khi Edit (H3 Image)";
+      el("editBeforeImg").src = item.before_filename ? `/images/${encodeURIComponent(item.before_filename)}` : (editState.images[0]?.previewUrl || "");
+      el("editAfterImg").src = `/images/${encodeURIComponent(item.filename)}`;
+      setEditComparePos(50);
+      el("editCompareWrap").style.display = "inline-block";
+      el("editResultPanel").style.display = "block";
+    }
+
+    function renderGallery() {
+      const gal = el("gallery");
+      if (!state.items.length) {
+        gal.innerHTML = `<div class="empty">Chưa có ảnh nào. Hãy nhập ý tưởng ở bên trái và bấm <b>Tạo ảnh</b>!</div>`;
+        return;
+      }
+      gal.innerHTML = "";
+      state.items.forEach((item) => {
+        const isShown = state.showAllPrompts || state.visiblePrompts.has(item.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="/images/${encodeURIComponent(item.filename)}" loading="lazy" alt="${item.style_label}" />
+            <span class="style-badge style-${item.style}">${item.style_label}${item.is_4k ? " • 4K" : ""}</span>
+          </div>
+          <div class="card-body">
+            <div class="meta-line">
+              <span>${item.aspect_ratio.split(" ")[0]} • Seed ${item.seed}</span>
+              <span>${item.elapsed_sec}s</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn sm toggle-prompt-btn">${isShown ? "Ẩn prompt" : "Hiện prompt"}</button>
+              <button class="btn sm copy-prompt-btn">Copy</button>
+              <button class="btn sm regen-btn" title="Tạo lại với seed khác, giữ nguyên prompt và style">🔄 Tạo lại</button>
+              <button class="btn sm refine-face-btn" style="border-color:#a855f7; color:#d8b4fe;" title="Tự động nhận diện và vẽ lại khuôn mặt sắc nét">✨ Sửa mặt</button>
+              ${!item.is_4k ? `<button class="btn sm upscale4k-btn" style="border-color:#22c55e; color:#4ade80;" title="Upscale lên 4K (RelayVSR x2)">⚡ 4K</button>` : ""}
+              ${item.before_filename ? `<button class="btn sm compare-btn" style="border-color:#38bdf8; color:#38bdf8;" title="So sánh Trước (2K) / Sau (4K)">⚖️ So sánh</button>` : ""}
+              <button class="btn sm open-folder-btn" title="Mở thư mục chứa ảnh">📁</button>
+              <button class="btn sm delete-btn" style="border-color:var(--err); color:var(--err);" title="Xóa ảnh">🗑️</button>
+            </div>
+            <div class="prompt-box ${isShown ? "" : "hidden"}"></div>
+          </div>
+        `;
+        card.querySelector(".prompt-box").textContent = item.prompt || "(Không có prompt)";
+        card.querySelector(".toggle-prompt-btn").onclick = () => {
+          if (state.visiblePrompts.has(item.id)) state.visiblePrompts.delete(item.id);
+          else state.visiblePrompts.add(item.id);
+          renderGallery();
+        };
+        card.querySelector(".copy-prompt-btn").onclick = async () => {
+          await navigator.clipboard.writeText(item.prompt || "");
+        };
+        card.querySelector(".regen-btn").onclick = async (e) => {
+          await regenImage(item, e.currentTarget);
+        };
+        const rf = card.querySelector(".refine-face-btn");
+        if (rf) rf.onclick = async (e) => { await refineFaceImage(item, e.currentTarget); };
+        const u4k = card.querySelector(".upscale4k-btn");
+        if (u4k) u4k.onclick = async (e) => { await upscale4kImage(item, e.currentTarget); };
+        const cmp = card.querySelector(".compare-btn");
+        if (cmp) cmp.onclick = () => openCompareModal(item);
+        card.querySelector(".open-folder-btn").onclick = async (e) => {
+          await openImageFolder(item, e.currentTarget);
+        };
+        card.querySelector(".delete-btn").onclick = async () => {
+          await deleteImage(item);
+        };
+        card.querySelector(".card-img-wrap").onclick = () => openModal(item);
+        gal.appendChild(card);
+      });
+    }
+
+    function switchWorkspace(ws) {
+      el("wsCreate").style.display = ws === "create" ? "grid" : "none";
+      el("wsEdit").style.display = ws === "edit" ? "grid" : "none";
+      el("wsRmbg").style.display = ws === "rmbg" ? "grid" : "none";
+      el("wsSettings").style.display = ws === "settings" ? "grid" : "none";
+      el("workspaceTabs").querySelectorAll(".tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.ws === ws);
+      });
+      if (ws === "settings") loadModelsInfo();
+    }
+
+    async function openLocalPath(p) {
+      await fetch("/api/open_path", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: p }),
+      });
+    }
+
+    async function editModelLink(name, key, currentUrl) {
+      const next = prompt(`Nhập link tải mới cho ${name}\n(Để trống nếu muốn quay về link mặc định):`, currentUrl || "");
+      if (next === null) return;
+      await fetch("/api/save_model_link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, url: next.trim() }),
+      });
+      loadModelsInfo();
+    }
+
+    async function loadModelsInfo() {
+      const res = await fetch("/api/models_info");
+      const data = await res.json();
+      el("settingsSummary").textContent = `Thư mục gốc: ${data.models_root} • Tổng dung lượng các model lõi: ${data.total_base_gb} GB`;
+      el("openModelsRootBtn").onclick = () => openLocalPath(data.models_root);
+
+      const tbody = el("baseModelsBody");
+      tbody.innerHTML = "";
+      (data.base_models || []).forEach((m) => {
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid var(--border)";
+        const statusBadge = m.exists
+          ? `<span style="color:#4ade80; font-weight:700;">✅ Sẵn sàng</span>`
+          : `<span style="color:var(--err); font-weight:700;">❌ Thiếu file</span>`;
+        tr.innerHTML = `
+          <td style="padding:8px 6px; font-weight:700;">${m.name}</td>
+          <td style="padding:8px 6px; color:var(--muted);">${m.category}</td>
+          <td style="padding:8px 6px;">${m.used_by}</td>
+          <td style="padding:8px 6px; white-space:nowrap;">${m.exists ? `${m.size_gb} GB` : "-"}</td>
+          <td style="padding:8px 6px; white-space:nowrap;">${statusBadge}</td>
+          <td style="padding:8px 6px; white-space:nowrap;">
+            <div class="row" style="gap:6px;">
+              <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="btn sm" style="text-decoration:none; border-color:#38bdf8; color:#7dd3fc;">🔗 Trang model</a>
+              <button type="button" class="btn sm edit-link-btn" title="Chỉnh sửa link tải">✏️</button>
+              ${m.exists ? `<button type="button" class="btn sm open-model-btn">📁 Mở file</button>` : ""}
+            </div>
+          </td>
+        `;
+        tr.querySelector(".edit-link-btn").onclick = () => editModelLink(m.name, m.link_key, m.url);
+        const btn = tr.querySelector(".open-model-btn");
+        if (btn) btn.onclick = () => openLocalPath(m.abs_path);
+        tbody.appendChild(tr);
+      });
+
+      const box = el("styleLorasContainer");
+      box.innerHTML = "";
+      (data.style_loras || []).forEach((st) => {
+        const card = document.createElement("div");
+        card.style.cssText = "background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px;";
+        const lorasHtml = (st.loras || []).map((lr, i) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:rgba(15,17,23,0.55); border-radius:8px; font-size:12px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700; word-break:break-all;">${lr.name}</div>
+              <div style="color:var(--muted); font-size:11px;">Strength: <b>${lr.strength}</b> • ${lr.exists ? `${lr.size_mb} MB • <span style="color:#4ade80;">✅ Có sẵn</span>` : `<span style="color:var(--err);">❌ Thiếu</span>`}</div>
+            </div>
+            <div class="row" style="flex:0 0 auto; gap:5px;">
+              <a href="${lr.url}" target="_blank" rel="noopener noreferrer" class="btn sm" style="text-decoration:none; border-color:#38bdf8; color:#7dd3fc;">🔗 Link</a>
+              <button type="button" class="btn sm edit-lora-link-btn" data-idx="${i}" title="Chỉnh sửa link tải">✏️</button>
+              ${lr.exists ? `<button type="button" class="btn sm open-lora-btn" data-idx="${i}">📁</button>` : ""}
+            </div>
+          </div>
+        `).join("");
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="style-badge style-${st.style_key}" style="position:static;">${st.style_label}</span>
+            <span style="font-size:11px; color:var(--muted);">Model: <b>${st.base_model}</b></span>
+          </div>
+          <div style="font-size:11px; color:var(--muted);">Trigger keyword: <code style="color:#fde047;">${st.trigger}</code></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">${lorasHtml}</div>
+        `;
+        card.querySelectorAll(".edit-lora-link-btn").forEach((b) => {
+          const lr = st.loras[parseInt(b.dataset.idx, 10)];
+          b.onclick = () => editModelLink(lr.name, lr.link_key, lr.url);
+        });
+        card.querySelectorAll(".open-lora-btn").forEach((b) => {
+          const lr = st.loras[parseInt(b.dataset.idx, 10)];
+          b.onclick = () => openLocalPath(lr.abs_path);
+        });
+        box.appendChild(card);
+      });
+    }
+    el("refreshModelsBtn").onclick = () => loadModelsInfo();
+    el("workspaceTabs").querySelectorAll(".tab").forEach((t) => {
+      t.onclick = () => switchWorkspace(t.dataset.ws);
+    });
+
+    function openModal(item) {
+      state.modalItem = item;
+      el("modalImg").src = `/images/${encodeURIComponent(item.filename)}`;
+      el("modalMeta").textContent = `Style: ${item.style_label}${item.is_4k ? " • 4K" : ""} • ${item.aspect_ratio} • Seed: ${item.seed} • ${item.created_at}`;
+      el("modalPrompt").textContent = item.prompt || "(Không có prompt)";
+      el("modalPrompt").classList.add("hidden");
+      el("modalTogglePrompt").textContent = "Hiện prompt";
+      el("modalUpscale4kBtn").style.display = item.is_4k ? "none" : "inline-flex";
+      el("modalCompareBtn").style.display = item.before_filename ? "inline-flex" : "none";
+      const other = state.styles.find((s) => s.key !== item.style);
+      if (other) el("modalReuseStyle").value = other.key;
+      el("modal").classList.add("open");
+    }
+
+    async function refineFaceImage(item, btnEl) {
+      if (!item) return;
+      await fetch("/api/refine_face", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: item.filename,
+          style: item.style,
+          aspect_ratio: item.aspect_ratio,
+          seed: Math.floor(Math.random() * 900000) + 10000,
+          idea: item.idea || "",
+          prompt: item.prompt || "",
+        }),
+      });
+      if (btnEl) {
+        const old = btnEl.textContent;
+        btnEl.textContent = "Đang sửa mặt!";
+        setTimeout(() => { btnEl.textContent = old; }, 1600);
+      }
+      pollJobs();
+    }
+    el("modalRefineFaceBtn").onclick = () => refineFaceImage(state.modalItem, el("modalRefineFaceBtn"));
+
+    let pending4kItem = null;
+    let pending4kBtn = null;
+    function upscale4kImage(item, btnEl) {
+      if (!item) return;
+      pending4kItem = item;
+      pending4kBtn = btnEl || null;
+      el("upscale4kModal").classList.add("open");
+    }
+    async function runUpscale4kWithEngine(engine) {
+      const item = pending4kItem;
+      const btnEl = pending4kBtn;
+      el("upscale4kModal").classList.remove("open");
+      if (!item) return;
+      await fetch("/api/upscale_4k", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: item.filename,
+          engine,
+          style: item.style,
+          aspect_ratio: item.aspect_ratio,
+          seed: item.seed,
+          idea: item.idea || "",
+          prompt: item.prompt || "",
+        }),
+      });
+      if (btnEl) {
+        const old = btnEl.textContent;
+        btnEl.textContent = engine === "seedvr2" ? "Đã gửi SeedVR2!" : "Đã gửi 4K!";
+        setTimeout(() => { btnEl.textContent = old; }, 1800);
+      }
+      pollJobs();
+    }
+    el("u4kCloseBtn").onclick = () => el("upscale4kModal").classList.remove("open");
+    el("upscale4kModal").onclick = (e) => {
+      if (e.target === el("upscale4kModal")) el("upscale4kModal").classList.remove("open");
+    };
+    el("u4kSeedvr2Btn").onclick = () => runUpscale4kWithEngine("seedvr2");
+    el("u4kRelayBtn").onclick = () => runUpscale4kWithEngine("relayvsr");
+
+    function setComparePos(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      el("compareAfterImg").style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      el("compareLine").style.left = `${clamped}%`;
+      el("compareHandle").style.left = `${clamped}%`;
+    }
+
+    function openCompareModal(item) {
+      if (!item || !item.before_filename) return;
+      el("compareBeforeImg").src = `/images/${encodeURIComponent(item.before_filename)}`;
+      el("compareAfterImg").src = `/images/${encodeURIComponent(item.filename)}`;
+      setComparePos(50);
+      el("compareModal").classList.add("open");
+    }
+
+    el("compareCloseBtn").onclick = () => el("compareModal").classList.remove("open");
+    el("compareModal").onclick = (e) => { if (e.target === el("compareModal")) el("compareModal").classList.remove("open"); };
+    el("compareWrap").addEventListener("pointermove", (e) => {
+      const rect = el("compareWrap").getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setComparePos(pct);
+    });
+
+    el("modalUpscale4kBtn").onclick = () => upscale4kImage(state.modalItem, el("modalUpscale4kBtn"));
+    el("modalCompareBtn").onclick = () => openCompareModal(state.modalItem);
+
+    async function openImageFolder(item, btnEl) {
+      if (!item) return;
+      const res = await fetch("/api/open_folder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: item.filename || "", comfy_path: item.comfy_path || "" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Không mở được thư mục");
+        return;
+      }
+      if (btnEl) {
+        try { await navigator.clipboard.writeText(data.path || ""); } catch (_) {}
+        const old = btnEl.textContent;
+        btnEl.textContent = "✓";
+        btnEl.title = `Đã mở / copy đường dẫn: ${data.path || ""}`;
+        setTimeout(() => { btnEl.textContent = old; }, 1400);
+      }
+    }
+
+    async function regenImage(item, btnEl) {
+      if (!item) return;
+      const cleanPrompt = (item.prompt || "").replace(/^\[(Edit|Inpaint)\]\s*/i, "").trim();
+      const newSeed = Math.floor(Math.random() * 900000) + 10000;
+      await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          style: item.style,
+          aspect_ratio: item.aspect_ratio || el("aspectRatio").value,
+          use_ai_prompt: false,
+          idea: item.idea || "",
+          manual_prompt: cleanPrompt,
+          upscale: el("upscale").checked,
+          upscale_4k: el("upscale4k").checked,
+          enable_pe: el("enablePe").checked,
+          no_flowers: el("noFlowers").checked,
+          use_ref: false,
+          seed: newSeed,
+        }),
+      });
+      if (btnEl) {
+        const old = btnEl.textContent;
+        btnEl.textContent = "Đã gửi!";
+        setTimeout(() => { btnEl.textContent = old; }, 1500);
+      }
+      pollJobs();
+    }
+
+    async function deleteImage(item) {
+      if (!item) return;
+      if (!confirm("Bạn có chắc muốn xóa ảnh này?")) return;
+      await fetch("/api/delete_image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id, filename: item.filename }),
+      });
+      if (state.modalItem && state.modalItem.id === item.id) {
+        el("loupeLens").style.display = "none";
+        el("modal").classList.remove("open");
+      }
+      loadHistory();
+    }
+
+    el("modalRegenBtn").onclick = () => regenImage(state.modalItem, el("modalRegenBtn"));
+    el("modalDeleteBtn").onclick = () => deleteImage(state.modalItem);
+    el("modalOpenFolderBtn").onclick = () => openImageFolder(state.modalItem, el("modalOpenFolderBtn"));
+
+    el("modalGoEditBtn").onclick = () => {
+      if (!state.modalItem) return;
+      el("loupeLens").style.display = "none";
+      el("modal").classList.remove("open");
+      loadIntoEditWorkspace(state.modalItem);
+      switchWorkspace("edit");
+    };
+    el("modalGoRmbgBtn").onclick = () => {
+      if (!state.modalItem) return;
+      el("loupeLens").style.display = "none";
+      el("modal").classList.remove("open");
+      loadIntoRmbgWorkspace(state.modalItem);
+      switchWorkspace("rmbg");
+    };
+
+    async function createCharSheetH3(item, btnEl) {
+      if (!item) return;
+      const prompt = "生成 <Picture 1> 的完整全身角色设定图（Character Sheet），横向一排并列展示4个全身站立视角（正面、左侧面、背面、四分之三侧面），从头到脚完整全身入镜包括鞋履，保持与 <Picture 1> 完全一致的角色外貌、发型、五官、服装和配饰细节，统一站在干净的纯白色背景上，光线均匀柔和，禁止黑底和2x2网格排版";
+      const res = await fetch("/api/h3_edit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          images: [{ filename: item.filename }],
+          prompt,
+          seed: Math.floor(Math.random() * 900000) + 10000,
+          width: 1920,
+          height: 1088,
+          aspect_ratio: "16:9 (Widescreen)",
+          upscale_4k: false,
+          enable_pe: true,
+          force_consistency: false,
+        }),
+      });
+      if (btnEl) {
+        const old = btnEl.textContent;
+        btnEl.textContent = "Đã gửi H3!";
+        setTimeout(() => { btnEl.textContent = old; }, 1800);
+      }
+      pollJobs();
+    }
+    el("modalCharSheetBtn").onclick = () => createCharSheetH3(state.modalItem, el("modalCharSheetBtn"));
+
+    el("modalClose").onclick = () => { el("loupeLens").style.display = "none"; el("modal").classList.remove("open"); };
+    el("modal").onclick = (e) => { if (e.target === el("modal")) { el("loupeLens").style.display = "none"; el("modal").classList.remove("open"); } };
+
+    // Cursor-following image loupe
+    const modalImg = el("modalImg");
+    const loupe = el("loupeLens");
+
+    function updateLoupe(e) {
+      if (!el("loupeEnable").checked || !el("modal").classList.contains("open")) {
+        loupe.style.display = "none";
+        modalImg.style.cursor = "default";
+        return;
+      }
+      const rect = modalImg.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        loupe.style.display = "none";
+        return;
+      }
+      const z = state.zoom / 100;
+      const zoom = parseFloat(el("loupeZoom").value || "2.5");
+      const lensSize = 200;
+      const half = lensSize / 2;
+      const x = (e.clientX - rect.left) / z;
+      const y = (e.clientY - rect.top) / z;
+      const w = rect.width / z;
+      const h = rect.height / z;
+
+      modalImg.style.cursor = "crosshair";
+      loupe.style.display = "block";
+      loupe.style.left = `${e.clientX / z - half}px`;
+      loupe.style.top = `${e.clientY / z - half}px`;
+      loupe.style.backgroundImage = `url("${modalImg.src}")`;
+      loupe.style.backgroundSize = `${w * zoom}px ${h * zoom}px`;
+      loupe.style.backgroundPosition = `${half - x * zoom}px ${half - y * zoom}px`;
+    }
+    modalImg.addEventListener("mousemove", updateLoupe);
+    modalImg.addEventListener("mouseleave", () => { loupe.style.display = "none"; });
+    el("loupeEnable").onchange = () => { if (!el("loupeEnable").checked) loupe.style.display = "none"; };
+    modalImg.addEventListener("wheel", (e) => {
+      if (!el("loupeEnable").checked) return;
+      e.preventDefault();
+      const sel = el("loupeZoom");
+      const idx = sel.selectedIndex + (e.deltaY < 0 ? 1 : -1);
+      if (idx >= 0 && idx < sel.options.length) {
+        sel.selectedIndex = idx;
+        updateLoupe(e);
+      }
+    }, { passive: false });
+
+    // Workspace 2: Xưởng Edit — H3 Image
+    const editState = { images: [], lastJobId: null, resultItem: null, seed: 12345, aspect_ratio: "Edit" };
+    const editImg = el("editImg");
+
+    function updateEditBtnLabel() {
+      const mode = el("editSeedMode").value;
+      el("runEditBtn").textContent = mode === "new" ? "Chạy sửa ảnh H3 (theo seed mới)" : "Chạy sửa ảnh H3 (theo seed cũ)";
+    }
+    el("editSeedMode").onchange = updateEditBtnLabel;
+    el("editRandSeedBtn").onclick = () => {
+      el("editSeed").value = Math.floor(Math.random() * 900000) + 10000;
+    };
+
+    function renderH3RefStrip() {
+      const strip = el("h3RefStrip");
+      strip.innerHTML = "";
+      editState.images.forEach((im, idx) => {
+        const div = document.createElement("div");
+        div.className = "ref-thumb";
+        div.title = `Bấm để chèn <Picture ${idx + 1}> vào lệnh sửa ảnh`;
+        div.innerHTML = `
+          <img src="${im.previewUrl}" alt="Picture ${idx + 1}" />
+          <span class="ref-tag">Picture ${idx + 1}</span>
+          <button type="button" class="ref-del" title="Xóa ảnh này">×</button>
+        `;
+        div.onclick = (e) => {
+          if (e.target.classList.contains("ref-del")) return;
+          const ta = el("h3EditPrompt");
+          ta.value += (ta.value && !ta.value.endsWith(" ") ? " " : "") + `<Picture ${idx + 1}> `;
+          ta.focus();
+        };
+        div.querySelector(".ref-del").onclick = () => {
+          editState.images.splice(idx, 1);
+          renderH3RefStrip();
+          refreshEditPreview();
+        };
+        strip.appendChild(div);
+      });
+      if (editState.images.length < 6) {
+        const add = document.createElement("div");
+        add.className = "ref-add";
+        add.title = "Thêm ảnh gốc / ảnh tham chiếu";
+        add.textContent = "+";
+        add.onclick = () => el("h3RefInput").click();
+        strip.appendChild(add);
+      }
+    }
+
+    function refreshEditPreview() {
+      el("editCompareWrap").style.display = "none";
+      el("editResultPanel").style.display = "none";
+      if (!editState.images.length) {
+        el("editCanvasBox").style.display = "none";
+        el("editEmptyHint").style.display = "block";
+        el("editImgInfo").textContent = "Chưa chọn ảnh";
+        return;
+      }
+      el("editEmptyHint").style.display = "none";
+      el("editCanvasBox").style.display = "inline-block";
+      el("editViewTitle").textContent = "Ảnh gốc (<Picture 1>)";
+      editImg.src = editState.images[0].previewUrl;
+    }
+
+    function loadIntoEditWorkspace(item) {
+      editState.images = [{
+        filename: item.filename,
+        previewUrl: `/images/${encodeURIComponent(item.filename)}`,
+      }];
+      editState.seed = item.seed || 12345;
+      editState.aspect_ratio = item.aspect_ratio || "Edit";
+      el("editSeed").value = editState.seed;
+      updateEditBtnLabel();
+      el("editImgInfo").textContent = `${item.style_label} • Seed cũ: ${editState.seed} • ${editState.aspect_ratio}`;
+      renderH3RefStrip();
+      refreshEditPreview();
+    }
+
+    el("h3RefInput").onchange = (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach((file) => {
+        if (editState.images.length >= 6) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          editState.images.push({ data_url: reader.result, previewUrl: reader.result });
+          if (editState.images.length === 1) {
+            el("editImgInfo").textContent = `Ảnh tải lên: ${file.name}`;
+          }
+          renderH3RefStrip();
+          if (editState.images.length === 1) refreshEditPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
+    };
+
+    function setEditComparePos(pct) {
+      const c = Math.max(0, Math.min(100, pct));
+      el("editAfterImg").style.clipPath = `inset(0 0 0 ${c}%)`;
+      el("editCompareLine").style.left = `${c}%`;
+      el("editCompareHandle").style.left = `${c}%`;
+    }
+    let editDragging = false;
+    el("editCompareWrap").addEventListener("pointerdown", (e) => {
+      editDragging = true;
+      el("editCompareWrap").setPointerCapture(e.pointerId);
+      const rect = el("editCompareWrap").getBoundingClientRect();
+      if (rect.width) setEditComparePos(((e.clientX - rect.left) / rect.width) * 100);
+    });
+    el("editCompareWrap").addEventListener("pointermove", (e) => {
+      const rect = el("editCompareWrap").getBoundingClientRect();
+      if (!rect.width) return;
+      if (editDragging || e.buttons === 0) {
+        setEditComparePos(((e.clientX - rect.left) / rect.width) * 100);
+      }
+    });
+    el("editCompareWrap").addEventListener("pointerup", () => { editDragging = false; });
+
+    const H3_PRESETS = {
+      charsheet: "生成 <Picture 1> 的完整全身角色设定图（Character Sheet），横向一排并列展示4个全身站立视角（正面、左侧面、背面、四分之三侧面），从头到脚完整全身入镜包括鞋履，保持与 <Picture 1> 完全一致的角色外貌、发型、五官、服装和配饰细节，统一站在干净的纯白色背景上，光线均匀柔和，禁止黑底和2x2网格排版",
+      swap_outfit: "让 <Picture 1> 的角色穿上 <Picture 2> 的衣服。保持图一的其它不变",
+      bg: "tách hậu cảnh khỏi ảnh <Picture 1>, chỉ giữ lại toàn bộ nhân vật giữ nguyên khuôn mặt và trang phục trên nền trắng trơn sạch sẽ",
+      outfit: "chỉ giữ lại nguyên vẹn bộ trang phục trong ảnh <Picture 1>, loại bỏ hoàn toàn cơ thể người mặc và hậu cảnh, trưng bày bộ quần áo gọn gàng trên nền trắng trơn",
+      hand: "将 <Picture 1> 中人物的手指修复为自然正常、五指清晰分明的人类手部，保持握持姿势、人物表情、服装、背景和光影完全不变",
+    };
+    document.querySelectorAll(".h3-preset-btn").forEach((b) => {
+      b.onclick = () => {
+        el("h3EditPrompt").value = H3_PRESETS[b.dataset.preset] || "";
+        if (b.dataset.preset === "charsheet") {
+          el("editEnablePe").checked = true;
+          el("editForceConsistency").checked = false;
+          editState.overrideSize = { width: 1920, height: 1088, aspect_ratio: "16:9 (Widescreen)" };
+        } else {
+          editState.overrideSize = null;
+          if (b.dataset.preset === "swap_outfit" || b.dataset.preset === "hand") {
+            el("editEnablePe").checked = true;
+            el("editForceConsistency").checked = true;
+          }
+        }
+        el("h3EditPrompt").focus();
+      };
+    });
+
+    // @ mention autocomplete for <Picture n> in h3EditPrompt
+    const h3PromptEl = el("h3EditPrompt");
+    const atMenu = el("atMentionMenu");
+    let atStartPos = -1;
+
+    function closeAtMenu() {
+      atMenu.style.display = "none";
+      atStartPos = -1;
+    }
+
+    function insertPictureTag(idx) {
+      const tag = `<Picture ${idx + 1}> `;
+      const val = h3PromptEl.value;
+      const cur = h3PromptEl.selectionStart || val.length;
+      if (atStartPos >= 0) {
+        h3PromptEl.value = val.slice(0, atStartPos) + tag + val.slice(cur);
+        const newPos = atStartPos + tag.length;
+        h3PromptEl.setSelectionRange(newPos, newPos);
+      } else {
+        h3PromptEl.value += tag;
+      }
+      closeAtMenu();
+      h3PromptEl.focus();
+    }
+
+    h3PromptEl.addEventListener("input", () => {
+      const cur = h3PromptEl.selectionStart || 0;
+      const before = h3PromptEl.value.slice(0, cur);
+      const m = before.match(/@([^\s@<>]*)$/);
+      if (!m || !editState.images.length) {
+        closeAtMenu();
+        return;
+      }
+      atStartPos = cur - m[0].length;
+      const q = m[1].toLowerCase();
+      const matches = editState.images
+        .map((im, idx) => ({ im, idx, label: `Picture ${idx + 1}` }))
+        .filter((x) => !q || x.label.toLowerCase().includes(q) || String(x.idx + 1).includes(q));
+      if (!matches.length) {
+        closeAtMenu();
+        return;
+      }
+      atMenu.innerHTML = "";
+      matches.forEach((x) => {
+        const item = document.createElement("div");
+        item.style.cssText = "display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:12px;";
+        item.onmouseenter = () => { item.style.background = "var(--card)"; };
+        item.onmouseleave = () => { item.style.background = "transparent"; };
+        item.innerHTML = `<img src="${x.im.previewUrl}" style="width:28px; height:28px; object-fit:cover; border-radius:4px;" /><span><b>&lt;${x.label}&gt;</b></span>`;
+        item.onmousedown = (ev) => { ev.preventDefault(); insertPictureTag(x.idx); };
+        atMenu.appendChild(item);
+      });
+      atMenu.style.display = "block";
+    });
+    h3PromptEl.addEventListener("keydown", (e) => {
+      if (atMenu.style.display === "block" && e.key === "Escape") closeAtMenu();
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target !== h3PromptEl && !atMenu.contains(e.target)) closeAtMenu();
+    });
+
+    el("editUseResultBtn").onclick = () => {
+      if (editState.resultItem) loadIntoEditWorkspace(editState.resultItem);
+    };
+
+    el("runEditBtn").onclick = async () => {
+      if (!editState.images.length) {
+        alert("Hãy chọn ảnh từ Xưởng tạo ảnh hoặc bấm + để tải ít nhất 1 ảnh!");
+        return;
+      }
+      const prompt = el("h3EditPrompt").value.trim();
+      if (!prompt) {
+        alert("Hãy nhập lệnh sửa ảnh (ví dụ: sửa bàn tay trong ảnh <Picture 1>...)");
+        return;
+      }
+
+      let runSeed = parseInt(el("editSeed").value || "12345", 10);
+      if (el("editSeedMode").value === "new") {
+        runSeed = Math.floor(Math.random() * 900000) + 10000;
+        el("editSeed").value = runSeed;
+      }
+
+      const btn = el("runEditBtn");
+      btn.textContent = "Đang gửi H3 Edit...";
+      const res = await fetch("/api/h3_edit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          images: editState.images.map((im) => im.filename ? { filename: im.filename } : { data_url: im.data_url }),
+          prompt,
+          seed: runSeed,
+          width: editState.overrideSize ? editState.overrideSize.width : 0,
+          height: editState.overrideSize ? editState.overrideSize.height : 0,
+          aspect_ratio: editState.overrideSize ? editState.overrideSize.aspect_ratio : editState.aspect_ratio,
+          upscale_4k: el("editUpscale4k").checked,
+          enable_pe: el("editEnablePe").checked,
+          force_consistency: el("editForceConsistency").checked,
+        }),
+      });
+      const data = await res.json();
+      editState.lastJobId = data.job_id;
+      btn.textContent = "Đã gửi vào hàng đợi!";
+      setTimeout(updateEditBtnLabel, 2200);
+      pollJobs();
+    };
+    renderH3RefStrip();
+    el("modalTogglePrompt").onclick = () => {
+      const box = el("modalPrompt");
+      const hidden = box.classList.toggle("hidden");
+      el("modalTogglePrompt").textContent = hidden ? "Hiện prompt" : "Ẩn prompt";
+    };
+    el("modalCopyPrompt").onclick = async () => {
+      if (state.modalItem) await navigator.clipboard.writeText(state.modalItem.prompt || "");
+    };
+    el("modalReuseBtn").onclick = async () => {
+      if (!state.modalItem) return;
+      const targetStyle = el("modalReuseStyle").value;
+      const newSeed = Math.floor(Math.random() * 900000) + 10000;
+      await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          style: targetStyle,
+          aspect_ratio: state.modalItem.aspect_ratio || el("aspectRatio").value,
+          use_ai_prompt: false,
+          idea: state.modalItem.idea || "",
+          manual_prompt: state.modalItem.prompt || "",
+          upscale: el("upscale").checked,
+          upscale_4k: el("upscale4k").checked,
+          enable_pe: el("enablePe").checked,
+          no_flowers: el("noFlowers").checked,
+          use_ref: false,
+          seed: newSeed,
+        }),
+      });
+      const btn = el("modalReuseBtn");
+      btn.textContent = "Đã gửi vào hàng đợi!";
+      setTimeout(() => { btn.textContent = "Dùng prompt cho style này"; }, 1800);
+      pollJobs();
+    };
+
+    el("toggleAllPromptsBtn").onclick = () => {
+      state.showAllPrompts = !state.showAllPrompts;
+      el("toggleAllPromptsBtn").textContent = state.showAllPrompts ? "Ẩn tất cả prompt" : "Hiện tất cả prompt";
+      renderGallery();
+    };
+
+    el("addPromptBtn").onclick = () => {
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      wrap.innerHTML = `
+        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+          <label style="margin:0;">Ô nhập prompt / ý tưởng thêm</label>
+          <button type="button" class="btn sm remove-extra-btn" style="flex:0 0 auto; padding:2px 8px;">×</button>
+        </div>
+        <textarea class="extra-prompt-input" placeholder="Nhập thêm ý tưởng hoặc prompt khác để chạy nối tiếp..."></textarea>
+      `;
+      wrap.querySelector(".remove-extra-btn").onclick = () => wrap.remove();
+      el("extraPromptsContainer").appendChild(wrap);
+    };
+
+    el("useAiPrompt").onchange = () => {
+      el("ideaWrap").style.display = el("useAiPrompt").checked ? "block" : "none";
+    };
+
+    let img2PromptDataUrl = "";
+    el("useImg2Prompt").onchange = () => {
+      el("img2PromptWrap").style.display = el("useImg2Prompt").checked ? "block" : "none";
+    };
+    el("img2PromptPickBtn").onclick = () => el("img2PromptFile").click();
+    el("img2PromptFile").onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      el("img2PromptName").textContent = f.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        img2PromptDataUrl = reader.result;
+        el("img2PromptPreview").src = img2PromptDataUrl;
+        el("img2PromptPreview").style.display = "block";
+      };
+      reader.readAsDataURL(f);
+    };
+    el("runImg2PromptBtn").onclick = async () => {
+      if (!img2PromptDataUrl) {
+        alert("Vui lòng chọn 1 ảnh trước!");
+        return;
+      }
+      const btn = el("runImg2PromptBtn");
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang phân tích ảnh...";
+      try {
+        const res = await fetch("/api/img2prompt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: img2PromptDataUrl }),
+        });
+        const data = await res.json();
+        if (data.error) {
+          alert("Lỗi: " + data.error);
+        } else if (data.prompt) {
+          el("manualPrompt").value = data.prompt;
+          el("useAiPrompt").checked = false;
+          el("ideaWrap").style.display = "none";
+          el("manualPrompt").focus();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    };
+    el("useRef").onchange = () => {
+      el("refOptions").style.display = el("useRef").checked ? "block" : "none";
+    };
+    el("style").onchange = () => {
+      el("h3PeWrap").style.display = el("style").value === "h3_image" ? "flex" : "none";
+    };
+    el("randSeedBtn").onclick = () => {
+      el("seed").value = Math.floor(Math.random() * 900000) + 10000;
+    };
+
+    const createRefs = [];
+
+    function renderCreateRefStrip() {
+      const strip = el("createRefStrip");
+      strip.innerHTML = "";
+      createRefs.forEach((rf, idx) => {
+        const div = document.createElement("div");
+        div.className = "ref-thumb";
+        div.title = `${rf.name} (bấm để chèn <Picture ${idx + 1}>)`;
+        div.innerHTML = `
+          <img src="${rf.previewUrl}" alt="${rf.name}" />
+          <span class="ref-tag">Pic ${idx + 1}</span>
+          <button type="button" class="ref-del" title="Xóa ảnh tham chiếu">×</button>
+        `;
+        div.onclick = (e) => {
+          if (e.target.classList.contains("ref-del")) return;
+          const targetTa = el("useAiPrompt").checked ? el("idea") : el("manualPrompt");
+          targetTa.value += (targetTa.value && !targetTa.value.endsWith(" ") ? " " : "") + `<Picture ${idx + 1}> `;
+          targetTa.focus();
+        };
+        div.querySelector(".ref-del").onclick = () => {
+          createRefs.splice(idx, 1);
+          state.refFilename = createRefs[0]?.serverFilename || "";
+          renderCreateRefStrip();
+        };
+        strip.appendChild(div);
+      });
+      if (createRefs.length < 6) {
+        const add = document.createElement("div");
+        add.className = "ref-add";
+        add.title = "Thêm ảnh tham chiếu";
+        add.textContent = "+";
+        add.onclick = () => el("refFile").click();
+        strip.appendChild(add);
+      }
+    }
+    renderCreateRefStrip();
+
+    el("openSketchBtn").onclick = () => openSketchModal();
+
+    // Composition Sketch Tool
+    const sketchState = {
+      tool: "pen",
+      color: "#111827",
+      size: 8,
+      drawing: false,
+      startX: 0,
+      startY: 0,
+      history: [],
+      snapshot: null,
+    };
+
+    function getSketchDimensions(arText) {
+      const code = (arText || "9:16").split(" ")[0];
+      const map = {
+        "9:16": [450, 800],
+        "16:9": [960, 540],
+        "1:1": [640, 640],
+        "2:3": [520, 780],
+        "3:2": [780, 520],
+        "3:4": [540, 720],
+        "4:3": [720, 540],
+        "21:9": [980, 420],
+      };
+      return map[code] || [640, 640];
+    }
+
+    function pushSketchHistory() {
+      const cv = el("sketchCanvas");
+      const ctx = cv.getContext("2d");
+      sketchState.history.push(ctx.getImageData(0, 0, cv.width, cv.height));
+      if (sketchState.history.length > 25) sketchState.history.shift();
+    }
+
+    function resetSketchCanvas(w, h) {
+      const cv = el("sketchCanvas");
+      cv.width = w;
+      cv.height = h;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      sketchState.history = [];
+      pushSketchHistory();
+    }
+
+    function openSketchModal() {
+      const ar = el("aspectRatio").value || "9:16 (Portrait Widescreen)";
+      const [w, h] = getSketchDimensions(ar);
+      el("sketchRatioLabel").textContent = `(${ar.split(" ")[0]} • ${w}×${h})`;
+      const cv = el("sketchCanvas");
+      if (cv.width !== w || cv.height !== h || sketchState.history.length === 0) {
+        resetSketchCanvas(w, h);
+      }
+      el("sketchModal").classList.add("open");
+    }
+
+    el("sketchCloseBtn").onclick = () => el("sketchModal").classList.remove("open");
+    el("sketchModal").onclick = (e) => {
+      if (e.target === el("sketchModal")) el("sketchModal").classList.remove("open");
+    };
+
+    document.querySelectorAll(".sketch-tool-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if (typeof commitActiveStamp === "function") commitActiveStamp();
+        sketchState.tool = btn.dataset.tool;
+        document.querySelectorAll(".sketch-tool-btn").forEach((b) => {
+          b.style.borderColor = b === btn ? "var(--accent)" : "";
+        });
+      };
+    });
+
+    document.querySelectorAll(".sketch-swatch").forEach((sw) => {
+      sw.onclick = () => {
+        sketchState.color = sw.dataset.color;
+        el("sketchColorPicker").value = sw.dataset.color;
+        document.querySelectorAll(".sketch-swatch").forEach((s) => {
+          s.style.borderColor = s === sw ? "#fff" : "transparent";
+        });
+        if (sketchState.activeStamp) {
+          sketchState.activeStamp.color = sketchState.color;
+          renderActiveStamp();
+        } else if (sketchState.tool === "eraser") {
+          document.querySelector('.sketch-tool-btn[data-tool="pen"]').click();
+        }
+      };
+    });
+
+    el("sketchColorPicker").oninput = (e) => {
+      sketchState.color = e.target.value;
+      document.querySelectorAll(".sketch-swatch").forEach((s) => { s.style.borderColor = "transparent"; });
+      if (sketchState.activeStamp) {
+        sketchState.activeStamp.color = sketchState.color;
+        renderActiveStamp();
+      } else if (sketchState.tool === "eraser") {
+        document.querySelector('.sketch-tool-btn[data-tool="pen"]').click();
+      }
+    };
+
+    el("sketchSize").oninput = (e) => {
+      sketchState.size = parseInt(e.target.value, 10);
+      el("sketchSizeVal").textContent = `${sketchState.size}px`;
+      if (sketchState.activeStamp) {
+        sketchState.activeStamp.lw = sketchState.size;
+        renderActiveStamp();
+      }
+    };
+
+    el("sketchUndoBtn").onclick = () => {
+      if (sketchState.activeStamp) {
+        el("sketchCanvas").getContext("2d").putImageData(sketchState.activeStamp.base, 0, 0);
+        sketchState.activeStamp = null;
+        updateStampButtons();
+        return;
+      }
+      if (sketchState.history.length <= 1) return;
+      sketchState.history.pop();
+      const prev = sketchState.history[sketchState.history.length - 1];
+      el("sketchCanvas").getContext("2d").putImageData(prev, 0, 0);
+    };
+
+    el("sketchClearBtn").onclick = () => {
+      sketchState.activeStamp = null;
+      updateStampButtons();
+      const cv = el("sketchCanvas");
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      pushSketchHistory();
+    };
+
+    function drawSketchFigure(ctx, cx, footY, h, color = "#ef4444", fill = "rgba(239,68,68,0.18)") {
+      const headR = h * 0.11;
+      const headY = footY - h + headR;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = fill;
+      ctx.lineWidth = Math.max(3, h * 0.018);
+      // Head
+      ctx.beginPath();
+      ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Torso
+      const shY = headY + headR * 1.15;
+      const hipY = footY - h * 0.42;
+      const shW = headR * 1.55;
+      const hipW = headR * 1.15;
+      ctx.beginPath();
+      ctx.moveTo(cx - shW, shY);
+      ctx.lineTo(cx + shW, shY);
+      ctx.lineTo(cx + hipW, hipY);
+      ctx.lineTo(cx - hipW, hipY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Legs & arms
+      ctx.beginPath();
+      ctx.moveTo(cx - hipW * 0.6, hipY);
+      ctx.lineTo(cx - hipW * 0.75, footY);
+      ctx.moveTo(cx + hipW * 0.6, hipY);
+      ctx.lineTo(cx + hipW * 0.75, footY);
+      ctx.moveTo(cx - shW, shY);
+      ctx.lineTo(cx - shW * 1.35, hipY + h * 0.06);
+      ctx.moveTo(cx + shW, shY);
+      ctx.lineTo(cx + shW * 1.35, hipY + h * 0.06);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSketchPreset(preset) {
+      const cv = el("sketchCanvas");
+      const ctx = cv.getContext("2d");
+      const w = cv.width;
+      const h = cv.height;
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const lw = Math.max(3, Math.round(Math.min(w, h) * 0.006));
+
+      if (preset === "thirds") {
+        // Sky & ground split at 2/3
+        ctx.fillStyle = "rgba(59,130,246,0.10)";
+        ctx.fillRect(0, 0, w, h * 0.66);
+        ctx.fillStyle = "rgba(34,197,94,0.14)";
+        ctx.fillRect(0, h * 0.66, w, h * 0.34);
+        // Distant mountains
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.66);
+        ctx.lineTo(w * 0.25, h * 0.48);
+        ctx.lineTo(w * 0.52, h * 0.62);
+        ctx.lineTo(w * 0.78, h * 0.44);
+        ctx.lineTo(w, h * 0.60);
+        ctx.stroke();
+        // Sun / focal balance at top-right 1/3
+        ctx.strokeStyle = "#eab308";
+        ctx.fillStyle = "rgba(234,179,8,0.22)";
+        ctx.beginPath();
+        ctx.arc(w * 0.68, h * 0.28, Math.min(w, h) * 0.07, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Character at left 1/3 vertical line
+        drawSketchFigure(ctx, w * 0.33, h * 0.88, h * 0.54, "#ef4444", "rgba(239,68,68,0.20)");
+      } else if (preset === "symmetry") {
+        // Symmetrical corridor / pillars
+        ctx.fillStyle = "rgba(100,116,139,0.12)";
+        ctx.fillRect(0, 0, w * 0.16, h);
+        ctx.fillRect(w * 0.84, 0, w * 0.16, h);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = lw;
+        ctx.strokeRect(w * 0.03, h * 0.04, w * 0.12, h * 0.92);
+        ctx.strokeRect(w * 0.85, h * 0.04, w * 0.12, h * 0.92);
+        // Perspective lines to center
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w * 0.36, h * 0.32);
+        ctx.moveTo(w, 0); ctx.lineTo(w * 0.64, h * 0.32);
+        ctx.moveTo(0, h); ctx.lineTo(w * 0.36, h * 0.72);
+        ctx.moveTo(w, h); ctx.lineTo(w * 0.64, h * 0.72);
+        ctx.strokeRect(w * 0.36, h * 0.32, w * 0.28, h * 0.40);
+        ctx.stroke();
+        // Center hero figure
+        drawSketchFigure(ctx, w * 0.50, h * 0.86, h * 0.48, "#ef4444", "rgba(239,68,68,0.22)");
+      } else if (preset === "leading") {
+        // Horizon at 1/3
+        const vx = w * 0.52, vy = h * 0.34;
+        ctx.fillStyle = "rgba(59,130,246,0.10)";
+        ctx.fillRect(0, 0, w, vy);
+        ctx.fillStyle = "rgba(34,197,94,0.12)";
+        ctx.fillRect(0, vy, w, h - vy);
+        // Road / bridge converging
+        ctx.fillStyle = "rgba(100,116,139,0.20)";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.12, h);
+        ctx.lineTo(vx - w * 0.03, vy);
+        ctx.lineTo(vx + w * 0.03, vy);
+        ctx.lineTo(w * 0.88, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = lw;
+        ctx.stroke();
+        // Side poles / trees
+        ctx.strokeStyle = "#22c55e";
+        for (const t of [0.22, 0.45, 0.72]) {
+          const lx = vx + (w * 0.12 - vx) * t;
+          const rx = vx + (w * 0.88 - vx) * t;
+          const by = vy + (h - vy) * t;
+          const ph = h * 0.42 * t;
+          ctx.beginPath();
+          ctx.moveTo(lx, by); ctx.lineTo(lx, by - ph);
+          ctx.moveTo(rx, by); ctx.lineTo(rx, by - ph);
+          ctx.stroke();
+        }
+        drawSketchFigure(ctx, w * 0.48, h * 0.78, h * 0.36, "#ef4444", "rgba(239,68,68,0.22)");
+      } else if (preset === "framing") {
+        // Dark foreground arch / window frame
+        ctx.fillStyle = "rgba(17,24,39,0.28)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(w * 0.18, h * 0.12, w * 0.64, h * 0.76, Math.min(w, h) * 0.12);
+        ctx.fill();
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = lw * 1.5;
+        ctx.stroke();
+        // Inner horizon + character
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.18, h * 0.62);
+        ctx.lineTo(w * 0.82, h * 0.62);
+        ctx.stroke();
+        drawSketchFigure(ctx, w * 0.50, h * 0.82, h * 0.46, "#ef4444", "rgba(239,68,68,0.22)");
+      } else if (preset === "low_angle") {
+        // Very low horizon, dramatic upward tilt
+        ctx.fillStyle = "rgba(59,130,246,0.12)";
+        ctx.fillRect(0, 0, w, h * 0.82);
+        ctx.fillStyle = "rgba(34,197,94,0.16)";
+        ctx.fillRect(0, h * 0.82, w, h * 0.18);
+        // Tilted skyline / pillars
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.08, h * 0.85); ctx.lineTo(w * 0.22, h * 0.08);
+        ctx.moveTo(w * 0.92, h * 0.85); ctx.lineTo(w * 0.78, h * 0.08);
+        ctx.stroke();
+        // Giant hero towering up
+        drawSketchFigure(ctx, w * 0.50, h * 0.92, h * 0.76, "#ef4444", "rgba(239,68,68,0.22)");
+      } else if (preset === "high_angle") {
+        // Looking down from above
+        ctx.fillStyle = "rgba(100,116,139,0.12)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = lw;
+        // Converging floor grid / stairs downward
+        for (let i = 1; i <= 5; i++) {
+          const pad = i * 0.08;
+          ctx.strokeRect(w * pad, h * pad, w * (1 - pad * 2), h * (1 - pad * 2));
+        }
+        // Small figure near bottom-center
+        drawSketchFigure(ctx, w * 0.50, h * 0.72, h * 0.28, "#ef4444", "rgba(239,68,68,0.24)");
+      } else if (preset === "ots") {
+        // Over-the-shoulder foreground silhouette on left
+        ctx.fillStyle = "rgba(17,24,39,0.30)";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = lw * 1.3;
+        ctx.beginPath();
+        ctx.arc(w * 0.18, h * 0.44, Math.min(w, h) * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(w * 0.14, h * 0.88, w * 0.22, h * 0.34, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Main subject facing from right 1/3
+        drawSketchFigure(ctx, w * 0.67, h * 0.88, h * 0.58, "#ef4444", "rgba(239,68,68,0.22)");
+      } else if (preset === "closeup") {
+        // Dutch-angle close-up portrait
+        ctx.translate(w * 0.5, h * 0.5);
+        ctx.rotate(-0.14);
+        ctx.strokeStyle = "#ef4444";
+        ctx.fillStyle = "rgba(239,68,68,0.18)";
+        ctx.lineWidth = lw * 1.4;
+        const r = Math.min(w, h) * 0.22;
+        ctx.beginPath();
+        ctx.arc(0, -h * 0.08, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Shoulders
+        ctx.beginPath();
+        ctx.ellipse(0, h * 0.38, r * 2.1, h * 0.28, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Eye line
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = lw * 0.8;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.6, -h * 0.10);
+        ctx.lineTo(r * 0.6, -h * 0.10);
+        ctx.stroke();
+      } else if (preset === "mecha_guardian") {
+        // Giant mecha towering behind foreground character (Images 1 & 3)
+        ctx.fillStyle = "rgba(15,23,42,0.14)";
+        ctx.fillRect(0, 0, w, h);
+        // Huge mecha shoulders & chest armor
+        ctx.fillStyle = "rgba(59,130,246,0.18)";
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = lw * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.04, h);
+        ctx.lineTo(w * 0.10, h * 0.36);
+        ctx.lineTo(w * 0.34, h * 0.22);
+        ctx.lineTo(w * 0.66, h * 0.22);
+        ctx.lineTo(w * 0.90, h * 0.36);
+        ctx.lineTo(w * 0.96, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Mecha head & V-fin / glowing cyan visor
+        ctx.fillStyle = "rgba(59,130,246,0.24)";
+        ctx.beginPath();
+        ctx.rect(w * 0.38, h * 0.04, w * 0.24, h * 0.22);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = "#06b6d4";
+        ctx.lineWidth = lw * 2;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.40, h * 0.14);
+        ctx.lineTo(w * 0.50, h * 0.20);
+        ctx.lineTo(w * 0.60, h * 0.14);
+        ctx.stroke();
+        // Foreground character (half-body centered, holding sword)
+        ctx.fillStyle = "rgba(239,68,68,0.22)";
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = lw * 1.3;
+        const cr = Math.min(w, h) * 0.105;
+        ctx.beginPath();
+        ctx.arc(w * 0.50, h * 0.45, cr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w * 0.34, h);
+        ctx.lineTo(w * 0.38, h * 0.58);
+        ctx.lineTo(w * 0.62, h * 0.58);
+        ctx.lineTo(w * 0.66, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Vertical sword hilt in front
+        ctx.strokeStyle = "#eab308";
+        ctx.lineWidth = lw * 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.50, h * 0.62); ctx.lineTo(w * 0.50, h * 0.98);
+        ctx.moveTo(w * 0.43, h * 0.74); ctx.lineTo(w * 0.57, h * 0.74);
+        ctx.stroke();
+      } else if (preset === "spirit_beast") {
+        // Giant spirit beast looming upper-left + sweeping tails on right + character center-right (Images 2 & 4)
+        ctx.fillStyle = "rgba(6,78,59,0.12)";
+        ctx.fillRect(0, 0, w, h);
+        // Sweeping spirit tails / aura on right & top
+        ctx.strokeStyle = "#10b981";
+        ctx.fillStyle = "rgba(16,185,129,0.16)";
+        ctx.lineWidth = lw * 1.3;
+        for (const [cx1, cy1, ex, ey] of [
+          [w * 0.85, h * 0.15, w * 0.95, h * 0.55],
+          [w * 0.75, h * 0.35, w * 0.92, h * 0.88],
+          [w * 0.12, h * 0.55, w * 0.08, h * 0.95],
+        ]) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.55, h * 0.75);
+          ctx.quadraticCurveTo(cx1, cy1, ex, ey);
+          ctx.stroke();
+        }
+        // Giant spirit wolf/fox head on upper-left
+        ctx.beginPath();
+        ctx.moveTo(w * 0.10, h * 0.25);
+        ctx.lineTo(w * 0.14, h * 0.04); // left ear
+        ctx.lineTo(w * 0.25, h * 0.16);
+        ctx.lineTo(w * 0.36, h * 0.04); // right ear
+        ctx.lineTo(w * 0.42, h * 0.30);
+        ctx.lineTo(w * 0.34, h * 0.56); // snout
+        ctx.lineTo(w * 0.16, h * 0.48);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Glowing beast eyes
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath();
+        ctx.ellipse(w * 0.24, h * 0.34, lw * 2.5, lw * 1.2, 0.25, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.35, h * 0.35, lw * 2.5, lw * 1.2, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        // Foreground character center-right
+        ctx.fillStyle = "rgba(239,68,68,0.22)";
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = lw * 1.3;
+        const cr = Math.min(w, h) * 0.10;
+        ctx.beginPath();
+        ctx.arc(w * 0.54, h * 0.38, cr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w * 0.38, h);
+        ctx.lineTo(w * 0.43, h * 0.50);
+        ctx.lineTo(w * 0.65, h * 0.50);
+        ctx.lineTo(w * 0.70, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Vertical sword
+        ctx.strokeStyle = "#eab308";
+        ctx.lineWidth = lw * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.52, h * 0.56); ctx.lineTo(w * 0.52, h * 0.98);
+        ctx.moveTo(w * 0.46, h * 0.68); ctx.lineTo(w * 0.58, h * 0.68);
+        ctx.stroke();
+      } else if (preset === "land_mountain_lake") {
+        // Symmetrical mountain peaks + calm lake reflection
+        const hy = h * 0.54;
+        ctx.fillStyle = "rgba(59,130,246,0.10)";
+        ctx.fillRect(0, 0, w, hy);
+        ctx.fillStyle = "rgba(14,165,233,0.16)";
+        ctx.fillRect(0, hy, w, h - hy);
+        // Mountains above horizon
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.fillStyle = "rgba(100,116,139,0.22)";
+        ctx.lineWidth = lw * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, hy); ctx.lineTo(w * 0.22, h * 0.24); ctx.lineTo(w * 0.44, hy);
+        ctx.lineTo(w * 0.62, h * 0.16); ctx.lineTo(w * 0.85, hy); ctx.lineTo(w, h * 0.34);
+        ctx.lineTo(w, hy); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Mirror reflection in lake
+        ctx.strokeStyle = "rgba(30,58,138,0.45)";
+        ctx.beginPath();
+        ctx.moveTo(0, hy); ctx.lineTo(w * 0.22, h * 0.84); ctx.lineTo(w * 0.44, hy);
+        ctx.lineTo(w * 0.62, h * 0.92); ctx.lineTo(w * 0.85, hy);
+        ctx.stroke();
+        // Framing foreground rocks/trees
+        ctx.fillStyle = "rgba(21,128,61,0.26)";
+        ctx.strokeStyle = "#15803d";
+        ctx.beginPath();
+        ctx.moveTo(0, h); ctx.lineTo(0, h * 0.58); ctx.lineTo(w * 0.16, h); ctx.closePath();
+        ctx.moveTo(w, h); ctx.lineTo(w, h * 0.62); ctx.lineTo(w * 0.84, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (preset === "land_sunset_coast") {
+        // Dramatic cliff on left, sun at 1/3 right, ocean horizon
+        const hy = h * 0.56;
+        ctx.fillStyle = "rgba(249,115,22,0.12)";
+        ctx.fillRect(0, 0, w, hy);
+        ctx.fillStyle = "rgba(59,130,246,0.16)";
+        ctx.fillRect(0, hy, w, h - hy);
+        // Glowing sun
+        ctx.fillStyle = "rgba(234,179,8,0.32)";
+        ctx.strokeStyle = "#eab308";
+        ctx.lineWidth = lw * 1.3;
+        ctx.beginPath();
+        ctx.arc(w * 0.68, hy - h * 0.08, Math.min(w, h) * 0.09, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        // Cliff & headland
+        ctx.fillStyle = "rgba(17,24,39,0.26)";
+        ctx.strokeStyle = "#111827";
+        ctx.beginPath();
+        ctx.moveTo(0, h); ctx.lineTo(0, h * 0.28); ctx.lineTo(w * 0.26, h * 0.46);
+        ctx.lineTo(w * 0.38, hy); ctx.lineTo(w * 0.18, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Ocean wave lines
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = lw;
+        for (const ry of [0.66, 0.76, 0.88]) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.25, h * ry);
+          ctx.quadraticCurveTo(w * 0.55, h * (ry - 0.03), w * 0.95, h * (ry + 0.02));
+          ctx.stroke();
+        }
+      } else if (preset === "land_forest_rays") {
+        // Forest trunks + diagonal sunbeams + winding path
+        ctx.fillStyle = "rgba(22,101,52,0.12)";
+        ctx.fillRect(0, 0, w, h);
+        // Winding forest path
+        ctx.fillStyle = "rgba(234,179,8,0.16)";
+        ctx.strokeStyle = "#92400e";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.34, h);
+        ctx.quadraticCurveTo(w * 0.44, h * 0.72, w * 0.54, h * 0.56);
+        ctx.lineTo(w * 0.60, h * 0.56);
+        ctx.quadraticCurveTo(w * 0.58, h * 0.74, w * 0.70, h);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Tree trunks
+        ctx.fillStyle = "rgba(21,128,61,0.22)";
+        ctx.strokeStyle = "#14532d";
+        for (const [tx, tw] of [[0.06, 0.09], [0.22, 0.06], [0.76, 0.07], [0.90, 0.09]]) {
+          ctx.fillRect(w * tx, 0, w * tw, h * 0.92);
+          ctx.strokeRect(w * tx, 0, w * tw, h * 0.92);
+        }
+        // Diagonal golden god-rays
+        ctx.strokeStyle = "rgba(234,179,8,0.65)";
+        ctx.lineWidth = lw * 2;
+        for (const ox of [0.15, 0.32, 0.48]) {
+          ctx.beginPath();
+          ctx.moveTo(w * ox, 0);
+          ctx.lineTo(w * (ox + 0.36), h * 0.85);
+          ctx.stroke();
+        }
+      } else if (preset === "land_city_street") {
+        // 1-point perspective urban / cyberpunk street
+        const vx = w * 0.50, vy = h * 0.46;
+        ctx.fillStyle = "rgba(15,23,42,0.14)";
+        ctx.fillRect(0, 0, w, h);
+        // Buildings left & right
+        ctx.fillStyle = "rgba(59,130,246,0.16)";
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = lw * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(vx - w * 0.08, vy - h * 0.14);
+        ctx.lineTo(vx - w * 0.08, vy + h * 0.08); ctx.lineTo(0, h * 0.82); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w, 0); ctx.lineTo(vx + w * 0.08, vy - h * 0.14);
+        ctx.lineTo(vx + w * 0.08, vy + h * 0.08); ctx.lineTo(w, h * 0.82); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Wet road converging
+        ctx.fillStyle = "rgba(100,116,139,0.20)";
+        ctx.strokeStyle = "#111827";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.08, h); ctx.lineTo(vx - w * 0.08, vy + h * 0.08);
+        ctx.lineTo(vx + w * 0.08, vy + h * 0.08); ctx.lineTo(w * 0.92, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Neon signs
+        ctx.strokeStyle = "#ec4899";
+        ctx.strokeRect(w * 0.08, h * 0.24, w * 0.14, h * 0.18);
+        ctx.strokeStyle = "#06b6d4";
+        ctx.strokeRect(w * 0.78, h * 0.20, w * 0.14, h * 0.22);
+      } else if (preset === "land_temple_gate") {
+        // Grand temple / torii gate atop stone steps
+        ctx.fillStyle = "rgba(59,130,246,0.10)";
+        ctx.fillRect(0, 0, w, h * 0.55);
+        // Stone steps
+        ctx.fillStyle = "rgba(100,116,139,0.18)";
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = lw;
+        for (let i = 0; i < 5; i++) {
+          const y = h * (0.62 + i * 0.075);
+          const inset = (4 - i) * 0.06;
+          ctx.fillRect(w * (0.14 + inset), y, w * (0.72 - inset * 2), h * 0.06);
+          ctx.strokeRect(w * (0.14 + inset), y, w * (0.72 - inset * 2), h * 0.06);
+        }
+        // Temple / Torii gate
+        ctx.fillStyle = "rgba(239,68,68,0.20)";
+        ctx.strokeStyle = "#b91c1c";
+        ctx.lineWidth = lw * 1.4;
+        ctx.fillRect(w * 0.32, h * 0.24, w * 0.06, h * 0.38);
+        ctx.strokeRect(w * 0.32, h * 0.24, w * 0.06, h * 0.38);
+        ctx.fillRect(w * 0.62, h * 0.24, w * 0.06, h * 0.38);
+        ctx.strokeRect(w * 0.62, h * 0.24, w * 0.06, h * 0.38);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.20, h * 0.22);
+        ctx.quadraticCurveTo(w * 0.50, h * 0.28, w * 0.80, h * 0.22);
+        ctx.lineTo(w * 0.76, h * 0.29);
+        ctx.lineTo(w * 0.24, h * 0.29);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (preset === "land_canyon_epic") {
+        // Dramatic diagonal canyon & waterfall
+        ctx.fillStyle = "rgba(59,130,246,0.10)";
+        ctx.fillRect(0, 0, w, h);
+        // Left & right canyon cliffs
+        ctx.fillStyle = "rgba(120,53,15,0.20)";
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = lw * 1.3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w * 0.42, h * 0.22); ctx.lineTo(w * 0.32, h); ctx.lineTo(0, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w, 0); ctx.lineTo(w * 0.56, h * 0.28); ctx.lineTo(w * 0.68, h); ctx.lineTo(w, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Waterfall plunging down center
+        ctx.fillStyle = "rgba(14,165,233,0.28)";
+        ctx.strokeStyle = "#0ea5e9";
+        ctx.fillRect(w * 0.44, h * 0.26, w * 0.12, h * 0.68);
+        ctx.strokeRect(w * 0.44, h * 0.26, w * 0.12, h * 0.68);
+        // Distant sun above gorge
+        ctx.strokeStyle = "#eab308";
+        ctx.beginPath();
+        ctx.arc(w * 0.50, h * 0.14, Math.min(w, h) * 0.06, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (preset === "land_foreground") {
+        // Prominent foreground anchor on lower-left + open meadow & clouds
+        const hy = h * 0.60;
+        ctx.fillStyle = "rgba(59,130,246,0.08)";
+        ctx.fillRect(0, 0, w, hy);
+        ctx.fillStyle = "rgba(34,197,94,0.14)";
+        ctx.fillRect(0, hy, w, h - hy);
+        ctx.strokeStyle = "#16a34a";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(0, hy); ctx.lineTo(w, hy);
+        ctx.stroke();
+        // Distant cloud bank
+        ctx.strokeStyle = "#64748b";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.30, hy);
+        ctx.quadraticCurveTo(w * 0.45, h * 0.36, w * 0.62, h * 0.42);
+        ctx.quadraticCurveTo(w * 0.78, h * 0.24, w * 0.96, h * 0.44);
+        ctx.stroke();
+        // Large foreground boulder / hay bale at lower-left 1/3
+        ctx.fillStyle = "rgba(234,179,8,0.28)";
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = lw * 1.4;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.28, h * 0.72, w * 0.16, h * 0.18, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else if (preset === "land_visual_impact") {
+        // Sweeping overlapping hills/ridges creating strong diagonal forms
+        ctx.fillStyle = "rgba(34,197,94,0.12)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#15803d";
+        ctx.lineWidth = lw * 1.3;
+        ctx.fillStyle = "rgba(22,163,74,0.18)";
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.42); ctx.quadraticCurveTo(w * 0.28, h * 0.18, w * 0.56, h * 0.36);
+        ctx.quadraticCurveTo(w * 0.80, h * 0.14, w, h * 0.30); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "rgba(21,128,61,0.20)";
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.64); ctx.quadraticCurveTo(w * 0.40, h * 0.48, w * 0.88, h * 0.18);
+        ctx.lineTo(w, h * 0.22); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Horizon ground band
+        ctx.fillStyle = "rgba(132,204,22,0.22)";
+        ctx.fillRect(0, h * 0.82, w, h * 0.18);
+        ctx.beginPath(); ctx.moveTo(0, h * 0.82); ctx.lineTo(w, h * 0.82); ctx.stroke();
+      } else if (preset === "land_river_lead") {
+        // S-curve winding river leading to distant mountain range
+        const hy = h * 0.28;
+        ctx.fillStyle = "rgba(59,130,246,0.08)";
+        ctx.fillRect(0, 0, w, hy);
+        ctx.fillStyle = "rgba(34,197,94,0.12)";
+        ctx.fillRect(0, hy, w, h - hy);
+        // Distant mountains
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(0, hy); ctx.lineTo(w * 0.18, h * 0.16); ctx.lineTo(w * 0.38, hy - h * 0.03);
+        ctx.lineTo(w * 0.62, h * 0.14); ctx.lineTo(w * 0.84, h * 0.22); ctx.lineTo(w, hy);
+        ctx.stroke();
+        // S-curve river
+        ctx.fillStyle = "rgba(14,165,233,0.28)";
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = lw * 1.3;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.56, hy + h * 0.04);
+        ctx.bezierCurveTo(w * 0.42, h * 0.46, w * 0.78, h * 0.62, w * 0.60, h);
+        ctx.lineTo(w * 0.82, h);
+        ctx.bezierCurveTo(w * 0.90, h * 0.62, w * 0.50, h * 0.46, w * 0.60, hy + h * 0.04);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (preset === "land_negative_space") {
+        // Vast open sky (negative space) + low minimal treeline horizon
+        const hy = h * 0.68;
+        ctx.fillStyle = "rgba(186,230,253,0.16)";
+        ctx.fillRect(0, 0, w, hy);
+        ctx.fillStyle = "rgba(34,197,94,0.16)";
+        ctx.fillRect(0, hy, w, h - hy);
+        ctx.strokeStyle = "#15803d";
+        ctx.fillStyle = "rgba(21,128,61,0.28)";
+        ctx.lineWidth = lw;
+        // Minimal distant treeline along 1/3 bottom
+        ctx.beginPath();
+        ctx.moveTo(0, hy);
+        for (let i = 1; i <= 12; i++) {
+          const tx = (w / 12) * i;
+          const peak = hy - h * (0.04 + (i % 3) * 0.025);
+          ctx.lineTo(tx - w * 0.04, peak);
+          ctx.lineTo(tx, hy);
+        }
+        ctx.fill(); ctx.stroke();
+      } else if (preset === "land_frame_bridge") {
+        // Natural cave/foliage/rock frame surrounding a distant bridge
+        ctx.fillStyle = "rgba(20,83,45,0.28)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, h * 0.45);
+        ctx.quadraticCurveTo(w * 0.25, h * 0.14, w * 0.52, h * 0.16);
+        ctx.quadraticCurveTo(w * 0.84, h * 0.18, w * 0.86, h * 0.52);
+        ctx.quadraticCurveTo(w * 0.82, h * 0.86, w * 0.48, h * 0.84);
+        ctx.quadraticCurveTo(w * 0.16, h * 0.82, w * 0.14, h * 0.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#14532d";
+        ctx.lineWidth = lw * 1.5;
+        ctx.stroke();
+        // Distant arched bridge inside frame
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = lw * 1.3;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, h * 0.56);
+        ctx.quadraticCurveTo(w * 0.50, h * 0.44, w * 0.84, h * 0.62);
+        ctx.moveTo(w * 0.24, h * 0.55); ctx.lineTo(w * 0.24, h * 0.72);
+        ctx.moveTo(w * 0.48, h * 0.50); ctx.lineTo(w * 0.48, h * 0.78);
+        ctx.moveTo(w * 0.72, h * 0.56); ctx.lineTo(w * 0.72, h * 0.72);
+        ctx.stroke();
+      } else if (preset === "land_triangles") {
+        // Dynamic intersecting triangular mountain slopes
+        ctx.fillStyle = "rgba(34,197,94,0.10)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#16a34a";
+        ctx.lineWidth = lw * 1.6;
+        // Left-to-right descending triangle slope + right-to-left counter-slope
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.14); ctx.lineTo(w * 0.82, h * 0.84);
+        ctx.moveTo(w, h * 0.16); ctx.lineTo(w * 0.18, h * 0.84);
+        ctx.moveTo(0, h * 0.76); ctx.lineTo(w * 0.28, h * 0.38);
+        ctx.moveTo(0, h * 0.84); ctx.lineTo(w, h * 0.84);
+        ctx.stroke();
+      }
+      ctx.restore();
+      pushSketchHistory();
+    }
+
+    el("toggleCharPresetsBtn").onclick = () => {
+      const body = el("charPresetsBody");
+      const hidden = body.style.display === "none";
+      body.style.display = hidden ? "flex" : "none";
+      el("toggleCharPresetsBtn").textContent = hidden ? "Rút gọn" : "Mở rộng";
+    };
+    el("toggleLandPresetsBtn").onclick = () => {
+      const body = el("landPresetsBody");
+      const hidden = body.style.display === "none";
+      body.style.display = hidden ? "flex" : "none";
+      el("toggleLandPresetsBtn").textContent = hidden ? "Rút gọn" : "Mở rộng";
+    };
+
+    document.querySelectorAll(".sketch-preset-btn").forEach((btn) => {
+      btn.onclick = () => drawSketchPreset(btn.dataset.preset);
+    });
+
+    function getSketchPoint(e) {
+      const cv = el("sketchCanvas");
+      const rect = cv.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (cv.width / rect.width),
+        y: (e.clientY - rect.top) * (cv.height / rect.height),
+      };
+    }
+
+    function updateStampButtons() {
+      const has = !!sketchState.activeStamp;
+      el("sketchCommitStampBtn").style.display = has ? "inline-flex" : "none";
+      el("sketchDelStampBtn").style.display = has ? "inline-flex" : "none";
+    }
+
+    function renderActiveStamp(drawBox = true) {
+      const st = sketchState.activeStamp;
+      if (!st) return;
+      const cv = el("sketchCanvas");
+      const ctx = cv.getContext("2d");
+      ctx.putImageData(st.base, 0, 0);
+      drawSketchStamp(ctx, st.type, st.x, st.y, st.x + st.w, st.y + st.h, st.color, st.lw);
+      if (drawBox) {
+        ctx.save();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(st.x, st.y, st.w, st.h);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#38bdf8";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        for (const [hx, hy] of [
+          [st.x, st.y],
+          [st.x + st.w, st.y],
+          [st.x, st.y + st.h],
+          [st.x + st.w, st.y + st.h],
+        ]) {
+          ctx.beginPath();
+          ctx.rect(hx - 6, hy - 6, 12, 12);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function commitActiveStamp() {
+      if (!sketchState.activeStamp) return;
+      renderActiveStamp(false);
+      sketchState.activeStamp = null;
+      updateStampButtons();
+      pushSketchHistory();
+    }
+
+    function hitTestStamp(pt) {
+      const st = sketchState.activeStamp;
+      if (!st) return null;
+      const r = 14;
+      const corners = [
+        ["nw", st.x, st.y],
+        ["ne", st.x + st.w, st.y],
+        ["sw", st.x, st.y + st.h],
+        ["se", st.x + st.w, st.y + st.h],
+      ];
+      for (const [name, hx, hy] of corners) {
+        if (Math.abs(pt.x - hx) <= r && Math.abs(pt.y - hy) <= r) return name;
+      }
+      if (pt.x >= st.x && pt.x <= st.x + st.w && pt.y >= st.y && pt.y <= st.y + st.h) return "move";
+      return null;
+    }
+
+    el("sketchCommitStampBtn").onclick = () => commitActiveStamp();
+    el("sketchDelStampBtn").onclick = () => {
+      if (!sketchState.activeStamp) return;
+      el("sketchCanvas").getContext("2d").putImageData(sketchState.activeStamp.base, 0, 0);
+      sketchState.activeStamp = null;
+      updateStampButtons();
+    };
+
+    el("sketchCanvas").addEventListener("pointerdown", (e) => {
+      const cv = el("sketchCanvas");
+      const ctx = cv.getContext("2d");
+      const pt = getSketchPoint(e);
+      if (sketchState.activeStamp) {
+        const hit = hitTestStamp(pt);
+        if (hit) {
+          sketchState.stampAction = hit;
+          sketchState.startX = pt.x;
+          sketchState.startY = pt.y;
+          sketchState.stampOrig = { ...sketchState.activeStamp };
+          cv.setPointerCapture(e.pointerId);
+          return;
+        }
+        commitActiveStamp();
+      }
+      sketchState.drawing = true;
+      sketchState.startX = pt.x;
+      sketchState.startY = pt.y;
+      cv.setPointerCapture(e.pointerId);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = sketchState.size;
+      ctx.strokeStyle = sketchState.tool === "eraser" ? "#ffffff" : sketchState.color;
+      if (sketchState.tool === "pen" || sketchState.tool === "eraser") {
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pt.x + 0.01, pt.y + 0.01);
+        ctx.stroke();
+      } else {
+        sketchState.snapshot = ctx.getImageData(0, 0, cv.width, cv.height);
+      }
+    });
+
+    function drawSketchStamp(ctx, type, x1, y1, x2, y2, color, lw) {
+      let bw = Math.abs(x2 - x1);
+      let bh = Math.abs(y2 - y1);
+      let bx = Math.min(x1, x2);
+      let by = Math.min(y1, y2);
+      if (bw < 12 && bh < 12) {
+        bw = type === "stamp_human" ? 110 : 160;
+        bh = type === "stamp_human" ? 210 : 180;
+        bx = x1 - bw / 2;
+        by = y1 - bh / 2;
+      }
+      bw = Math.max(30, bw);
+      bh = Math.max(30, bh);
+      const cx = bx + bw / 2;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = Math.max(2, lw);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      const fillShape = () => {
+        ctx.save();
+        ctx.globalAlpha = 0.16;
+        ctx.fill();
+        ctx.restore();
+        ctx.stroke();
+      };
+
+      if (type === "stamp_human") {
+        const hr = Math.min(bw * 0.24, bh * 0.11);
+        const hy = by + hr;
+        ctx.beginPath();
+        ctx.arc(cx, hy, hr, 0, Math.PI * 2);
+        fillShape();
+        const shY = hy + hr * 1.15;
+        const hipY = by + bh * 0.58;
+        const shW = bw * 0.32;
+        const hipW = bw * 0.20;
+        ctx.beginPath();
+        ctx.moveTo(cx - shW, shY);
+        ctx.lineTo(cx + shW, shY);
+        ctx.lineTo(cx + hipW, hipY);
+        ctx.lineTo(cx - hipW, hipY);
+        ctx.closePath();
+        fillShape();
+        ctx.beginPath();
+        ctx.moveTo(cx - hipW * 0.65, hipY); ctx.lineTo(cx - bw * 0.24, by + bh);
+        ctx.moveTo(cx + hipW * 0.65, hipY); ctx.lineTo(cx + bw * 0.24, by + bh);
+        ctx.moveTo(cx - shW, shY); ctx.lineTo(bx + bw * 0.04, hipY + bh * 0.05);
+        ctx.moveTo(cx + shW, shY); ctx.lineTo(bx + bw * 0.96, hipY + bh * 0.05);
+        ctx.stroke();
+      } else if (type === "stamp_mecha") {
+        // Head + V-fin
+        const headW = bw * 0.26, headH = bh * 0.18;
+        ctx.beginPath();
+        ctx.rect(cx - headW / 2, by + bh * 0.04, headW, headH);
+        fillShape();
+        ctx.beginPath();
+        ctx.moveTo(cx - headW * 0.9, by); ctx.lineTo(cx, by + bh * 0.08); ctx.lineTo(cx + headW * 0.9, by);
+        ctx.moveTo(cx - headW * 0.35, by + bh * 0.13); ctx.lineTo(cx + headW * 0.35, by + bh * 0.13);
+        ctx.stroke();
+        // Broad angular shoulders & chest
+        ctx.beginPath();
+        ctx.moveTo(bx + bw * 0.04, by + bh * 0.28);
+        ctx.lineTo(cx - bw * 0.22, by + bh * 0.18);
+        ctx.lineTo(cx + bw * 0.22, by + bh * 0.18);
+        ctx.lineTo(bx + bw * 0.96, by + bh * 0.28);
+        ctx.lineTo(bx + bw * 0.88, by + bh * 0.56);
+        ctx.lineTo(cx + bw * 0.22, by + bh * 0.60);
+        ctx.lineTo(cx - bw * 0.22, by + bh * 0.60);
+        ctx.lineTo(bx + bw * 0.12, by + bh * 0.56);
+        ctx.closePath();
+        fillShape();
+        // Heavy mecha legs & arms
+        ctx.beginPath();
+        ctx.rect(bx + bw * 0.02, by + bh * 0.34, bw * 0.16, bh * 0.38);
+        ctx.rect(bx + bw * 0.82, by + bh * 0.34, bw * 0.16, bh * 0.38);
+        ctx.rect(cx - bw * 0.24, by + bh * 0.60, bw * 0.18, bh * 0.38);
+        ctx.rect(cx + bw * 0.06, by + bh * 0.60, bw * 0.18, bh * 0.38);
+        fillShape();
+      } else if (type === "stamp_beast") {
+        // Spirit beast / fox-wolf with ears, snout, body & flowing tails
+        ctx.beginPath();
+        ctx.moveTo(bx + bw * 0.10, by + bh * 0.32);
+        ctx.lineTo(bx + bw * 0.14, by + bh * 0.04); // left ear
+        ctx.lineTo(bx + bw * 0.26, by + bh * 0.20);
+        ctx.lineTo(bx + bw * 0.40, by + bh * 0.04); // right ear
+        ctx.lineTo(bx + bw * 0.46, by + bh * 0.34);
+        ctx.lineTo(bx + bw * 0.34, by + bh * 0.60); // snout
+        ctx.lineTo(bx + bw * 0.14, by + bh * 0.52);
+        ctx.closePath();
+        fillShape();
+        // Eyes
+        ctx.beginPath();
+        ctx.moveTo(bx + bw * 0.20, by + bh * 0.36); ctx.lineTo(bx + bw * 0.27, by + bh * 0.39);
+        ctx.moveTo(bx + bw * 0.39, by + bh * 0.36); ctx.lineTo(bx + bw * 0.32, by + bh * 0.39);
+        ctx.stroke();
+        // Body + legs
+        ctx.beginPath();
+        ctx.ellipse(bx + bw * 0.56, by + bh * 0.64, bw * 0.22, bh * 0.18, -0.15, 0, Math.PI * 2);
+        fillShape();
+        ctx.beginPath();
+        ctx.moveTo(bx + bw * 0.44, by + bh * 0.78); ctx.lineTo(bx + bw * 0.40, by + bh * 0.98);
+        ctx.moveTo(bx + bw * 0.68, by + bh * 0.76); ctx.lineTo(bx + bw * 0.72, by + bh * 0.98);
+        // Sweeping tails
+        ctx.moveTo(bx + bw * 0.74, by + bh * 0.62);
+        ctx.quadraticCurveTo(bx + bw * 0.98, by + bh * 0.35, bx + bw * 0.88, by + bh * 0.12);
+        ctx.moveTo(bx + bw * 0.76, by + bh * 0.68);
+        ctx.quadraticCurveTo(bx + bw * 1.00, by + bh * 0.58, bx + bw * 0.96, by + bh * 0.32);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    el("sketchCanvas").addEventListener("pointermove", (e) => {
+      const cv = el("sketchCanvas");
+      const ctx = cv.getContext("2d");
+      const pt = getSketchPoint(e);
+      if (sketchState.stampAction && sketchState.activeStamp && sketchState.stampOrig) {
+        const o = sketchState.stampOrig;
+        const st = sketchState.activeStamp;
+        const dx = pt.x - sketchState.startX;
+        const dy = pt.y - sketchState.startY;
+        const minS = 30;
+        if (sketchState.stampAction === "move") {
+          st.x = o.x + dx;
+          st.y = o.y + dy;
+        } else {
+          let x1 = o.x, y1 = o.y, x2 = o.x + o.w, y2 = o.y + o.h;
+          if (sketchState.stampAction.includes("w")) x1 = Math.min(x2 - minS, o.x + dx);
+          if (sketchState.stampAction.includes("e")) x2 = Math.max(x1 + minS, o.x + o.w + dx);
+          if (sketchState.stampAction.includes("n")) y1 = Math.min(y2 - minS, o.y + dy);
+          if (sketchState.stampAction.includes("s")) y2 = Math.max(y1 + minS, o.y + o.h + dy);
+          st.x = x1; st.y = y1; st.w = x2 - x1; st.h = y2 - y1;
+        }
+        renderActiveStamp();
+        return;
+      }
+      if (!sketchState.drawing && sketchState.activeStamp) {
+        const hit = hitTestStamp(pt);
+        cv.style.cursor = hit === "move" ? "move" : (hit === "nw" || hit === "se" ? "nwse-resize" : (hit === "ne" || hit === "sw" ? "nesw-resize" : "crosshair"));
+        return;
+      }
+      if (!sketchState.drawing) return;
+      if (sketchState.tool === "pen" || sketchState.tool === "eraser") {
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      } else if (sketchState.snapshot) {
+        ctx.putImageData(sketchState.snapshot, 0, 0);
+        if (sketchState.tool.startsWith("stamp_")) {
+          drawSketchStamp(ctx, sketchState.tool, sketchState.startX, sketchState.startY, pt.x, pt.y, sketchState.color, sketchState.size);
+        } else {
+          ctx.beginPath();
+          if (sketchState.tool === "line") {
+            ctx.moveTo(sketchState.startX, sketchState.startY);
+            ctx.lineTo(pt.x, pt.y);
+          } else if (sketchState.tool === "rect") {
+            ctx.rect(sketchState.startX, sketchState.startY, pt.x - sketchState.startX, pt.y - sketchState.startY);
+          } else if (sketchState.tool === "circle") {
+            const rx = Math.abs(pt.x - sketchState.startX) / 2;
+            const ry = Math.abs(pt.y - sketchState.startY) / 2;
+            const cx = (sketchState.startX + pt.x) / 2;
+            const cy = (sketchState.startY + pt.y) / 2;
+            ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          }
+          ctx.stroke();
+        }
+      }
+    });
+
+    el("sketchCanvas").addEventListener("pointerup", (e) => {
+      if (sketchState.stampAction) {
+        sketchState.stampAction = null;
+        sketchState.stampOrig = null;
+        return;
+      }
+      if (!sketchState.drawing) return;
+      if (sketchState.tool.startsWith("stamp_") && sketchState.snapshot) {
+        const pt = getSketchPoint(e);
+        let bw = Math.abs(pt.x - sketchState.startX);
+        let bh = Math.abs(pt.y - sketchState.startY);
+        let bx = Math.min(sketchState.startX, pt.x);
+        let by = Math.min(sketchState.startY, pt.y);
+        if (bw < 12 && bh < 12) {
+          bw = sketchState.tool === "stamp_human" ? 110 : 160;
+          bh = sketchState.tool === "stamp_human" ? 210 : 180;
+          bx = sketchState.startX - bw / 2;
+          by = sketchState.startY - bh / 2;
+        }
+        sketchState.activeStamp = {
+          type: sketchState.tool,
+          x: bx,
+          y: by,
+          w: Math.max(30, bw),
+          h: Math.max(30, bh),
+          color: sketchState.color,
+          lw: sketchState.size,
+          base: sketchState.snapshot,
+        };
+        sketchState.drawing = false;
+        sketchState.snapshot = null;
+        updateStampButtons();
+        renderActiveStamp();
+        return;
+      }
+      sketchState.drawing = false;
+      sketchState.snapshot = null;
+      pushSketchHistory();
+    });
+
+    el("sketchUseBtn").onclick = async () => {
+      commitActiveStamp();
+      const btn = el("sketchUseBtn");
+      const oldText = btn.textContent;
+      btn.textContent = "Đang lưu...";
+      btn.disabled = true;
+      try {
+        const dataUrl = el("sketchCanvas").toDataURL("image/png");
+        const name = `phac_thao_${Date.now()}.png`;
+        const res = await fetch("/api/upload_ref", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, data: dataUrl }),
+        });
+        const data = await res.json();
+        if (data.filename) {
+          if (createRefs.length >= 6) createRefs.pop();
+          createRefs.unshift({ name: "Phác thảo bố cục", previewUrl: dataUrl, serverFilename: data.filename });
+          state.refFilename = createRefs[0].serverFilename;
+          renderCreateRefStrip();
+          el("useRef").checked = true;
+          el("refOptions").style.display = "block";
+          el("onlyCharacter").checked = false;
+          if (parseFloat(el("denoise").value || "0.75") === 0.75) {
+            el("denoise").value = "0.80";
+          }
+          el("sketchModal").classList.remove("open");
+        }
+      } finally {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    };
+
+    el("refFile").onchange = async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        if (createRefs.length >= 6) break;
+        const dataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+        const res = await fetch("/api/upload_ref", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: file.name, data: dataUrl }),
+        });
+        const data = await res.json();
+        if (data.filename) {
+          createRefs.push({ name: file.name, previewUrl: dataUrl, serverFilename: data.filename });
+          state.refFilename = createRefs[0].serverFilename;
+          renderCreateRefStrip();
+        }
+      }
+      e.target.value = "";
+    };
+
+    const SKETCH_PRESET_TAGS = [
+      { preset: "thirds", tag: "@1/3", label: "📐 1/3 (Rule of Thirds)", group: "Có người", prompt: "rule of thirds composition, main subject positioned off-center on the left vertical third line looking toward open space on the right, never center-frame" },
+      { preset: "symmetry", tag: "@đối xứng", label: "🏛️ Đối xứng", group: "Có người", prompt: "strictly symmetrical centered composition, subject standing dead-center flanked by balanced symmetrical architecture converging inward" },
+      { preset: "leading", tag: "@đường dẫn", label: "🛤️ Đường dẫn (Có người)", group: "Có người", prompt: "strong leading lines composition, pathway or corridor converging toward a vanishing point in the upper third guiding the eye to the subject" },
+      { preset: "framing", tag: "@khung trong khung", label: "🖼️ Khung trong khung", group: "Có người", prompt: "frame-within-a-frame composition, dark foreground archway or window frame surrounding the lit subject in the midground" },
+      { preset: "low_angle", tag: "@góc thấp", label: "🦅 Góc thấp", group: "Có người", prompt: "dramatic low-angle worm's-eye view shot looking upward, very low horizon, imposing subject towering against the sky" },
+      { preset: "high_angle", tag: "@góc cao", label: "🚁 Góc cao", group: "Có người", prompt: "high-angle bird's-eye view shot looking steeply downward from above, subject framed against wide ground geometry" },
+      { preset: "ots", tag: "@qua vai", label: "🎥 Qua vai (OTS)", group: "Có người", prompt: "cinematic over-the-shoulder (OTS) shot, dark blurred foreground shoulder and head silhouette on the left edge framing the main subject on the right third" },
+      { preset: "closeup", tag: "@cận mặt", label: "🎭 Cận mặt", group: "Có người", prompt: "cinematic close-up portrait with subtle Dutch-angle tilt, face and shoulders filling the frame, dramatic side lighting" },
+      { preset: "mecha_guardian", tag: "@mecha hộ vệ", label: "🤖 Mecha Hộ Vệ", group: "Có người", prompt: "heroic low-angle composition, colossal armored mecha guardian towering symmetrically in the background behind the smaller foreground character centered in front" },
+      { preset: "spirit_beast", tag: "@linh thú", label: "🦊 Linh Thú", group: "Có người", prompt: "dramatic fantasy composition, giant spirit beast head with glowing eyes looming from the upper-left behind the foreground character on the center-right, sweeping spirit tails wrapping the right side" },
+      { preset: "land_foreground", tag: "@tiền cảnh", label: "🌾 Tiền cảnh", group: "Phong cảnh", prompt: "landscape composition with a prominent, sharp foreground anchor object on the lower-left third leading into an open sweeping vista and distant horizon, no people" },
+      { preset: "land_visual_impact", tag: "@ấn tượng", label: "⛰️ Ấn tượng (Đồi dốc)", group: "Phong cảnh", prompt: "dynamic landscape composition with sweeping overlapping diagonal hill ridges and rhythmic terrain curves, no people" },
+      { preset: "land_river_lead", tag: "@đường dẫn sông", label: "〰️ Đường dẫn (Sông)", group: "Phong cảnh", prompt: "landscape composition with an S-curve winding river meandering from the bottom foreground toward distant mountains on the horizon, no people" },
+      { preset: "land_negative_space", tag: "@không gian âm", label: "☁️ Không gian âm", group: "Phong cảnh", prompt: "minimalist negative-space landscape composition, very low horizon line in the bottom third with vast open sky dominating the upper two-thirds, no people" },
+      { preset: "land_frame_bridge", tag: "@khung cầu", label: "🌉 Khung trong khung (Cầu)", group: "Phong cảnh", prompt: "landscape frame-within-a-frame composition, dark natural cave arch or foliage framing a distant bridge and valley in the center, no people" },
+      { preset: "land_triangles", tag: "@tam giác", label: "🔺 Tam giác", group: "Phong cảnh", prompt: "dynamic triangular landscape composition, intersecting diagonal mountain slopes forming bold geometric triangles across the frame, no people" },
+      { preset: "land_mountain_lake", tag: "@núi hồ", label: "🏔️ Núi & Hồ", group: "Phong cảnh", prompt: "symmetrical mountain and calm lake reflection landscape composition, jagged peaks mirrored cleanly in still foreground water, no people" },
+      { preset: "land_sunset_coast", tag: "@bờ biển", label: "🌅 Bờ biển / Hoàng hôn", group: "Phong cảnh", prompt: "dramatic coastal sunset composition, dark cliffside headland on the left third balancing a glowing sun near the right horizon over ocean waves, no people" },
+      { preset: "land_forest_rays", tag: "@rừng sâu", label: "🌲 Rừng sâu", group: "Phong cảnh", prompt: "deep forest composition, tall vertical tree trunks creating depth with diagonal golden sunbeams cutting through the canopy onto a winding path, no people" },
+      { preset: "land_city_street", tag: "@phố đêm", label: "🏙️ Phố đêm / Đô thị", group: "Phong cảnh", prompt: "one-point perspective urban street composition, towering buildings on both sides converging to a distant vanishing point down a wet reflective road, no people" },
+      { preset: "land_temple_gate", tag: "@đền cổ", label: "🏯 Đền cổ", group: "Phong cảnh", prompt: "monumental architectural composition, stone steps ascending centrally toward a grand traditional temple gate against misty mountains, no people" },
+      { preset: "land_canyon_epic", tag: "@vực sâu", label: "🌌 Vực sâu / Thác nước", group: "Phong cảnh", prompt: "epic vertical gorge composition, steep canyon cliffs framing a plunging waterfall down the center with rising mist, no people" },
+    ];
+
+    function normVn(s) {
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+    }
+
+    const createAtMenu = el("createAtMenu");
+    let activeCreateTa = null;
+    function setupCreateAtMenu(ta) {
+      ta.addEventListener("input", () => {
+        const pos = ta.selectionStart || 0;
+        const before = ta.value.slice(0, pos);
+        const m = before.match(/@([^\n@]*)$/);
+        if (!m) { createAtMenu.style.display = "none"; return; }
+        activeCreateTa = ta;
+        const q = normVn(m[1].trim());
+        const matches = SKETCH_PRESET_TAGS.filter((x) => !q || normVn(x.tag).includes(q) || normVn(x.label).includes(q));
+        if (!matches.length) { createAtMenu.style.display = "none"; return; }
+        createAtMenu.innerHTML = "";
+        matches.slice(0, 12).forEach((x) => {
+          const item = document.createElement("div");
+          item.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; cursor:pointer; border-radius:6px; font-size:12px;";
+          item.onmouseenter = () => { item.style.background = "var(--card)"; };
+          item.onmouseleave = () => { item.style.background = "transparent"; };
+          item.innerHTML = `<span><b>${x.tag}</b> <span style="color:var(--muted);">(${x.label})</span></span><span style="font-size:10px; color:var(--muted);">${x.group}</span>`;
+          item.onmousedown = (ev) => {
+            ev.preventDefault();
+            const cur = ta.selectionStart || 0;
+            const bef = ta.value.slice(0, cur);
+            const aft = ta.value.slice(cur);
+            const newBef = bef.replace(/@([^\n@]*)$/, `${x.tag} `);
+            ta.value = newBef + aft;
+            ta.selectionStart = ta.selectionEnd = newBef.length;
+            createAtMenu.style.display = "none";
+            ta.focus();
+          };
+          createAtMenu.appendChild(item);
+        });
+        const parentField = ta.closest(".field");
+        if (parentField && createAtMenu.parentElement !== parentField) parentField.appendChild(createAtMenu);
+        createAtMenu.style.display = "block";
+      });
+      ta.addEventListener("keydown", (e) => {
+        if (createAtMenu.style.display === "block" && e.key === "Escape") createAtMenu.style.display = "none";
+      });
+    }
+    setupCreateAtMenu(el("idea"));
+    setupCreateAtMenu(el("manualPrompt"));
+    document.addEventListener("click", (e) => {
+      if (e.target !== el("idea") && e.target !== el("manualPrompt") && !createAtMenu.contains(e.target)) {
+        createAtMenu.style.display = "none";
+      }
+    });
+
+    function applyCompositionTagToPrompt(text) {
+      if (!text || !text.includes("@")) return text;
+      const sorted = [...SKETCH_PRESET_TAGS].sort((a, b) => b.tag.length - a.tag.length);
+      let out = text;
+      for (const item of sorted) {
+        const normTag = normVn(item.tag);
+        const idx = normVn(out).indexOf(normTag);
+        if (idx !== -1) {
+          out = (out.slice(0, idx) + out.slice(idx + item.tag.length)).replace(/\s{2,}/g, " ").trim();
+          out = out.replace(/(sử dụng|dùng|theo)\s+bố\s+cục\s*$/i, "").trim();
+          out = `${out} [STRICT COMPOSITION: ${item.prompt}]`.trim();
+        }
+      }
+      return out;
+    }
+
+    el("generateBtn").onclick = async () => {
+      const useAi = el("useAiPrompt").checked;
+      const ar = el("aspectRatio").value;
+      const baseSeed = parseInt(el("seed").value || "12345", 10);
+      const ideaText = applyCompositionTagToPrompt(el("idea").value);
+      const manualText = applyCompositionTagToPrompt(el("manualPrompt").value);
+
+      const manualRefs = createRefs.map((r) => r.serverFilename);
+      const basePayload = {
+        style: el("style").value,
+        aspect_ratio: ar,
+        use_ai_prompt: useAi,
+        idea: ideaText,
+        manual_prompt: manualText,
+        upscale: true,
+        upscale_4k: false,
+        enable_pe: el("enablePe").checked,
+        no_flowers: true,
+        use_ref: el("useRef").checked,
+        ref_filename: createRefs[0]?.serverFilename || state.refFilename,
+        ref_filenames: manualRefs,
+        only_character: el("onlyCharacter").checked,
+        denoise: parseFloat(el("denoise").value || "0.75"),
+        seed: baseSeed,
+      };
+      await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(basePayload),
+      });
+
+      const extras = Array.from(document.querySelectorAll(".extra-prompt-input"))
+        .map((ta) => ta.value.trim())
+        .filter(Boolean);
+      for (let i = 0; i < extras.length; i++) {
+        const exText = applyCompositionTagToPrompt(extras[i]);
+        await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...basePayload,
+            idea: useAi ? exText : basePayload.idea,
+            manual_prompt: useAi ? basePayload.manual_prompt : exText,
+            seed: baseSeed + (i + 1) * 17,
+          }),
+        });
+      }
+
+      el("seed").value = Math.floor(Math.random() * 900000) + 10000;
+      pollJobs();
+    };
+
+    el("toggleBatchBtn").onclick = () => {
+      const body = el("batchBody");
+      const hidden = body.style.display === "none";
+      body.style.display = hidden ? "block" : "none";
+      el("toggleBatchBtn").textContent = hidden ? "Rút gọn" : "Mở rộng";
+    };
+
+    el("batchMode").onchange = () => {
+      el("batchThemeWrap").style.display = el("batchMode").value === "theme" ? "block" : "none";
+    };
+
+    el("batchBtn").onclick = async () => {
+      const mode = el("batchMode").value;
+      const theme = el("batchTheme").value.trim();
+      if (mode === "theme" && !theme) {
+        alert("Vui lòng nhập chủ đề hoặc chuyển sang chế độ Ngẫu nhiên!");
+        return;
+      }
+      const count = parseInt(el("batchCount").value || "4", 10);
+      const res = await fetch("/api/generate_batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode,
+          theme,
+          count,
+          style_mode: "current",
+          style: el("style").value,
+          aspect_ratio: el("aspectRatio").value,
+          upscale: true,
+          upscale_4k: false,
+          enable_pe: el("enablePe").checked,
+          no_flowers: true,
+          seed: Math.floor(Math.random() * 900000) + 10000,
+        }),
+      });
+      const data = await res.json();
+      const btn = el("batchBtn");
+      btn.textContent = `Đã xếp hàng ${data.queued || count} ảnh!`;
+      setTimeout(() => { btn.textContent = "Tạo hàng loạt"; }, 2200);
+      pollJobs();
+    };
+
+    async function cancelJob(jobId, all = false) {
+      await fetch("/api/cancel_job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ job_id: jobId, all }),
+      });
+      pollJobs();
+    }
+
+    async function pollSystemStats() {
+      try {
+        const res = await fetch("/api/system_stats");
+        const s = await res.json();
+        el("cpuFill").style.width = `${s.cpu_percent || 0}%`;
+        el("cpuText").textContent = `${s.cpu_percent || 0}%`;
+        el("ramFill").style.width = `${s.ram_percent || 0}%`;
+        el("ramText").textContent = `${s.ram_used_gb}/${s.ram_total_gb}G`;
+        el("vramFill").style.width = `${s.vram_percent || 0}%`;
+        el("vramText").textContent = `${s.vram_used_gb}/${s.vram_total_gb}G`;
+        el("comfyDot").classList.toggle("ok", !!s.comfy_online);
+        el("comfyStatus").textContent = s.comfy_online ? "ComfyUI Online" : "ComfyUI Offline (127.0.0.1:8188)";
+      } catch (_) {}
+    }
+
+    let lastDoneCount = 0;
+    async function pollJobs() {
+      const res = await fetch("/api/jobs");
+      const data = await res.json();
+      const jobs = data.jobs || [];
+      const box = el("jobsBox");
+      box.innerHTML = "";
+      if (!jobs.length) {
+        box.innerHTML = `<div style="font-size:12px; color:var(--muted);">Chưa có task nào.</div>`;
+        return;
+      }
+      let doneCount = 0;
+      const hasActive = jobs.some((j) => j.status === "queued" || j.status === "running");
+      if (hasActive) {
+        const cancelAllBtn = document.createElement("button");
+        cancelAllBtn.type = "button";
+        cancelAllBtn.className = "btn sm";
+        cancelAllBtn.style.cssText = "border-color:var(--err); color:var(--err); width:100%;";
+        cancelAllBtn.textContent = "✕ Hủy tất cả task đang chờ / chạy";
+        cancelAllBtn.onclick = () => cancelJob(null, true);
+        box.appendChild(cancelAllBtn);
+      }
+
+      jobs.slice(0, 20).forEach((j) => {
+        if (j.status === "done") doneCount++;
+        const statusMap = { queued: "Đang chờ", running: "Đang chạy", done: "Xong", error: "Lỗi", cancelled: "Đã hủy" };
+        const styleFound = (state.styles || []).find((s) => s.key === j.params?.style);
+        const styleName = styleFound ? styleFound.label : (j.params?.style || "");
+        const isActive = j.status === "queued" || j.status === "running";
+        const pct = j.status === "running" ? (j.progress || 0) : (j.status === "done" ? 100 : 0);
+        const stepInfo = j.status === "running" ? ` ${pct}%${j.step_text ? ` (${j.step_text})` : ""}` : "";
+        const row = document.createElement("div");
+        row.className = "job-item";
+        row.style.flexDirection = "column";
+        row.style.alignItems = "stretch";
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span><b>${j.kind === "h3_edit" ? "H3 Edit" : (j.kind === "upscale_4k" ? "4K: " : "")}${styleName}</b> • ${j.params?.aspect_ratio?.split(" ")[0] || ""}</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <span class="job-status ${j.status}">${statusMap[j.status] || j.status}${stepInfo}</span>
+              ${isActive ? `<button type="button" class="btn sm cancel-job-btn" style="padding:2px 7px; border-color:var(--err); color:var(--err);">Hủy</button>` : ""}
+            </span>
+          </div>
+          ${j.status === "running" ? `<div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>` : ""}
+          ${j.error ? `<div style="color:var(--err); font-size:11px; margin-top:4px;">${j.error}</div>` : ""}
+        `;
+        const cbtn = row.querySelector(".cancel-job-btn");
+        if (cbtn) cbtn.onclick = () => cancelJob(j.id, false);
+        box.appendChild(row);
+        if (j.kind === "h3_edit" || j.kind === "inpaint") {
+          if (j.id === editState.lastJobId && j.status === "done" && j.result) {
+            editState.lastJobId = null;
+            showEditResultInWorkspace(j.result);
+          }
+        }
+        if (j.kind === "rmbg") {
+          if (j.id === rmbgState.lastJobId && j.status === "done" && j.result) {
+            rmbgState.lastJobId = null;
+            showRmbgResult(j.result);
+          }
+        }
+      });
+      if (doneCount !== lastDoneCount) {
+        lastDoneCount = doneCount;
+        loadHistory();
+      }
+    }
+
+    // Workspace 3: Xưởng Tách nền (RMBG)
+    const rmbgState = { filename: "", data_url: "", lastJobId: null };
+    el("rmbgMode").onchange = () => {
+      const isCloth = el("rmbgMode").value === "clothes";
+      el("rmbgModelWrap").style.display = isCloth ? "none" : "block";
+      el("rmbgClothWrap").style.display = isCloth ? "block" : "none";
+    };
+    el("rmbgBgType").onchange = () => {
+      el("rmbgColorWrap").style.display = el("rmbgBgType").value === "Color" ? "block" : "none";
+    };
+    function setRmbgComparePos(pct) {
+      const c = Math.max(0, Math.min(100, pct));
+      el("rmbgAfterImg").style.clipPath = `inset(0 0 0 ${c}%)`;
+      el("rmbgCompareLine").style.left = `${c}%`;
+      el("rmbgCompareHandle").style.left = `${c}%`;
+    }
+    el("rmbgCompareWrap").addEventListener("pointermove", (e) => {
+      const rect = el("rmbgCompareWrap").getBoundingClientRect();
+      if (rect.width) setRmbgComparePos(((e.clientX - rect.left) / rect.width) * 100);
+    });
+    function loadIntoRmbgWorkspace(item) {
+      rmbgState.filename = item.filename;
+      rmbgState.data_url = "";
+      el("rmbgCompareWrap").style.display = "none";
+      el("rmbgEmptyHint").style.display = "none";
+      el("rmbgCanvasBox").style.display = "inline-block";
+      el("rmbgViewTitle").textContent = "Ảnh gốc cần tách nền";
+      el("rmbgImgInfo").textContent = `${item.style_label}`;
+      el("rmbgSrcImg").src = `/images/${encodeURIComponent(item.filename)}`;
+    }
+    el("rmbgUploadFile").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        rmbgState.filename = "";
+        rmbgState.data_url = reader.result;
+        el("rmbgCompareWrap").style.display = "none";
+        el("rmbgEmptyHint").style.display = "none";
+        el("rmbgCanvasBox").style.display = "inline-block";
+        el("rmbgViewTitle").textContent = "Ảnh gốc cần tách nền";
+        el("rmbgImgInfo").textContent = file.name;
+        el("rmbgSrcImg").src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    function showRmbgResult(item) {
+      el("rmbgEmptyHint").style.display = "none";
+      el("rmbgCanvasBox").style.display = "none";
+      el("rmbgViewTitle").textContent = "So sánh Trước / Sau khi tách nền";
+      el("rmbgBeforeImg").src = item.before_filename ? `/images/${encodeURIComponent(item.before_filename)}` : el("rmbgSrcImg").src;
+      el("rmbgAfterImg").src = `/images/${encodeURIComponent(item.filename)}`;
+      setRmbgComparePos(50);
+      el("rmbgCompareWrap").style.display = "inline-block";
+    }
+    async function loadRmbgHistory() {
+      const res = await fetch("/api/history?workspace=rmbg");
+      const data = await res.json();
+      const items = data.items || [];
+      const gal = el("rmbgGallery");
+      if (!gal) return;
+      if (!items.length) {
+        gal.innerHTML = `<div class="empty">Chưa có ảnh nào được tách nền.</div>`;
+        return;
+      }
+      gal.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap checker-bg">
+            <img src="/images/${encodeURIComponent(item.filename)}" loading="lazy" alt="${item.style_label}" />
+            <span class="style-badge style-rmbg">${item.style_label}</span>
+          </div>
+          <div class="card-body">
+            <div class="meta-line">
+              <span>${item.aspect_ratio}</span>
+              <span>${item.elapsed_sec}s</span>
+            </div>
+            <div class="card-actions">
+              ${item.before_filename ? `<button class="btn sm rmbg-cmp-btn" style="border-color:#38bdf8; color:#38bdf8;">⚖️ So sánh</button>` : ""}
+              <button class="btn sm rmbg-sheet-btn" style="border-color:#10b981; color:#34d399;" title="Dùng H3 Image tạo Character Sheet đa góc nhìn">🧩 Character Sheet</button>
+              <button class="btn sm open-folder-btn" title="Mở thư mục chứa ảnh">📁</button>
+              <button class="btn sm delete-btn" style="border-color:var(--err); color:var(--err);" title="Xóa ảnh">🗑️</button>
+            </div>
+          </div>
+        `;
+        const cmpBtn = card.querySelector(".rmbg-cmp-btn");
+        if (cmpBtn) cmpBtn.onclick = () => showRmbgResult(item);
+        card.querySelector(".rmbg-sheet-btn").onclick = (e) => createCharSheetH3(item, e.currentTarget);
+        card.querySelector(".open-folder-btn").onclick = (e) => openImageFolder(item, e.currentTarget);
+        card.querySelector(".delete-btn").onclick = () => deleteImage(item);
+        card.querySelector(".card-img-wrap").onclick = () => openModal(item);
+        gal.appendChild(card);
+      });
+    }
+    el("runRmbgBtn").onclick = async () => {
+      if (!rmbgState.filename && !rmbgState.data_url) {
+        alert("Hãy tải ảnh lên hoặc chọn ảnh từ gallery!");
+        return;
+      }
+      const clothClasses = Array.from(document.querySelectorAll(".cloth-cls:checked")).map((c) => c.value);
+      const btn = el("runRmbgBtn");
+      btn.textContent = "Đang gửi tách nền...";
+      const res = await fetch("/api/rmbg", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: rmbgState.filename,
+          data_url: rmbgState.data_url,
+          mode: el("rmbgMode").value,
+          model: el("rmbgModel").value,
+          sensitivity: parseFloat(el("rmbgSens").value || "1.0"),
+          process_res: parseInt(el("rmbgRes").value || "1024", 10),
+          mask_blur: parseInt(el("rmbgBlur").value || "0", 10),
+          mask_offset: parseInt(el("rmbgOffset").value || "0", 10),
+          background: el("rmbgBgType").value,
+          background_color: el("rmbgBgColor").value,
+          refine_foreground: el("rmbgRefine").checked,
+          invert_output: el("rmbgInvert").checked,
+          cloth_classes: clothClasses,
+        }),
+      });
+      const data = await res.json();
+      rmbgState.lastJobId = data.job_id;
+      btn.textContent = "Đã gửi vào hàng đợi!";
+      setTimeout(() => { btn.textContent = "✂️ Tách nền ngay"; }, 2000);
+      pollJobs();
+    };
+
+    loadConfig().then(() => {
+      loadHistory();
+      pollJobs();
+      pollSystemStats();
+      setInterval(pollJobs, 1500);
+      setInterval(pollSystemStats, 2500);
+    });
+  </script>
+</body>
+</html>

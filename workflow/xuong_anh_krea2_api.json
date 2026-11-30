@@ -1,0 +1,1318 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "krea-2-turbo.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "krea2-masterpieces-v51.safetensors",
+   "strength_model": 1.2
+  }
+ },
+ "3": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "lora_name": "Krea_2_zidiusArt_Melancholy_v2.safetensors",
+   "strength_model": 0.9
+  }
+ },
+ "12": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "lora_name": "ImpressionismKrea2Raw.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "13": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "12",
+    0
+   ],
+   "lora_name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+   "strength_model": 0.0
+  }
+ },
+ "4": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+   "type": "krea2",
+   "device": "default"
+  }
+ },
+ "9": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  }
+ },
+ "30": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "Low angle anime illustration with a hazy film look: a young woman with messy short white hair and bright green eyes sits on a large mossy rock on a mountain meadow, legs crossed, a calm slightly sulky face looking down at the viewer. She wears a black sleeveless armoured corset with a high collar, a loose white coat slipping off her shoulders, black thigh-high stockings and brown leather boots. Her right hand in a black glove grips a long flag pole resting on her shoulder, a huge torn teal flag streaming in the wind above her; her left gloved hand holds an open old paper map. Pink and purple wildflowers in the blurred foreground, distant blue mountains, a bright sky with soft clouds, strong backlight making her hair glow, teal and warm light leaks, dust sparkles, soft painterly brushwork, shallow depth of field, faded film colours."
+  }
+ },
+ "33": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "masterpiece, very aesthetic, zidiusArt, ArsMJStyle, impressionism, Kani2reR."
+  }
+ },
+ "34": {
+  "class_type": "StringConcatenate",
+  "inputs": {
+   "string_a": [
+    "83",
+    0
+   ],
+   "string_b": [
+    "59",
+    0
+   ],
+   "delimiter": " "
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "4",
+    0
+   ],
+   "text": [
+    "34",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "5",
+    0
+   ]
+  }
+ },
+ "31": {
+  "class_type": "ResolutionSelector",
+  "inputs": {
+   "aspect_ratio": "9:16 (Portrait Widescreen)",
+   "megapixels": [
+    "73",
+    0
+   ],
+   "multiple": 32
+  }
+ },
+ "7": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": [
+    "31",
+    0
+   ],
+   "height": [
+    "31",
+    1
+   ],
+   "batch_size": 1
+  }
+ },
+ "8": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "86",
+    0
+   ],
+   "positive": [
+    "132",
+    0
+   ],
+   "negative": [
+    "6",
+    0
+   ],
+   "latent_image": [
+    "48",
+    0
+   ],
+   "seed": [
+    "78",
+    0
+   ],
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler_name": "er_sde",
+   "scheduler": "beta",
+   "denoise": [
+    "49",
+    0
+   ]
+  }
+ },
+ "50": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  }
+ },
+ "51": {
+  "class_type": "LatentUpscaleBy",
+  "inputs": {
+   "samples": [
+    "8",
+    0
+   ],
+   "upscale_method": "bicubic",
+   "scale_by": 1.5
+  }
+ },
+ "52": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "86",
+    0
+   ],
+   "positive": [
+    "132",
+    0
+   ],
+   "negative": [
+    "6",
+    0
+   ],
+   "latent_image": [
+    "51",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": [
+    "78",
+    0
+   ],
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler_name": "er_sde",
+   "scheduler": "beta",
+   "start_at_step": 4,
+   "end_at_step": 99,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "53": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "50",
+    0
+   ],
+   "on_false": [
+    "8",
+    0
+   ],
+   "on_true": [
+    "52",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "79",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ],
+   "filename_prefix": "xpai/xuong_anh/anh"
+  }
+ },
+ "54": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  }
+ },
+ "55": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "cô gái tóc bạc ngồi trên mỏm đá giữa đồng hoa, tay cầm lá cờ lớn bay trong gió, bầu trời xanh"
+  }
+ },
+ "40": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  }
+ },
+ "39": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  }
+ },
+ "44": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 0.75
+  }
+ },
+ "45": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 1.0
+  }
+ },
+ "41": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "anh_tham_chieu_mau.png"
+  }
+ },
+ "42": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "41",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": [
+    "31",
+    0
+   ],
+   "height": [
+    "31",
+    1
+   ],
+   "crop": "center"
+  }
+ },
+ "43": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "42",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "46": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "39",
+    0
+   ],
+   "on_false": [
+    "43",
+    0
+   ],
+   "on_true": [
+    "7",
+    0
+   ]
+  }
+ },
+ "48": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "40",
+    0
+   ],
+   "on_false": [
+    "7",
+    0
+   ],
+   "on_true": [
+    "46",
+    0
+   ]
+  }
+ },
+ "47": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "39",
+    0
+   ],
+   "on_false": [
+    "44",
+    0
+   ],
+   "on_true": [
+    "45",
+    0
+   ]
+  }
+ },
+ "49": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "40",
+    0
+   ],
+   "on_false": [
+    "45",
+    0
+   ],
+   "on_true": [
+    "47",
+    0
+   ]
+  }
+ },
+ "61": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an image model with a painterly anime film look. Reply with ONE English paragraph of 90-140 words and nothing else: no title, no list, no quotes. Start with exactly: 'Anime illustration with a hazy film look:'. Describe the main character (adults have natural adult proportions), hair style and colour, eye colour, clothes, pose, what each visible hand holds or does, where the character is in the frame and the camera angle, then the setting and the light. End with: 'strong backlight, teal and warm light leaks, dust sparkles, soft painterly brushwork, blurred flowers or leaves in the foreground, shallow depth of field, faded film colours.' No text, letters, logos or watermarks in the picture. The user gives a short idea in any language. Build the whole scene from that idea."
+  }
+ },
+ "62": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an image model with a painterly anime film look. Reply with ONE English paragraph of 90-140 words and nothing else: no title, no list, no quotes. Start with exactly: 'Anime illustration with a hazy film look:'. Describe the main character (adults have natural adult proportions), hair style and colour, eye colour, clothes, pose, what each visible hand holds or does, where the character is in the frame and the camera angle, then the setting and the light. End with: 'strong backlight, teal and warm light leaks, dust sparkles, soft painterly brushwork, blurred flowers or leaves in the foreground, shallow depth of field, faded film colours.' No text, letters, logos or watermarks in the picture. An image is given, often a real photo. Redraw THAT image in this anime style: keep the same people, their faces, hair, clothes and colours, their poses, the camera angle and framing, and the whole background and its layout. Describe all of it precisely. The user's idea, if any, only adds small changes."
+  }
+ },
+ "63": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an image model with a painterly anime film look. Reply with ONE English paragraph of 90-140 words and nothing else: no title, no list, no quotes. Start with exactly: 'Anime illustration with a hazy film look:'. Describe the main character (adults have natural adult proportions), hair style and colour, eye colour, clothes, pose, what each visible hand holds or does, where the character is in the frame and the camera angle, then the setting and the light. End with: 'strong backlight, teal and warm light leaks, dust sparkles, soft painterly brushwork, blurred flowers or leaves in the foreground, shallow depth of field, faded film colours.' No text, letters, logos or watermarks in the picture. An image is given. Take ONLY the main person from it and call them 'the person from the reference picture'. Describe only their gender, hair style and hair colour, and their clothes. Never describe their face, eyes, nose, skin, age or ethnicity: the picture itself carries the face. Ignore the image's background, pose, camera and light. Put this person into the new scene described by the user's idea."
+  }
+ },
+ "64": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "39",
+    0
+   ],
+   "on_false": [
+    "62",
+    0
+   ],
+   "on_true": [
+    "63",
+    0
+   ]
+  }
+ },
+ "65": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "40",
+    0
+   ],
+   "on_false": [
+    "61",
+    0
+   ],
+   "on_true": [
+    "64",
+    0
+   ]
+  }
+ },
+ "57": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "40",
+    0
+   ],
+   "on_true": [
+    "41",
+    0
+   ]
+  }
+ },
+ "58": {
+  "class_type": "TextGenerate",
+  "inputs": {
+   "max_length": 320,
+   "sampling_mode": "on",
+   "sampling_mode.temperature": 0.7,
+   "sampling_mode.top_k": 64,
+   "sampling_mode.top_p": 0.95,
+   "sampling_mode.min_p": 0.05,
+   "sampling_mode.repetition_penalty": 1.05,
+   "sampling_mode.seed": [
+    "78",
+    0
+   ],
+   "sampling_mode.presence_penalty": 0,
+   "thinking": false,
+   "use_default_template": true,
+   "mtp": "auto",
+   "clip": [
+    "4",
+    0
+   ],
+   "image": [
+    "57",
+    0
+   ],
+   "system_prompt": [
+    "77",
+    0
+   ],
+   "prompt": [
+    "55",
+    0
+   ]
+  }
+ },
+ "59": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "54",
+    0
+   ],
+   "on_false": [
+    "30",
+    0
+   ],
+   "on_true": [
+    "120",
+    0
+   ]
+  }
+ },
+ "60": {
+  "class_type": "PreviewAny",
+  "inputs": {
+   "source": [
+    "59",
+    0
+   ]
+  }
+ },
+ "70": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  }
+ },
+ "71": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 1.06
+  }
+ },
+ "72": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 2.0
+  }
+ },
+ "73": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "70",
+    0
+   ],
+   "on_false": [
+    "113",
+    0
+   ],
+   "on_true": [
+    "72",
+    0
+   ]
+  }
+ },
+ "76": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for a high-end Japanese fantasy 3D CG image model. Reply with ONE English paragraph of 150-230 words and nothing else: no title, no list, no quotes. Start with exactly: 'A high-end Japanese fantasy 3D CG image, cinematic low three-quarter camera.' First the person. If the idea names a person, keep exactly that person, gender, age and role: Vietnamese words like chàng, anh, ông, nam, cậu, or a kiếm sĩ / chiến binh / võ sĩ with no female word, mean a MAN; cô, nàng, chị, bà, nữ, thiếu nữ mean a woman. Only if the idea names no person, use a delicate young adult woman. Give natural adult proportions (a small head, a neck of normal length, two matching eyes with small catchlights, closed lips; for a woman a soft oval face with a short gentle chin, for a man a defined jaw): hair, clothes, pose, what each visible hand does and where the person is in the frame. Then a colossal being looming very close behind the person. Use the being the user's idea names (for example a spirit, a nine-tailed fox, a dragon, a deity, a ghost samurai, a giant beast, a combat mecha); if it names none, pick a mythical or spiritual being that fits the scene, and do not pick a mecha unless the idea asks for one. Describe the being as one clearly connected body (head, neck, body, limbs, tails or wings), its materials (fur, scales, feathers, glowing spirit flame, translucent mist, armour), its colours, its eyes and its glow. Count what matters: a nine-tailed fox has exactly nine tails. If the being has hands, write 'Any visible hand of the being has exactly five clean fingers.' Write 'Its scale dwarfs the person.' Then the setting, both subjects sharing the same light, and one colour palette, ending with 'luminous highlights, deep shadow, soft haze, cinematic depth of field and a dreamy, powerful mood.' The user's idea may be in any language. If an image is given, keep its subjects, colours and layout. No text, letters or logos in the picture."
+  }
+ },
+ "77": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "70",
+    0
+   ],
+   "on_false": [
+    "88",
+    0
+   ],
+   "on_true": [
+    "76",
+    0
+   ]
+  }
+ },
+ "78": {
+  "class_type": "PrimitiveInt",
+  "inputs": {
+   "value": 5150
+  }
+ },
+ "79": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "70",
+    0
+   ],
+   "on_false": [
+    "53",
+    0
+   ],
+   "on_true": [
+    "220",
+    0
+   ]
+  }
+ },
+ "200": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "moss_image_sft_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "201": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "moss_image_base_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "202": {
+  "class_type": "MOSSMergePreset",
+  "inputs": {
+   "preset": "Balanced",
+   "strength": 1.0,
+   "merge_info": "Balanced | strength 1.00\nvideo_embedder=0.20  text_proj=0.20  text_blocks=0.16/0.16\ntime_embedding=0.24  shared_modulation=0.20\nlayers: L00=0.15 L01=0.15 L02=0.15 L03=0.15 L04=0.15 L05=0.15 L06=0.15 L07=0.15 L08=0.20 L09=0.20 L10=0.20 L11=0.20 L12=0.20 L13=0.20 L14=0.30 L15=0.30 L16=0.30 L17=0.30 L18=0.30 L19=0.30 L20=0.30 L21=0.30 L22=0.45 L23=0.45 L24=0.45 L25=0.45 L26=0.45 L27=0.45 L28=0.45 L29=0.45 L30=0.60 L31=0.60 L32=0.60 L33=0.60 L34=0.60 L35=0.60 L36=0.72 L37=0.72 L38=0.72 L39=0.72 L40=0.72 L41=0.72\nfinal_norm=0.20  final_linear=0.35  video_head=0.20",
+   "m_video_embedder": 0.2,
+   "m_text_proj": 0.2,
+   "m_text_block0": 0.16,
+   "m_text_block1": 0.16,
+   "m_time": 0.24,
+   "m_shared": 0.2,
+   "m_L00": 0.15,
+   "m_L01": 0.15,
+   "m_L02": 0.15,
+   "m_L03": 0.15,
+   "m_L04": 0.15,
+   "m_L05": 0.15,
+   "m_L06": 0.15,
+   "m_L07": 0.15,
+   "m_L08": 0.2,
+   "m_L09": 0.2,
+   "m_L10": 0.2,
+   "m_L11": 0.2,
+   "m_L12": 0.2,
+   "m_L13": 0.2,
+   "m_L14": 0.3,
+   "m_L15": 0.3,
+   "m_L16": 0.3,
+   "m_L17": 0.3,
+   "m_L18": 0.3,
+   "m_L19": 0.3,
+   "m_L20": 0.3,
+   "m_L21": 0.3,
+   "m_L22": 0.45,
+   "m_L23": 0.45,
+   "m_L24": 0.45,
+   "m_L25": 0.45,
+   "m_L26": 0.45,
+   "m_L27": 0.45,
+   "m_L28": 0.45,
+   "m_L29": 0.45,
+   "m_L30": 0.6,
+   "m_L31": 0.6,
+   "m_L32": 0.6,
+   "m_L33": 0.6,
+   "m_L34": 0.6,
+   "m_L35": 0.6,
+   "m_L36": 0.72,
+   "m_L37": 0.72,
+   "m_L38": 0.72,
+   "m_L39": 0.72,
+   "m_L40": 0.72,
+   "m_L41": 0.72,
+   "m_final_norm": 0.2,
+   "m_final_linear": 0.35,
+   "m_head": 0.2,
+   "base_model": [
+    "201",
+    0
+   ],
+   "sft_model": [
+    "200",
+    0
+   ]
+  }
+ },
+ "203": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "202",
+    0
+   ],
+   "lora_name": "feverdream-epoch-07.safetensors",
+   "strength_model": 0.5
+  }
+ },
+ "204": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "203",
+    0
+   ],
+   "lora_name": "TJFilmMossV2.safetensors",
+   "strength_model": 0.7
+  }
+ },
+ "205": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+   "type": "moss_image",
+   "device": "default"
+  }
+ },
+ "206": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux2-vae.safetensors"
+  }
+ },
+ "207": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "205",
+    0
+   ],
+   "text": [
+    "59",
+    0
+   ]
+  }
+ },
+ "208": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "205",
+    0
+   ],
+   "text": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark, bad hands, deformed hands, extra fingers, fused fingers, missing fingers, extra arms, extra hands, extra limbs, big head, oversized head, chibi proportions, short torso, long neck, elongated face, long chin, asymmetric eyes"
+  }
+ },
+ "209": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": [
+    "31",
+    0
+   ],
+   "height": [
+    "31",
+    1
+   ],
+   "batch_size": 1
+  }
+ },
+ "210": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "204",
+    0
+   ],
+   "positive": [
+    "207",
+    0
+   ],
+   "negative": [
+    "208",
+    0
+   ],
+   "latent_image": [
+    "209",
+    0
+   ],
+   "seed": [
+    "78",
+    0
+   ],
+   "steps": 35,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "211": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "210",
+    0
+   ],
+   "vae": [
+    "206",
+    0
+   ]
+  }
+ },
+ "212": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "211",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "213": {
+  "class_type": "LatentUpscaleBy",
+  "inputs": {
+   "samples": [
+    "212",
+    0
+   ],
+   "upscale_method": "bicubic",
+   "scale_by": 1.5
+  }
+ },
+ "215": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "TJFilmStyleKrea2_V2.safetensors",
+   "strength_model": 0.9
+  }
+ },
+ "216": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "215",
+    0
+   ],
+   "lora_name": "krea2-Cc-MJ-影视柔光.safetensors",
+   "strength_model": 0.55
+  }
+ },
+ "217": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "216",
+    0
+   ],
+   "lora_name": "krea2-Cc-MJ-风格滤镜.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "218": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "4",
+    0
+   ],
+   "text": [
+    "59",
+    0
+   ]
+  }
+ },
+ "219": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "218",
+    0
+   ]
+  }
+ },
+ "220": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "217",
+    0
+   ],
+   "positive": [
+    "218",
+    0
+   ],
+   "negative": [
+    "219",
+    0
+   ],
+   "latent_image": [
+    "213",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": [
+    "78",
+    0
+   ],
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler_name": "er_sde",
+   "scheduler": "beta",
+   "start_at_step": 5,
+   "end_at_step": 99,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "80": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  }
+ },
+ "81": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  }
+ },
+ "82": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "painting, monochrome ink wash."
+  }
+ },
+ "83": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "80",
+    0
+   ],
+   "on_false": [
+    "105",
+    0
+   ],
+   "on_true": [
+    "82",
+    0
+   ]
+  }
+ },
+ "84": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "inkwash_wheeman.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "85": {
+  "class_type": "ModelSamplingAuraFlow",
+  "inputs": {
+   "model": [
+    "84",
+    0
+   ],
+   "shift": 1.15
+  }
+ },
+ "86": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "80",
+    0
+   ],
+   "on_false": [
+    "103",
+    0
+   ],
+   "on_true": [
+    "85",
+    0
+   ]
+  }
+ },
+ "87": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an ink wash (sumi-e) image model. The user gives a short idea, in any language. Reply with ONE English paragraph of 70-110 words and nothing else. Start with exactly: 'painting, monochrome ink wash.' Then describe the main subject, its pose, where it sits in the frame (left / right / centre), the setting, and the brushwork: bold black sumi-e brush strokes, dry brush texture, ink splashes, soft grey washes, wide white paper negative space. Allow at most one small accent colour (red or gold). People are adults with natural proportions. If an image is given, keep its subjects, poses and layout. No text, letters or seals in the picture."
+  }
+ },
+ "88": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "80",
+    0
+   ],
+   "on_false": [
+    "111",
+    0
+   ],
+   "on_true": [
+    "87",
+    0
+   ]
+  }
+ },
+ "100": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": false
+  }
+ },
+ "101": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "krea2_qban_chibi_AURORAL-1.0.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "102": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "101",
+    0
+   ],
+   "lora_name": "kok0ya-krea-krea-2-base-epoch-10.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "103": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "100",
+    0
+   ],
+   "on_false": [
+    "13",
+    0
+   ],
+   "on_true": [
+    "102",
+    0
+   ]
+  }
+ },
+ "104": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": " "
+  }
+ },
+ "105": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "100",
+    0
+   ],
+   "on_false": [
+    "33",
+    0
+   ],
+   "on_true": [
+    "104",
+    0
+   ]
+  }
+ },
+ "106": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an image model that paints monumental dark-fantasy 3D paintings. Reply with ONE English paragraph of 170-230 words and nothing else: no title, no list, no quotes. Follow this order, like a film director's shot note: 1) 'A monumental dark-fantasy 3D painting viewed from' + where the camera stands + the moment ('during a ...'). 2) The main character in ONE or TWO short sentences: who, one or two telling details that fit the character (a cloak, a braid, a scar), one action, and what each visible hand holds. 3) The colossal element: use the one the user's idea names; if it names none, invent one that fits the idea and the mood (a creature, a statue, a tree, a moon, a wave, a ruined tower, a god's hand...), and do not default to a giant sword. Tell its scale by comparison with real things ('wider than a mountain range', 'taller than the clouds', 'its head disappears beyond the cloud ceiling'). 4) What the sky or the world is doing because of it, with two contrasting halves (dark storm on one side, luminous light on the other). 5) One or two impossible physical details that grow out of THIS idea (for example water falling upward, mountains bending toward it, snow hanging still in the air, roots cracking the sky; do not use orbiting stones unless the idea asks) and one small anchor of colour that belongs in this scene (a lantern, a scarf, a flame, a flower, a banner...; not always a red banner). 6) Composition as instructions: 'Compose ... as a towering diagonal dividing the frame', one line that aligns the character with the colossal element, and 'Layer ... in the foreground, ... in the middle distance, and ... across the entire background.' 7) A palette of four or five named colours ending with 'and a restrained ... accent'. 8) End with exactly: 'Thick painterly strokes, gritty textures, sharp silhouettes, dramatic chiaroscuro, overwhelming scale, dark-fantasy 3D painting.' Character size: ONLY if the user's idea contains words like 'nhỏ bé', 'tí hon', 'tiny' or 'small', the camera is far away at the side or slightly above, the character is 'tiny against' the colossal element and stands in the middle distance, and step 2 stays very short because detailed clothes make the model zoom in. Otherwise frame the character normally: a clear medium or full shot where the character fills about half of the frame height, and step 2 may describe the face, hair and clothes in more detail. Every place, creature, object and foreground the user's idea names must appear as named; the examples in this note are only examples, pick different ones for each idea. Concrete nouns and verbs only, no vague words like 'epic' or 'beautiful'. No text, letters, logos or watermarks in the picture. The user gives a short idea in any language. Build the whole scene from that idea."
+  }
+ },
+ "107": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an image model that paints monumental dark-fantasy 3D paintings. Reply with ONE English paragraph of 170-230 words and nothing else: no title, no list, no quotes. Follow this order, like a film director's shot note: 1) 'A monumental dark-fantasy 3D painting viewed from' + where the camera stands + the moment ('during a ...'). 2) The main character in ONE or TWO short sentences: who, one or two telling details that fit the character (a cloak, a braid, a scar), one action, and what each visible hand holds. 3) The colossal element: use the one the user's idea names; if it names none, invent one that fits the idea and the mood (a creature, a statue, a tree, a moon, a wave, a ruined tower, a god's hand...), and do not default to a giant sword. Tell its scale by comparison with real things ('wider than a mountain range', 'taller than the clouds', 'its head disappears beyond the cloud ceiling'). 4) What the sky or the world is doing because of it, with two contrasting halves (dark storm on one side, luminous light on the other). 5) One or two impossible physical details that grow out of THIS idea (for example water falling upward, mountains bending toward it, snow hanging still in the air, roots cracking the sky; do not use orbiting stones unless the idea asks) and one small anchor of colour that belongs in this scene (a lantern, a scarf, a flame, a flower, a banner...; not always a red banner). 6) Composition as instructions: 'Compose ... as a towering diagonal dividing the frame', one line that aligns the character with the colossal element, and 'Layer ... in the foreground, ... in the middle distance, and ... across the entire background.' 7) A palette of four or five named colours ending with 'and a restrained ... accent'. 8) End with exactly: 'Thick painterly strokes, gritty textures, sharp silhouettes, dramatic chiaroscuro, overwhelming scale, dark-fantasy 3D painting.' Character size: ONLY if the user's idea contains words like 'nhỏ bé', 'tí hon', 'tiny' or 'small', the camera is far away at the side or slightly above, the character is 'tiny against' the colossal element and stands in the middle distance, and step 2 stays very short because detailed clothes make the model zoom in. Otherwise frame the character normally: a clear medium or full shot where the character fills about half of the frame height, and step 2 may describe the face, hair and clothes in more detail. Every place, creature, object and foreground the user's idea names must appear as named; the examples in this note are only examples, pick different ones for each idea. Concrete nouns and verbs only, no vague words like 'epic' or 'beautiful'. No text, letters, logos or watermarks in the picture. An image is given, often a real photo. Repaint THAT image in this style: keep the same people, their faces, hair, clothes and colours, their poses, the camera angle and framing, and the whole background and its layout; make the sky and the scale more dramatic. The user's idea, if any, only adds small changes."
+  }
+ },
+ "108": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "You write prompts for an image model that paints monumental dark-fantasy 3D paintings. Reply with ONE English paragraph of 170-230 words and nothing else: no title, no list, no quotes. Follow this order, like a film director's shot note: 1) 'A monumental dark-fantasy 3D painting viewed from' + where the camera stands + the moment ('during a ...'). 2) The main character in ONE or TWO short sentences: who, one or two telling details that fit the character (a cloak, a braid, a scar), one action, and what each visible hand holds. 3) The colossal element: use the one the user's idea names; if it names none, invent one that fits the idea and the mood (a creature, a statue, a tree, a moon, a wave, a ruined tower, a god's hand...), and do not default to a giant sword. Tell its scale by comparison with real things ('wider than a mountain range', 'taller than the clouds', 'its head disappears beyond the cloud ceiling'). 4) What the sky or the world is doing because of it, with two contrasting halves (dark storm on one side, luminous light on the other). 5) One or two impossible physical details that grow out of THIS idea (for example water falling upward, mountains bending toward it, snow hanging still in the air, roots cracking the sky; do not use orbiting stones unless the idea asks) and one small anchor of colour that belongs in this scene (a lantern, a scarf, a flame, a flower, a banner...; not always a red banner). 6) Composition as instructions: 'Compose ... as a towering diagonal dividing the frame', one line that aligns the character with the colossal element, and 'Layer ... in the foreground, ... in the middle distance, and ... across the entire background.' 7) A palette of four or five named colours ending with 'and a restrained ... accent'. 8) End with exactly: 'Thick painterly strokes, gritty textures, sharp silhouettes, dramatic chiaroscuro, overwhelming scale, dark-fantasy 3D painting.' Character size: ONLY if the user's idea contains words like 'nhỏ bé', 'tí hon', 'tiny' or 'small', the camera is far away at the side or slightly above, the character is 'tiny against' the colossal element and stands in the middle distance, and step 2 stays very short because detailed clothes make the model zoom in. Otherwise frame the character normally: a clear medium or full shot where the character fills about half of the frame height, and step 2 may describe the face, hair and clothes in more detail. Every place, creature, object and foreground the user's idea names must appear as named; the examples in this note are only examples, pick different ones for each idea. Concrete nouns and verbs only, no vague words like 'epic' or 'beautiful'. No text, letters, logos or watermarks in the picture. An image is given. Take ONLY the main person from it and call them 'the person from the reference picture'. Describe only their gender, hair style and hair colour, and their clothes. Never describe their face, eyes, nose, skin, age or ethnicity: the picture itself carries the face. Ignore the image's background, pose, camera and light. Put this person into the new scene described by the user's idea."
+  }
+ },
+ "109": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "39",
+    0
+   ],
+   "on_false": [
+    "107",
+    0
+   ],
+   "on_true": [
+    "108",
+    0
+   ]
+  }
+ },
+ "110": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "40",
+    0
+   ],
+   "on_false": [
+    "106",
+    0
+   ],
+   "on_true": [
+    "109",
+    0
+   ]
+  }
+ },
+ "111": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "100",
+    0
+   ],
+   "on_false": [
+    "65",
+    0
+   ],
+   "on_true": [
+    "110",
+    0
+   ]
+  }
+ },
+ "112": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 1.57
+  }
+ },
+ "113": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "100",
+    0
+   ],
+   "on_false": [
+    "71",
+    0
+   ],
+   "on_true": [
+    "112",
+    0
+   ]
+  }
+ },
+ "115": {
+  "class_type": "RegexMatch",
+  "inputs": {
+   "string": [
+    "55",
+    0
+   ],
+   "regex_pattern": "nhỏ\\s*bé|tí\\s*hon|nho\\s*be|ti\\s*hon|tiny",
+   "case_insensitive": true,
+   "multiline": false,
+   "dotall": false
+  }
+ },
+ "116": {
+  "class_type": "RegexReplace",
+  "inputs": {
+   "string": [
+    "58",
+    0
+   ],
+   "regex_pattern": "(extremely |very )?low[- ]angle( perspective| view| shot)?|medium[- ]shot|full[- ]shot|close[- ]up",
+   "replace": "extreme wide shot from far away",
+   "case_insensitive": true,
+   "multiline": false,
+   "dotall": false,
+   "count": 0
+  }
+ },
+ "117": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "Extreme wide shot from very far away, seen from the side and slightly above: the character is a tiny distant figure, a small silhouette less than a tenth of the frame height in the middle distance, dwarfed by the colossal scenery."
+  }
+ },
+ "118": {
+  "class_type": "StringConcatenate",
+  "inputs": {
+   "string_a": [
+    "117",
+    0
+   ],
+   "string_b": [
+    "116",
+    0
+   ],
+   "delimiter": " "
+  }
+ },
+ "119": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "115",
+    0
+   ],
+   "on_false": [
+    "58",
+    0
+   ],
+   "on_true": [
+    "118",
+    0
+   ]
+  }
+ },
+ "120": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "100",
+    0
+   ],
+   "on_false": [
+    "58",
+    0
+   ],
+   "on_true": [
+    "119",
+    0
+   ]
+  }
+ },
+ "130": {
+  "class_type": "Krea2EditRebalance",
+  "inputs": {
+   "clip": [
+    "4",
+    0
+   ],
+   "text": [
+    "34",
+    0
+   ],
+   "steering": 0.0,
+   "layer_multiplier": 1.0,
+   "enable_step": true,
+   "image1": [
+    "41",
+    0
+   ],
+   "image1_tokens": "normal",
+   "image2_tokens": "normal",
+   "image3_tokens": "normal",
+   "image4_tokens": "normal"
+  }
+ },
+ "131": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "39",
+    0
+   ],
+   "on_false": [
+    "5",
+    0
+   ],
+   "on_true": [
+    "130",
+    0
+   ]
+  }
+ },
+ "132": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "switch": [
+    "40",
+    0
+   ],
+   "on_false": [
+    "5",
+    0
+   ],
+   "on_true": [
+    "131",
+    0
+   ]
+  }
+ }
+}

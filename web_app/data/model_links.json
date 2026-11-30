@@ -1,0 +1,18 @@
+{
+  "loras\\krea2-masterpieces-v51.safetensors": "https://civitai.com/models/929497/aesthetic-quality-modifiers-masterpiece?modelVersionId=3077110",
+  "loras\\Krea_2_zidiusArt_Melancholy_v2.safetensors": "https://civitai.com/models/2747740/krea2-melancholy?modelVersionId=3116962",
+  "loras\\ImpressionismKrea2Raw.safetensors": "https://civitai.com/models/545264/impressionism?modelVersionId=3219131",
+  "loras\\KR2-电影胶片2-TJFilmStyleKrea2_V2.safetensors": "https://civitai.com/models/2840370/tjfilm-style?modelVersionId=3254151",
+  "loras\\krea2-Cc-MJ-影视柔光.safetensors": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-CinematicSoftLight",
+  "loras\\krea2-Cc-MJ-风格滤镜.safetensors": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-FilterStyle",
+  "loras\\TJFilmMossV2.safetensors": "https://civitai.com/models/2840370/tjfilm-style?modelVersionId=3454092",
+  "loras\\krea2_qban_chibi_AURORAL-1.0.safetensors": "https://civitai.com/models/3024281/auroral-qban?modelVersionId=3434432",
+  "loras\\kok0ya-krea-krea-2-base-epoch-10.safetensors": "https://civitai.com/models/3038150/kok0ya-or-shiiros-styles?modelVersionId=3452591",
+  "loras\\KOOK-Minimax-H3-image-尘星.safetensors": "https://www.modelscope.cn/models/KookYan/KOOK-Minimax-H3-image-chenxing",
+  "loras\\Krea_2_in_real_krea2_3320272_epoch_20.safetensors": "https://civitai.com/models/1979448/anime-in-real",
+  "loras\\Niji_Sweet_Spot_Krea2_v2A.safetensors": "https://civitai.com/models/2554999/niji-sweet-spot?modelVersionId=3210573",
+  "loras\\krea2_koukouya_sytle_c1-st3000.safetensors": "https://civitai.com/models/2844656/koukouya-style-krea2?modelVersionId=3211621",
+  "loras\\inkwash_wheeman.safetensors": "https://civitai.com/models/2804071/dynamic-ink-wash-sumi-e?modelVersionId=3161574",
+  "loras\\CinematicStaging_DarkMood_Hard_v1.0.safetensors": "https://civitai.com/models/2869430/cinematic-staging-dark-mood",
+  "loras\\feverdream-epoch-07.safetensors": "https://civitai.com/models/2675439/fever-dream-mood-or-moss-krea-2-anima-and-zit?modelVersionId=3418563"
+}

@@ -1,0 +1,165 @@
+{
+  "version": "1.0",
+  "note": "Place every file at <models_root>/<rel_path>. Base models are required; style LoRAs are optional per style. Custom links from data/model_links.json are already merged into url.",
+  "base_models": [
+    {
+      "name": "krea-2-turbo.safetensors",
+      "role": "",
+      "rel_path": "diffusion_models/krea-2-turbo.safetensors",
+      "size_gb": 12.24,
+      "url": "https://huggingface.co/krea/krea-2-turbo",
+      "note": ""
+    },
+    {
+      "name": "qwen3vl_4b_int8_convrot.safetensors",
+      "role": "",
+      "rel_path": "text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+      "size_gb": 4.52,
+      "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "note": ""
+    },
+    {
+      "name": "qwen_image_vae.safetensors",
+      "role": "",
+      "rel_path": "vae/qwen_image_vae.safetensors",
+      "size_gb": 0.24,
+      "url": "https://huggingface.co/Qwen/Qwen-Image",
+      "note": ""
+    },
+    {
+      "name": "moss_image_base_int8_convrot.safetensors",
+      "role": "",
+      "rel_path": "diffusion_models/moss_image_base_int8_convrot.safetensors",
+      "size_gb": 5.04,
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image",
+      "note": ""
+    },
+    {
+      "name": "moss_image_sft_int8_convrot.safetensors",
+      "role": "",
+      "rel_path": "diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "size_gb": 5.04,
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image",
+      "note": ""
+    },
+    {
+      "name": "minimax_h3_image_pruned_w4a8.safetensors",
+      "role": "",
+      "rel_path": "diffusion_models/minimax_h3_image_pruned_w4a8.safetensors",
+      "size_gb": 11.69,
+      "url": "https://huggingface.co/MiniMaxAI",
+      "note": ""
+    },
+    {
+      "name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "role": "",
+      "rel_path": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "size_gb": 25.28,
+      "url": "https://huggingface.co/MiniMaxAI",
+      "note": ""
+    },
+    {
+      "name": "minimax_h3_image_vae_fp16.safetensors",
+      "role": "",
+      "rel_path": "vae/minimax_h3_image_vae_fp16.safetensors",
+      "size_gb": 1.09,
+      "url": "https://huggingface.co/MiniMaxAI",
+      "note": ""
+    },
+    {
+      "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "role": "",
+      "rel_path": "diffusion_models/RelayVSR/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "size_gb": 4.81,
+      "url": "https://huggingface.co/spaces",
+      "note": ""
+    },
+    {
+      "name": "relayvsr_flash_vae_x2_fp32.safetensors",
+      "role": "",
+      "rel_path": "vae/RelayVSR/relayvsr_flash_vae_x2_fp32.safetensors",
+      "size_gb": 0.12,
+      "url": "https://huggingface.co/spaces",
+      "note": ""
+    },
+    {
+      "name": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+      "role": "",
+      "rel_path": "SEEDVR2/seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+      "size_gb": 7.88,
+      "url": "https://huggingface.co/numz/SeedVR2_comfyUI",
+      "note": ""
+    },
+    {
+      "name": "ema_vae_fp16.safetensors",
+      "role": "",
+      "rel_path": "SEEDVR2/ema_vae_fp16.safetensors",
+      "size_gb": 0.47,
+      "url": "https://huggingface.co/numz/SeedVR2_comfyUI",
+      "note": ""
+    },
+    {
+      "name": "face_yolov8m.pt",
+      "role": "",
+      "rel_path": "ultralytics/bbox/face_yolov8m.pt",
+      "size_gb": 0.05,
+      "url": "https://huggingface.co/Bingsu/adetailer/blob/main/face_yolov8m.pt",
+      "note": ""
+    },
+    {
+      "name": "fedor_bypass.safetensors",
+      "role": "",
+      "rel_path": "loras/fedor_bypass.safetensors",
+      "size_gb": 0.0,
+      "url": "https://civitai.com/models/2746817/krea2-filter-bypass-fedor",
+      "note": ""
+    }
+  ],
+  "styles": [],
+  "comfy_node_class_types": [
+    "CLIPLoader",
+    "CLIPTextEncode",
+    "ClothesSegment",
+    "ComfySwitchNode",
+    "ConditioningZeroOut",
+    "EditComposite",
+    "EmptyLatentImage",
+    "GrowMask",
+    "ImageScale",
+    "InvertMask",
+    "JoinImageWithAlpha",
+    "JsonExtractString",
+    "KSampler",
+    "KSamplerAdvanced",
+    "Krea2EditRebalance",
+    "LatentUpscaleBy",
+    "LoadImage",
+    "LoraLoaderModelOnly",
+    "MOSSMergePreset",
+    "MaskContourFillNode",
+    "MiniMaxH3ImageConditioning",
+    "ModelSamplingAuraFlow",
+    "PreviewAny",
+    "PrimitiveBoolean",
+    "PrimitiveFloat",
+    "PrimitiveInt",
+    "PrimitiveStringMultiline",
+    "RMBG",
+    "RegexMatch",
+    "RegexReplace",
+    "RelayVSRConditioning",
+    "ResolutionSelector",
+    "SaveImage",
+    "SeedVR2LoadDiTModel",
+    "SeedVR2LoadVAEModel",
+    "SeedVR2VideoUpscaler",
+    "StringConcatenate",
+    "TextGenerate",
+    "TextGenerateV2",
+    "UNETLoader",
+    "VAEDecode",
+    "VAEEncode",
+    "VAELoader",
+    "VSRDecode"
+  ]
+}

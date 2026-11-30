@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+web_app/paths_config.json
+web_app/data/history.json
+web_app/data/images/*
+!web_app/data/images/.gitkeep
+*.safetensors
+*.pt
+*.ckpt
+*.bin

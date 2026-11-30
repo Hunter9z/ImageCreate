@@ -1,0 +1,10 @@
+{
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_dir": "C:/Path/To/ComfyUI",
+  "comfy_python": "C:/Path/To/ComfyUI/.venv/Scripts/python.exe",
+  "comfy_input": "C:/Path/To/ComfyUI/input",
+  "comfy_output": "C:/Path/To/ComfyUI/output",
+  "models_root": "C:/Path/To/ComfyUI/models",
+  "workflow_path": "../workflow/xuong_anh_krea2_api.json",
+  "extra_model_paths_configs": []
+}
