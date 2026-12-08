@@ -155,6 +155,12 @@ Sau đó mở trình duyệt tại: `http://127.0.0.1:8788`
 
 ---
 
+## Đổi thumbnail của style
+
+Trong bảng **Chọn Style**, rê chuột lên một thẻ style rồi bấm **🖼️ Đổi ảnh** để chọn ảnh từ máy. Ảnh được tự cắt về khung dọc 3:4 và lưu vào `web_app/data/style_thumbs/<style>.jpg`. Bấm **✕** để xóa thumbnail.
+
+> Nếu bạn cập nhật app bằng `git pull`, hãy sao lưu thư mục `web_app/data/style_thumbs/` trước, vì các ảnh mặc định trong repo có thể ghi đè ảnh bạn đã đổi.
+
 ## Thành phần của bên thứ ba
 
 - Repo **không chứa file model nào**. Mỗi model, LoRA trong `MODELS_MANIFEST.json` có giấy phép riêng do tác giả của nó quy định (một số chỉ cho phép dùng phi thương mại). Đọc giấy phép ở trang tải trước khi dùng kết quả cho mục đích thương mại.

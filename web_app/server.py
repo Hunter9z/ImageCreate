@@ -7770,6 +7770,35 @@ class AppHandler(BaseHTTPRequestHandler):
             JOB_QUEUE.put(job_id)
             return self._send_json({"job_id": job_id, "status": "queued"})
 
+        if parsed.path == "/api/style_thumb_upload":
+            # Người dùng tải ảnh lên làm thumbnail cho một style (ghi đè ảnh cũ của style đó)
+            try:
+                import base64, io
+                from PIL import Image, ImageOps
+                payload = json.loads(body.decode("utf-8"))
+                sk = re.sub(r"[^a-zA-Z0-9_\-]", "", str(payload.get("style_key", "")))
+                if not sk or sk not in STUDIO2_STYLES:
+                    return self._send_json({"error": "Style không tồn tại"}, 400)
+                if payload.get("remove"):
+                    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+                        (STYLE_THUMBS_DIR / f"{sk}{ext}").unlink(missing_ok=True)
+                    return self._send_json({"ok": True, "thumb_url": ""})
+                raw_b64 = str(payload.get("image_data", "")).split(",", 1)[-1]
+                raw = base64.b64decode(raw_b64)
+                if len(raw) > 25 * 1024 * 1024:
+                    return self._send_json({"error": "Ảnh quá lớn (tối đa 25 MB)"}, 400)
+                im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+                # Cắt về khung dọc 3:4 giống thẻ style, rộng tối đa 600 px
+                im = ImageOps.fit(im, (600, 800), Image.LANCZOS, centering=(0.5, 0.35))
+                STYLE_THUMBS_DIR.mkdir(parents=True, exist_ok=True)
+                for ext in (".jpeg", ".png", ".webp"):
+                    (STYLE_THUMBS_DIR / f"{sk}{ext}").unlink(missing_ok=True)
+                out = STYLE_THUMBS_DIR / f"{sk}.jpg"
+                im.save(out, "JPEG", quality=88)  # lưu mới, không kèm metadata
+                return self._send_json({"ok": True, "thumb_url": f"/api/style_thumb/{sk}?v={int(out.stat().st_mtime * 1000)}"})
+            except Exception as e:
+                return self._send_json({"error": f"Không đọc được ảnh: {e}"}, 400)
+
         if parsed.path == "/api/studio2_generate":
             try:
                 params = json.loads(body.decode("utf-8"))

@@ -538,6 +538,16 @@
       display: block;
       background: linear-gradient(135deg, #161b33, #271538);
     }
+    .style-card-thumbbtn {
+      position: absolute; top: 6px; right: 6px; z-index: 2;
+      display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s ease;
+    }
+    .style-card:hover .style-card-thumbbtn, .style-card-thumbbtn.busy { opacity: 1; }
+    .style-card-thumbbtn button {
+      border: 1px solid rgba(148,163,184,0.45); background: rgba(6,8,26,0.82); color: #e2e8f0;
+      border-radius: 7px; padding: 3px 7px; font-size: 11px; cursor: pointer;
+    }
+    .style-card-thumbbtn button:hover { border-color: #38bdf8; color: #7dd3fc; }
     .style-card-foot {
       padding: 8px 9px;
       background: rgba(6, 8, 26, 0.92);
@@ -6700,6 +6710,19 @@
       }
     }
 
+    async function uploadStyleThumb(style, dataUrl) {
+      const res = await fetch("/api/style_thumb_upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dataUrl ? { style_key: style.key, image_data: dataUrl } : { style_key: style.key, remove: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || `Lỗi ${res.status}`);
+      style.thumb_url = data.thumb_url || "";
+      updateS2StylePickerBtn();
+      return data;
+    }
+
     function openStylePickerModal(list, curKey, titleText, onPick) {
       const modal = el("s2StylePickerModal");
       const grid = el("s2StylePickerGrid");
@@ -6714,6 +6737,10 @@
           : `<div class="style-card-img" style="display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:28px;">🎨</div>`;
         card.innerHTML = `
           ${thumbHtml}
+          <div class="style-card-thumbbtn">
+            <button type="button" data-act="up" title="Tải ảnh của bạn lên làm thumbnail cho style này">🖼️ Đổi ảnh</button>
+            ${s.thumb_url ? `<button type="button" data-act="rm" title="Xóa thumbnail của style này">✕</button>` : ""}
+          </div>
           <div class="style-card-foot">
             <div style="font-size:12px; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.label}</div>
             <div style="font-size:10px; color:var(--muted); font-family:var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${(s.arch || "krea2").toUpperCase()}</div>
@@ -6723,6 +6750,32 @@
           if (typeof onPick === "function") onPick(s);
           modal.classList.remove("open");
         };
+        card.querySelectorAll(".style-card-thumbbtn button").forEach((b) => {
+          b.onclick = (ev) => {
+            ev.stopPropagation();
+            if (b.dataset.act === "rm") {
+              if (!confirm(`Xóa thumbnail của style "${s.label}"?`)) return;
+              uploadStyleThumb(s, null).then(() => openStylePickerModal(list, curKey, titleText, onPick));
+              return;
+            }
+            const inp = document.createElement("input");
+            inp.type = "file";
+            inp.accept = "image/png,image/jpeg,image/webp";
+            inp.onchange = () => {
+              const f = inp.files && inp.files[0];
+              if (!f) return;
+              const box = card.querySelector(".style-card-thumbbtn");
+              box.classList.add("busy");
+              b.textContent = "⏳ Đang lưu...";
+              const rd = new FileReader();
+              rd.onload = () => uploadStyleThumb(s, rd.result)
+                .then(() => openStylePickerModal(list, curKey, titleText, onPick))
+                .catch((e) => { alert(e.message || e); b.textContent = "🖼️ Đổi ảnh"; box.classList.remove("busy"); });
+              rd.readAsDataURL(f);
+            };
+            inp.click();
+          };
+        });
         grid.appendChild(card);
       });
       modal.classList.add("open");
