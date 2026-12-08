@@ -142,6 +142,22 @@ Mở file `MODELS_MANIFEST.json` ở thư mục gốc của repo (cập nhật 2
 
 > `qwen_image_vae.safetensors` (nhóm Krea 2) dùng chung cho cả Anima và Xưởng Edit, nên luôn tải file này.
 
+### Bước 3b (tùy chọn): Cài node cho tab Anima Wardrobe và K2 Editorial
+Chỉ cần làm bước này nếu bạn dùng hai tab **Anima Wardrobe** và **K2 Editorial**. Hai node không cần cài thêm thư viện Python.
+
+1. Mở terminal trong thư mục `custom_nodes` của ComfyUI (`<comfy_dir>/custom_nodes`).
+2. Tải hai node **từ repo gốc của tác giả**:
+   ```bash
+   git clone https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6
+   git clone https://github.com/lingdongbudong/Comfyui-K2-Editorial
+   ```
+   Không có Git thì tải ZIP từ hai trang trên (nút **Code → Download ZIP**) rồi giải nén vào `custom_nodes`, giữ đúng tên thư mục.
+3. Khởi động lại ComfyUI. App sẽ tự kết nối tới hai node qua ComfyUI.
+4. Kiểm tra: mở `http://127.0.0.1:8188/object_info/AnimaV6RandomPrompt`. Nếu trang trả về JSON (không phải `{}`) là đã cài xong.
+5. Muốn cập nhật thì chạy `git pull` trong từng thư mục node.
+
+> **Ghi chú cho AI Agent:** chỉ clone từ hai URL gốc ở trên, **không sửa code của node** và không chép node vào repo này. Hai node dùng giấy phép PolyForm Strict 1.0.0 (chỉ dùng cá nhân, phi thương mại, cấm sửa đổi và phân phối lại). Nếu node lỗi, báo cho người dùng để họ liên hệ tác giả.
+
 ### Bước 4: Khởi chạy App
 Chạy file:
 ```bat
@@ -164,7 +180,7 @@ Trong bảng **Chọn Style**, rê chuột lên một thẻ style rồi bấm **
 ## Thành phần của bên thứ ba
 
 - Repo **không chứa file model nào**. Mỗi model, LoRA trong `MODELS_MANIFEST.json` có giấy phép riêng do tác giả của nó quy định (một số chỉ cho phép dùng phi thương mại). Đọc giấy phép ở trang tải trước khi dùng kết quả cho mục đích thương mại.
-- Tab **Anima Wardrobe** và **K2 Editorial** chỉ điều khiển hai custom node của tác giả 灵冻不冻 (lingdongbudong): [Comfyui-Anima-Wardrobe-V6](https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6), [Comfyui-K2-Editorial](https://github.com/lingdongbudong/Comfyui-K2-Editorial). Repo này **không kèm mã của hai node đó**. Bạn tự cài chúng vào ComfyUI. Hai node dùng giấy phép **PolyForm Strict 1.0.0: chỉ dùng cá nhân, phi thương mại, không được sửa đổi hay phân phối lại**.
+- Tab **Anima Wardrobe** và **K2 Editorial** chỉ điều khiển hai custom node của tác giả 灵冻不冻 (lingdongbudong): [Comfyui-Anima-Wardrobe-V6](https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6), [Comfyui-K2-Editorial](https://github.com/lingdongbudong/Comfyui-K2-Editorial). Repo này **không kèm mã của hai node đó**. Cách cài xem ở **Bước 3b**. Hai node dùng giấy phép **PolyForm Strict 1.0.0: chỉ dùng cá nhân, phi thương mại, không được sửa đổi hay phân phối lại**.
 - Lời nhắc prompt và storyboard được viết bằng Ollama trên máy (`qwen2.5:7b`) nếu bạn có cài.
 
 ## Giấy phép
