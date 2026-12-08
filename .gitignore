@@ -8,3 +8,8 @@ web_app/data/images/*
 *.pt
 *.ckpt
 *.bin
+
+.claude/
+web_app/data/civitai_config.json
+web_app/gallery/*
+!web_app/gallery/.gitkeep

@@ -1,143 +1,912 @@
 {
-  "version": "1.0",
-  "note": "Place every file at <models_root>/<rel_path>. Base models are required; style LoRAs are optional per style. Custom links from data/model_links.json are already merged into url.",
+  "version": "2.0",
+  "updated": "2026-12-08",
+  "note": "Đặt mỗi file vào <models_root>/<rel_path>. 'base_models' là model của từng xưởng (chỉ cần tải phần của xưởng bạn dùng). 'styles' là LoRA theo style (tùy chọn). 'optional_models' dùng cho workflow phụ/Inpaint. Link Civitai dạng tìm kiếm cần tự chọn đúng phiên bản. Mỗi model có giấy phép riêng — đọc trước khi dùng thương mại.",
+  "total_base_gb": 137.4,
   "base_models": [
     {
+      "name": "krea2_photographic_turbo_fp8_scaled.safetensors",
+      "category": "UNET (Krea 2 Photo)",
+      "used_by": "Real, Absolute_Cine, Character/Asset Sheet, Đổi nền",
+      "rel_path": "diffusion_models/krea2_photographic_turbo_fp8_scaled.safetensors",
+      "size_gb": 12.24,
+      "url": "https://huggingface.co/krea",
+      "note": "Bản fine-tune Krea 2 Photographic (fp8). Tìm theo tên file trên Civitai/Hugging Face."
+    },
+    {
       "name": "krea-2-turbo.safetensors",
-      "role": "",
+      "category": "UNET (Krea 2)",
+      "used_by": "Anime Mĩ, MJ_V2, Anime Mix, Mecha, Thủy mặc, Fantasy Art, Niji Sweet Spot, Anime in real, Horror, K2 phấn trắng",
       "rel_path": "diffusion_models/krea-2-turbo.safetensors",
       "size_gb": 12.24,
       "url": "https://huggingface.co/krea/krea-2-turbo",
-      "note": ""
+      "note": "Repo chính thức cần đăng nhập Hugging Face và chấp nhận điều khoản của Krea."
     },
     {
       "name": "qwen3vl_4b_int8_convrot.safetensors",
-      "role": "",
+      "category": "CLIP / Text Encoder (Krea 2)",
+      "used_by": "Tất cả style Krea 2",
       "rel_path": "text_encoders/qwen3vl_4b_int8_convrot.safetensors",
       "size_gb": 4.52,
-      "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "url": "https://huggingface.co/Merserk/qwen3vl-4b-int8-convrot/resolve/main/qwen3vl_4b_int8_convrot.safetensors",
       "note": ""
     },
     {
       "name": "qwen_image_vae.safetensors",
-      "role": "",
+      "category": "VAE (Krea 2 / Anima / Qwen-Edit)",
+      "used_by": "Tất cả style Krea 2, Anima 2.9B & Qwen-Edit / Thay trang phục",
       "rel_path": "vae/qwen_image_vae.safetensors",
       "size_gb": 0.24,
-      "url": "https://huggingface.co/Qwen/Qwen-Image",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
       "note": ""
     },
     {
-      "name": "moss_image_base_int8_convrot.safetensors",
-      "role": "",
-      "rel_path": "diffusion_models/moss_image_base_int8_convrot.safetensors",
-      "size_gb": 5.04,
-      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image",
+      "name": "krea2_identity_edit_v2.safetensors",
+      "category": "LoRA (Krea 2 Identity Edit v2)",
+      "used_by": "Character Sheet, Đổi nền (BG Swap), Áp Filter giữ mặt",
+      "rel_path": "loras/krea2_identity_edit_v2.safetensors",
+      "size_gb": 1.7,
+      "url": "https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v2.safetensors",
       "note": ""
     },
     {
-      "name": "moss_image_sft_int8_convrot.safetensors",
-      "role": "",
-      "rel_path": "diffusion_models/moss_image_sft_int8_convrot.safetensors",
-      "size_gb": 5.04,
-      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image",
+      "name": "krea2_identity_edit_v1_2_r64.safetensors",
+      "category": "LoRA (Krea 2 Identity Edit v1.2)",
+      "used_by": "Dự phòng Identity Edit / Ảnh tham chiếu Krea 2",
+      "rel_path": "loras/krea2_identity_edit_v1_2_r64.safetensors",
+      "size_gb": 0.43,
+      "url": "https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v1_2_r64.safetensors",
       "note": ""
     },
     {
-      "name": "minimax_h3_image_pruned_w4a8.safetensors",
-      "role": "",
-      "rel_path": "diffusion_models/minimax_h3_image_pruned_w4a8.safetensors",
-      "size_gb": 11.69,
-      "url": "https://huggingface.co/MiniMaxAI",
+      "name": "Async's_MIX_ANIMA29B_V1_MODEL.safetensors",
+      "category": "UNET (Anima 2.9B)",
+      "used_by": "Anima A, Anima màu nước, Anima màu bột, Anima Wardrobe",
+      "rel_path": "diffusion_models/Async's_MIX_ANIMA29B_V1_MODEL.safetensors",
+      "size_gb": 5.44,
+      "url": "https://civitai.com/search/models?query=Async%27s%20MIX%20Anima",
+      "note": ""
+    },
+    {
+      "name": "anima-turbo-v1.2b.safetensors",
+      "category": "UNET (Anima Turbo)",
+      "used_by": "Tùy chọn Base Model Anima Turbo tốc độ cao",
+      "rel_path": "diffusion_models/anima-turbo-v1.2b.safetensors",
+      "size_gb": 3.9,
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-turbo-v1.2b.safetensors",
+      "note": ""
+    },
+    {
+      "name": "qwen_3_06b_base.safetensors",
+      "category": "CLIP / Text Encoder (Anima)",
+      "used_by": "Tất cả style Anima & Anima Wardrobe",
+      "rel_path": "text_encoders/qwen_3_06b_base.safetensors",
+      "size_gb": 1.11,
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors",
+      "note": ""
+    },
+    {
+      "name": "anima-turbo-lora-v0.2.safetensors",
+      "category": "LoRA (Anima Turbo)",
+      "used_by": "Tăng tốc tạo ảnh Anima (8-12 bước)",
+      "rel_path": "loras/anima-turbo-lora-v0.2.safetensors",
+      "size_gb": 0.14,
+      "url": "https://civitai.com/search/models?query=anima-turbo-lora",
+      "note": ""
+    },
+    {
+      "name": "qwen_image_edit_2511_fp8mixed.safetensors",
+      "category": "UNET (Qwen-Image-Edit 2511)",
+      "used_by": "semi-real, Xưởng Edit & Thay trang phục (Outfit Swap)",
+      "rel_path": "diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors",
+      "size_gb": 19.12,
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors",
+      "note": ""
+    },
+    {
+      "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "category": "CLIP (Qwen2.5-VL 7B)",
+      "used_by": "semi-real, Xưởng Edit & Thay trang phục (Outfit Swap)",
+      "rel_path": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "size_gb": 8.74,
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "note": ""
+    },
+    {
+      "name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "category": "LoRA (Qwen-Edit 4-step Lightning)",
+      "used_by": "Tăng tốc 4 bước cho Xưởng Edit & Thay trang phục",
+      "rel_path": "loras/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "size_gb": 0.79,
+      "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "note": ""
+    },
+    {
+      "name": "MiniMax-H3_DenoMix_ref2va_pruned_int8_v3.safetensors",
+      "category": "UNET (MiniMax H3 Video)",
+      "used_by": "Xưởng Video MiniMax H3 (Base & Latent 2x Upscale)",
+      "rel_path": "diffusion_models/MiniMax-H3_DenoMix_ref2va_pruned_int8_v3.safetensors",
+      "size_gb": 19.53,
+      "url": "https://huggingface.co/Deno2026/MiniMax-H3-DenoMix/resolve/main/MiniMax-H3_DenoMix_ref2va_pruned_int8_v3.safetensors",
       "note": ""
     },
     {
       "name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
-      "role": "",
+      "category": "CLIP (MiniMax H3 32B)",
+      "used_by": "Xưởng Video MiniMax H3",
       "rel_path": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
       "size_gb": 25.28,
-      "url": "https://huggingface.co/MiniMaxAI",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
       "note": ""
     },
     {
-      "name": "minimax_h3_image_vae_fp16.safetensors",
-      "role": "",
-      "rel_path": "vae/minimax_h3_image_vae_fp16.safetensors",
-      "size_gb": 1.09,
-      "url": "https://huggingface.co/MiniMaxAI",
+      "name": "minimax_h3_video_vae_fp16.safetensors",
+      "category": "VAE Video (MiniMax H3 FP16)",
+      "used_by": "Xưởng Video MiniMax H3",
+      "rel_path": "vae/minimax_h3_video_vae_fp16.safetensors",
+      "size_gb": 4.85,
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
       "note": ""
+    },
+    {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "category": "VAE Audio (MiniMax H3)",
+      "used_by": "Xưởng Video MiniMax H3 (âm thanh + lời thoại)",
+      "rel_path": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "size_gb": 0.56,
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "note": ""
+    },
+    {
+      "name": "minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors",
+      "category": "LoRA (MiniMax H3 8-step Turbo)",
+      "used_by": "Xưởng Video MiniMax H3 (chạy nhanh 8 bước)",
+      "rel_path": "loras/minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors",
+      "size_gb": 2.13,
+      "url": "https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI/resolve/main/experimental/minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors",
+      "note": ""
+    },
+    {
+      "name": "pika_h3_flex_ref2va_v1_avg_rank_55_bf16.safetensors",
+      "category": "LoRA (MiniMax H3 Pika Flex)",
+      "used_by": "Xưởng Video MiniMax H3 (chuyển động linh hoạt)",
+      "rel_path": "loras/pika_h3_flex_ref2va_v1_avg_rank_55_bf16.safetensors",
+      "size_gb": 0.52,
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
+      "note": "Tác giả dùng bản rút gọn rank 55. Bản chính thức tương đương: comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors (đổi tên file cho khớp, hoặc sửa tên trong server.py)."
+    },
+    {
+      "name": "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
+      "category": "Latent Upscaler 2x (H3 3D Conv)",
+      "used_by": "Xưởng Video — ✨ H3 Latent 2x Upscale (2K sắc nét)",
+      "rel_path": "latent_upscale_models/minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
+      "size_gb": 0.64,
+      "url": "https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/resolve/main/minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
+      "note": "Link là bản đăng lại của cộng đồng."
     },
     {
       "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
-      "role": "",
+      "category": "Upscaler 2x/4K (RelayVSR)",
+      "used_by": "Nút ⚡ 4K (ảnh) & ⚡ Upscale 2x (video)",
       "rel_path": "diffusion_models/RelayVSR/relayvsr_x2_lightx2v_int8_convrot.safetensors",
       "size_gb": 4.81,
-      "url": "https://huggingface.co/spaces",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
       "note": ""
     },
     {
       "name": "relayvsr_flash_vae_x2_fp32.safetensors",
-      "role": "",
+      "category": "VAE (RelayVSR x2)",
+      "used_by": "Nút ⚡ 4K (ảnh) & ⚡ Upscale 2x (video)",
       "rel_path": "vae/RelayVSR/relayvsr_flash_vae_x2_fp32.safetensors",
       "size_gb": 0.12,
-      "url": "https://huggingface.co/spaces",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
       "note": ""
     },
     {
       "name": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
-      "role": "",
+      "category": "Upscaler 4K (SeedVR2 7B Sharp)",
+      "used_by": "Upscale ảnh sắc nét SeedVR2",
       "rel_path": "SEEDVR2/seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
       "size_gb": 7.88,
-      "url": "https://huggingface.co/numz/SeedVR2_comfyUI",
+      "url": "https://huggingface.co/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
       "note": ""
     },
     {
       "name": "ema_vae_fp16.safetensors",
-      "role": "",
+      "category": "VAE (SeedVR2)",
+      "used_by": "Upscale ảnh SeedVR2",
       "rel_path": "SEEDVR2/ema_vae_fp16.safetensors",
       "size_gb": 0.47,
-      "url": "https://huggingface.co/numz/SeedVR2_comfyUI",
+      "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/ema_vae_fp16.safetensors",
       "note": ""
     },
     {
-      "name": "face_yolov8m.pt",
-      "role": "",
-      "rel_path": "ultralytics/bbox/face_yolov8m.pt",
-      "size_gb": 0.05,
-      "url": "https://huggingface.co/Bingsu/adetailer/blob/main/face_yolov8m.pt",
-      "note": ""
-    },
-    {
-      "name": "fedor_bypass.safetensors",
-      "role": "",
-      "rel_path": "loras/fedor_bypass.safetensors",
-      "size_gb": 0.0,
-      "url": "https://civitai.com/models/2746817/krea2-filter-bypass-fedor",
+      "name": "face_yolov8n.pt",
+      "category": "Detector (YOLO Face)",
+      "used_by": "Tự động nhận diện mặt / nhân vật",
+      "rel_path": "ultralytics/bbox/face_yolov8n.pt",
+      "size_gb": 0.01,
+      "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8n.pt",
       "note": ""
     }
   ],
-  "styles": [],
+  "optional_models": [
+    {
+      "name": "face_yolov8m.pt",
+      "category": "Detector (YOLO Face, bản m)",
+      "used_by": "Inpaint / sửa mặt",
+      "rel_path": "ultralytics/bbox/face_yolov8m.pt",
+      "size_gb": null,
+      "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt",
+      "note": ""
+    },
+    {
+      "name": "moss_image_base_int8_convrot.safetensors",
+      "category": "UNET (MOSS Image)",
+      "used_by": "workflow/xuong_anh_krea2_api.json: Inpaint & xưởng tạo ảnh cũ",
+      "rel_path": "diffusion_models/moss_image_base_int8_convrot.safetensors",
+      "size_gb": 5.04,
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_base_int8_convrot.safetensors",
+      "note": ""
+    },
+    {
+      "name": "moss_image_sft_int8_convrot.safetensors",
+      "category": "UNET (MOSS Image SFT)",
+      "used_by": "workflow/xuong_anh_krea2_api.json: Inpaint & xưởng tạo ảnh cũ",
+      "rel_path": "diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "size_gb": 5.04,
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "note": ""
+    },
+    {
+      "name": "qwen3.5_9b_int8_convrot.safetensors",
+      "category": "Text Encoder (Qwen 3.5 9B)",
+      "used_by": "workflow/xuong_anh_krea2_api.json",
+      "rel_path": "text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "size_gb": 9.08,
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "note": ""
+    },
+    {
+      "name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "category": "Text Encoder (Qwen 3.5 9B W4A8)",
+      "used_by": "Upscale ảnh (build_upscale_only_graph) & workflow chính",
+      "rel_path": "text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+      "size_gb": 6.84,
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+      "note": ""
+    },
+    {
+      "name": "flux2-vae.safetensors",
+      "category": "VAE (Flux 2)",
+      "used_by": "workflow/xuong_anh_krea2_api.json",
+      "rel_path": "vae/flux2-vae.safetensors",
+      "size_gb": 0.31,
+      "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+      "note": ""
+    },
+    {
+      "name": "feverdream-epoch-07.safetensors",
+      "category": "LoRA (MOSS style)",
+      "used_by": "workflow/xuong_anh_krea2_api.json",
+      "rel_path": "loras/feverdream-epoch-07.safetensors",
+      "size_gb": 0.12,
+      "url": "https://civitai.com/models/2675439/fever-dream-mood-or-moss-krea-2-anima-and-zit?modelVersionId=3418563",
+      "note": ""
+    },
+    {
+      "name": "TJFilmMossV2.safetensors",
+      "category": "LoRA (MOSS film)",
+      "used_by": "workflow/xuong_anh_krea2_api.json",
+      "rel_path": "loras/TJFilmMossV2.safetensors",
+      "size_gb": 0.27,
+      "url": "https://civitai.com/models/2840370/tjfilm-style?modelVersionId=3454092",
+      "note": ""
+    },
+    {
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "category": "VAE Video (MiniMax H3 INT8)",
+      "used_by": "workflow/MiniMaxH3_MultiRef_2Pass_v1.5.json (nhập làm Custom Workflow)",
+      "rel_path": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "size_gb": 2.95,
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "note": ""
+    }
+  ],
+  "styles": [
+    {
+      "key": "real",
+      "label": "Real",
+      "base_model": "krea2_photographic_turbo_fp8_scaled.safetensors",
+      "trigger": "fluxtrait, ",
+      "loras": [
+        {
+          "name": "detail_slider_krea2_loraholic.safetensors",
+          "rel_path": "loras/detail_slider_krea2_loraholic.safetensors",
+          "size_gb": 0.02,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=detail_slider_krea2_loraholic"
+        }
+      ]
+    },
+    {
+      "key": "semi_real",
+      "label": "semi-real",
+      "base_model": "qwen_image_edit_2511_fp8mixed.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+          "rel_path": "loras/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+          "size_gb": 0.79,
+          "strength": 1.0,
+          "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+        },
+        {
+          "name": "AnythingtoRealCharacters2511_20.safetensors",
+          "rel_path": "loras/AnythingtoRealCharacters2511_20.safetensors",
+          "size_gb": 0.33,
+          "strength": 1.0,
+          "url": "https://civitai.com/search/models?query=AnythingtoRealCharacters2511_20"
+        }
+      ]
+    },
+    {
+      "key": "mj_v2",
+      "label": "MJ_V2",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "Krea_2_zidiusArt_Melancholy_v2.safetensors",
+          "rel_path": "loras/Krea_2_zidiusArt_Melancholy_v2.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.2,
+          "url": "https://civitai.com/models/2747740/krea2-melancholy?modelVersionId=3116962"
+        },
+        {
+          "name": "TJFilmStyleKrea2_V2.safetensors",
+          "rel_path": "loras/TJFilmStyleKrea2_V2.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.4,
+          "url": "https://civitai.com/models/2840370/tjfilm-style?modelVersionId=3254151"
+        },
+        {
+          "name": "Krea2-另类现实alternative_reality_v1p.safetensors",
+          "rel_path": "loras/Krea2-另类现实alternative_reality_v1p.safetensors",
+          "size_gb": 0.14,
+          "strength": 0.5,
+          "url": "https://civitai.com/search/models?query=Krea2-%E5%8F%A6%E7%B1%BB%E7%8E%B0%E5%AE%9Ealternative_reality_v1p"
+        },
+        {
+          "name": "krea2-Cc-MJ-影视柔光.safetensors",
+          "rel_path": "loras/krea2-Cc-MJ-影视柔光.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.8,
+          "url": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-CinematicSoftLight"
+        },
+        {
+          "name": "krea2-Cc-MJ-风格滤镜.safetensors",
+          "rel_path": "loras/krea2-Cc-MJ-风格滤镜.safetensors",
+          "size_gb": 0.32,
+          "strength": 0.8,
+          "url": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-FilterStyle"
+        }
+      ]
+    },
+    {
+      "key": "absolute_cine",
+      "label": "Absolute_Cine",
+      "base_model": "krea2_photographic_turbo_fp8_scaled.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "Absolute_Cinema_-_KREA2_epoch_10.safetensors",
+          "rel_path": "loras/Absolute_Cinema_-_KREA2_epoch_10.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.6,
+          "url": "https://civitai.com/search/models?query=Absolute_Cinema_-_KREA2_epoch_10"
+        }
+      ]
+    },
+    {
+      "key": "anime_phim",
+      "label": "Anime Mix",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "rel_path": "loras/krea2-masterpieces-v51.safetensors",
+          "size_gb": 0.2,
+          "strength": 1.2,
+          "url": "https://civitai.com/models/929497/aesthetic-quality-modifiers-masterpiece?modelVersionId=3077110"
+        },
+        {
+          "name": "Krea_2_zidiusArt_Melancholy_v2.safetensors",
+          "rel_path": "loras/Krea_2_zidiusArt_Melancholy_v2.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.9,
+          "url": "https://civitai.com/models/2747740/krea2-melancholy?modelVersionId=3116962"
+        },
+        {
+          "name": "ImpressionismKrea2Raw.safetensors",
+          "rel_path": "loras/ImpressionismKrea2Raw.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.8,
+          "url": "https://civitai.com/models/545264/impressionism?modelVersionId=3219131"
+        }
+      ]
+    },
+    {
+      "key": "mecha",
+      "label": "Mecha_LinhThu_LinhThe",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "TJFilmStyleKrea2_V2.safetensors",
+          "rel_path": "loras/TJFilmStyleKrea2_V2.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.9,
+          "url": "https://civitai.com/models/2840370/tjfilm-style?modelVersionId=3254151"
+        },
+        {
+          "name": "krea2-Cc-MJ-影视柔光.safetensors",
+          "rel_path": "loras/krea2-Cc-MJ-影视柔光.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.55,
+          "url": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-CinematicSoftLight"
+        },
+        {
+          "name": "krea2-Cc-MJ-风格滤镜.safetensors",
+          "rel_path": "loras/krea2-Cc-MJ-风格滤镜.safetensors",
+          "size_gb": 0.32,
+          "strength": 0.8,
+          "url": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-FilterStyle"
+        }
+      ]
+    },
+    {
+      "key": "thuy_mac",
+      "label": "Thủy mặc",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "inkwash_wheeman.safetensors",
+          "rel_path": "loras/inkwash_wheeman.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.8,
+          "url": "https://civitai.com/models/2804071/dynamic-ink-wash-sumi-e?modelVersionId=3161574"
+        }
+      ]
+    },
+    {
+      "key": "kiem_troi",
+      "label": "Fantasy Art",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "krea2_qban_chibi_AURORAL-1.0.safetensors",
+          "rel_path": "loras/krea2_qban_chibi_AURORAL-1.0.safetensors",
+          "size_gb": 0.43,
+          "strength": 1.0,
+          "url": "https://civitai.com/models/3024281/auroral-qban?modelVersionId=3434432"
+        },
+        {
+          "name": "kok0ya-krea-krea-2-base-epoch-10.safetensors",
+          "rel_path": "loras/kok0ya-krea-krea-2-base-epoch-10.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.8,
+          "url": "https://civitai.com/models/3038150/kok0ya-or-shiiros-styles?modelVersionId=3452591"
+        }
+      ]
+    },
+    {
+      "key": "niji_sweet",
+      "label": "Niji Sweet Spot",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "@NJSW33T, ",
+      "loras": [
+        {
+          "name": "Niji_Sweet_Spot_Krea2_v2A.safetensors",
+          "rel_path": "loras/Niji_Sweet_Spot_Krea2_v2A.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.85,
+          "url": "https://civitai.com/models/2554999/niji-sweet-spot?modelVersionId=3210573"
+        },
+        {
+          "name": "krea2_koukouya_sytle_c1-st3000.safetensors",
+          "rel_path": "loras/krea2_koukouya_sytle_c1-st3000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.75,
+          "url": "https://civitai.com/models/2844656/koukouya-style-krea2?modelVersionId=3211621"
+        }
+      ]
+    },
+    {
+      "key": "k2_chalk",
+      "label": "K2 Suoming",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "suoming, wearing her default outfit, 3dgamestyle, ",
+      "loras": [
+        {
+          "name": "wlop_c1-st4000.safetensors",
+          "rel_path": "loras/wlop_c1-st4000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=wlop_c1-st4000"
+        },
+        {
+          "name": "Afterlight_v1.safetensors",
+          "rel_path": "loras/Afterlight_v1.safetensors",
+          "size_gb": 0.11,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=Afterlight_v1"
+        },
+        {
+          "name": "Krea2Rella_c1-st8000.safetensors",
+          "rel_path": "loras/Krea2Rella_c1-st8000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=Krea2Rella_c1-st8000"
+        },
+        {
+          "name": "KREA_MIDJ_1.safetensors",
+          "rel_path": "loras/KREA_MIDJ_1.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.5,
+          "url": "https://civitai.com/search/models?query=KREA_MIDJ_1"
+        },
+        {
+          "name": "z3zz4-k2-5_c1-st6000.safetensors",
+          "rel_path": "loras/z3zz4-k2-5_c1-st6000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.55,
+          "url": "https://civitai.com/search/models?query=z3zz4-k2-5_c1-st6000"
+        },
+        {
+          "name": "si_(wooupp)_000001000.safetensors",
+          "rel_path": "loras/si_(wooupp)_000001000.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.6,
+          "url": "https://civitai.com/search/models?query=si_%28wooupp%29_000001000"
+        },
+        {
+          "name": "suoming_krea2_raw_v3.safetensors",
+          "rel_path": "loras/suoming_krea2_raw_v3.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=suoming_krea2_raw_v3"
+        }
+      ]
+    },
+    {
+      "key": "anima_a",
+      "label": "Anima A (tác giả)",
+      "base_model": "Async's_MIX_ANIMA29B_V1_MODEL.safetensors",
+      "trigger": "very aesthetic, ",
+      "loras": [
+        {
+          "name": "anima-turbo-lora-v0.2.safetensors",
+          "rel_path": "loras/anima-turbo-lora-v0.2.safetensors",
+          "size_gb": 0.14,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=anima-turbo-lora"
+        },
+        {
+          "name": "anima-base-1-light-concepts-v31.safetensors",
+          "rel_path": "loras/anima-base-1-light-concepts-v31.safetensors",
+          "size_gb": 0.14,
+          "strength": 0.3,
+          "url": "https://civitai.com/search/models?query=anima-base-1-light-concepts-v31"
+        },
+        {
+          "name": "anima-base-1-masterpiece-v51.safetensors",
+          "rel_path": "loras/anima-base-1-masterpiece-v51.safetensors",
+          "size_gb": 0.13,
+          "strength": 0.6,
+          "url": "https://civitai.com/search/models?query=anima-base-1-masterpiece-v51"
+        }
+      ]
+    },
+    {
+      "key": "anima_watercolor",
+      "label": "Anima màu nước",
+      "base_model": "Async's_MIX_ANIMA29B_V1_MODEL.safetensors",
+      "trigger": "arsmjstyle, watercolor (medium), traditional media, ",
+      "loras": [
+        {
+          "name": "anima-turbo-lora-v0.2.safetensors",
+          "rel_path": "loras/anima-turbo-lora-v0.2.safetensors",
+          "size_gb": 0.14,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=anima-turbo-lora"
+        },
+        {
+          "name": "anima-base-1-light-concepts-v31.safetensors",
+          "rel_path": "loras/anima-base-1-light-concepts-v31.safetensors",
+          "size_gb": 0.14,
+          "strength": 0.3,
+          "url": "https://civitai.com/search/models?query=anima-base-1-light-concepts-v31"
+        },
+        {
+          "name": "WaterColorAnima.safetensors",
+          "rel_path": "loras/WaterColorAnima.safetensors",
+          "size_gb": 0.09,
+          "strength": 1.0,
+          "url": "https://civitai.com/search/models?query=WaterColorAnima"
+        }
+      ]
+    },
+    {
+      "key": "anima_gouache",
+      "label": "Anima màu bột (nền tối)",
+      "base_model": "Async's_MIX_ANIMA29B_V1_MODEL.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "gouache_AN2.9B_v1.safetensors",
+          "rel_path": "loras/gouache_AN2.9B_v1.safetensors",
+          "size_gb": 0.32,
+          "strength": 0.8,
+          "url": "https://civitai.com/search/models?query=gouache_AN2.9B_v1"
+        }
+      ]
+    },
+    {
+      "key": "anime_in_real",
+      "label": "Anime in real",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "Kani2reR, ",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "rel_path": "loras/Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.9,
+          "url": "https://civitai.com/models/1979448/anime-in-real"
+        }
+      ]
+    },
+    {
+      "key": "horror",
+      "label": "Horror",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "",
+      "loras": [
+        {
+          "name": "CinematicStaging_DarkMood_Hard_v1.0.safetensors",
+          "rel_path": "loras/CinematicStaging_DarkMood_Hard_v1.0.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.6,
+          "url": "https://civitai.com/models/2869430/cinematic-staging-dark-mood"
+        },
+        {
+          "name": "krea2-Cc-MJ-影视柔光.safetensors",
+          "rel_path": "loras/krea2-Cc-MJ-影视柔光.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.6,
+          "url": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-CinematicSoftLight"
+        }
+      ]
+    },
+    {
+      "key": "c_kazutake",
+      "label": "kazutake",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "4x0style, ",
+      "loras": [
+        {
+          "name": "kazutake-hazano_k2_v1.safetensors",
+          "rel_path": "loras/kazutake-hazano_k2_v1.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=kazutake-hazano_k2_v1"
+        }
+      ]
+    },
+    {
+      "key": "c_mjcn",
+      "label": "MJCN",
+      "base_model": "krea2_photographic_turbo_fp8_scaled.safetensors",
+      "trigger": "MJCN_Style, ",
+      "loras": [
+        {
+          "name": "MJCN_Style_000005000.safetensors",
+          "rel_path": "loras/MJCN_Style_000005000.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.8,
+          "url": "https://civitai.com/search/models?query=MJCN_Style_000005000"
+        },
+        {
+          "name": "TJFilmStyleKrea2_V2.safetensors",
+          "rel_path": "loras/TJFilmStyleKrea2_V2.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.85,
+          "url": "https://civitai.com/models/2840370/tjfilm-style?modelVersionId=3254151"
+        },
+        {
+          "name": "krea2-Cc-MJ-影视柔光.safetensors",
+          "rel_path": "loras/krea2-Cc-MJ-影视柔光.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.8,
+          "url": "https://www.modelscope.cn/models/yan303145427/krea2-Cc-MJ-CinematicSoftLight"
+        }
+      ]
+    },
+    {
+      "key": "c_k2_hyuki",
+      "label": "K2 Hiyuki",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "hiyuki  1girl, solo  red eyes, white hair, long hair, ornate headpiece  white and red outfit, kimono, red obi, red accents, sheer fabric  high-heeled sandals, floral details, ",
+      "loras": [
+        {
+          "name": "wlop_c1-st4000.safetensors",
+          "rel_path": "loras/wlop_c1-st4000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=wlop_c1-st4000"
+        },
+        {
+          "name": "Afterlight_v1.safetensors",
+          "rel_path": "loras/Afterlight_v1.safetensors",
+          "size_gb": 0.11,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=Afterlight_v1"
+        },
+        {
+          "name": "Krea2Rella_c1-st8000.safetensors",
+          "rel_path": "loras/Krea2Rella_c1-st8000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=Krea2Rella_c1-st8000"
+        },
+        {
+          "name": "KREA_MIDJ_1.safetensors",
+          "rel_path": "loras/KREA_MIDJ_1.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.5,
+          "url": "https://civitai.com/search/models?query=KREA_MIDJ_1"
+        },
+        {
+          "name": "z3zz4-k2-5_c1-st6000.safetensors",
+          "rel_path": "loras/z3zz4-k2-5_c1-st6000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.55,
+          "url": "https://civitai.com/search/models?query=z3zz4-k2-5_c1-st6000"
+        },
+        {
+          "name": "si_(wooupp)_000001000.safetensors",
+          "rel_path": "loras/si_(wooupp)_000001000.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.6,
+          "url": "https://civitai.com/search/models?query=si_%28wooupp%29_000001000"
+        },
+        {
+          "name": "绯雪.safetensors",
+          "rel_path": "loras/绯雪.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=%E7%BB%AF%E9%9B%AA"
+        }
+      ]
+    },
+    {
+      "key": "c_k2_chisa",
+      "label": "K2 Lyly",
+      "base_model": "krea-2-turbo.safetensors",
+      "trigger": "lily  1girl, solo  purple eyes, flower pupils, lavender hair, long hair, braided hair, pink hair tips, floral crown, white lilies, black lace veil  black dress, off-shoulder dress, corset, ruffled skirt, white bow, white gloves, black choker  thigh-high stockings  white boots, black heels, ",
+      "loras": [
+        {
+          "name": "wlop_c1-st4000.safetensors",
+          "rel_path": "loras/wlop_c1-st4000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=wlop_c1-st4000"
+        },
+        {
+          "name": "Afterlight_v1.safetensors",
+          "rel_path": "loras/Afterlight_v1.safetensors",
+          "size_gb": 0.11,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=Afterlight_v1"
+        },
+        {
+          "name": "Krea2Rella_c1-st8000.safetensors",
+          "rel_path": "loras/Krea2Rella_c1-st8000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.4,
+          "url": "https://civitai.com/search/models?query=Krea2Rella_c1-st8000"
+        },
+        {
+          "name": "KREA_MIDJ_1.safetensors",
+          "rel_path": "loras/KREA_MIDJ_1.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.5,
+          "url": "https://civitai.com/search/models?query=KREA_MIDJ_1"
+        },
+        {
+          "name": "z3zz4-k2-5_c1-st6000.safetensors",
+          "rel_path": "loras/z3zz4-k2-5_c1-st6000.safetensors",
+          "size_gb": 0.22,
+          "strength": 0.55,
+          "url": "https://civitai.com/search/models?query=z3zz4-k2-5_c1-st6000"
+        },
+        {
+          "name": "si_(wooupp)_000001000.safetensors",
+          "rel_path": "loras/si_(wooupp)_000001000.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.6,
+          "url": "https://civitai.com/search/models?query=si_%28wooupp%29_000001000"
+        },
+        {
+          "name": "莉莉_v2.safetensors",
+          "rel_path": "loras/莉莉_v2.safetensors",
+          "size_gb": 0.21,
+          "strength": 0.85,
+          "url": "https://civitai.com/search/models?query=%E8%8E%89%E8%8E%89_v2"
+        }
+      ]
+    }
+  ],
+  "comfy_custom_nodes_note": "Tab Anima Wardrobe / K2 Editorial cần tự cài node của lingdongbudong (PolyForm Strict, phi thương mại).",
   "comfy_node_class_types": [
+    "AILab_Yolo",
+    "AnimaV6PromptCheck",
+    "AnimaV6PromptGrader",
+    "BasicGuider",
+    "BasicScheduler",
+    "CFGNorm",
     "CLIPLoader",
     "CLIPTextEncode",
+    "CheckpointLoaderSimple",
     "ClothesSegment",
     "ComfySwitchNode",
+    "ConditioningKrea2Rebalance",
     "ConditioningZeroOut",
+    "DenoMiniMaxH3ReferenceImageLoader",
+    "DenoMiniMaxH3ReferenceToVideo",
+    "DenoMiniMaxH3TiledSampler",
+    "DenoPromptText",
+    "DenoTextEncoderUnload",
+    "DetailerForEach",
     "EditComposite",
     "EmptyLatentImage",
+    "FluxKontextMultiReferenceLatentMethod",
     "GrowMask",
+    "H3MemoryOptimization",
+    "H3SparseAttentionAdvanced",
     "ImageScale",
+    "ImageScaleBy",
+    "ImageScaleToTotalPixels",
     "InvertMask",
     "JoinImageWithAlpha",
     "JsonExtractString",
     "KSampler",
     "KSamplerAdvanced",
+    "KSamplerSelect",
+    "Krea2EditGroundedEncode",
+    "Krea2EditModelPatch",
     "Krea2EditRebalance",
+    "LTXVConcatAVLatent",
+    "LTXVSeparateAVLatent",
     "LatentUpscaleBy",
+    "LatentUpscaleModelLoader",
+    "LayerUtility: ImageScaleByAspectRatio V2",
     "LoadImage",
+    "LoraLoader",
     "LoraLoaderModelOnly",
     "MOSSMergePreset",
+    "ManualSigmas",
     "MaskContourFillNode",
+    "MaskToSEGS",
     "MiniMaxH3ImageConditioning",
+    "MiniMaxH3LatentUpscaleWithModel",
+    "MiniMaxH3SigmaShift",
+    "ModelAttentionBackend",
     "ModelSamplingAuraFlow",
     "PreviewAny",
     "PrimitiveBoolean",
@@ -145,21 +914,31 @@
     "PrimitiveInt",
     "PrimitiveStringMultiline",
     "RMBG",
+    "RandomNoise",
     "RegexMatch",
     "RegexReplace",
     "RelayVSRConditioning",
     "ResolutionSelector",
+    "SamplerCustomAdvanced",
     "SaveImage",
     "SeedVR2LoadDiTModel",
     "SeedVR2LoadVAEModel",
     "SeedVR2VideoUpscaler",
+    "SplitSigmas",
     "StringConcatenate",
+    "TextEncodeQwenImageEdit",
+    "TextEncodeQwenImageEditPlus",
     "TextGenerate",
     "TextGenerateV2",
     "UNETLoader",
     "VAEDecode",
+    "VAEDecodeAudio",
     "VAEEncode",
+    "VAEEncodeAudio",
     "VAELoader",
+    "VHS_LoadVideo",
+    "VHS_VideoCombine",
+    "VRAM_Debug",
     "VSRDecode"
   ]
 }

@@ -1,0 +1,124 @@
+{
+  "c_kazutake": {
+    "label": "kazutake",
+    "branch": "anime",
+    "base_model": "krea-2-turbo.safetensors",
+    "trigger": "4x0style, ",
+    "default_loras": [
+      {
+        "name": "kazutake-hazano_k2_v1.safetensors",
+        "strength": 0.85,
+        "enabled": true
+      }
+    ],
+    "arch": "",
+    "hint": ""
+  },
+  "c_mjcn": {
+    "label": "MJCN",
+    "branch": "real",
+    "base_model": "krea2_photographic_turbo_fp8_scaled.safetensors",
+    "trigger": "MJCN_Style, ",
+    "default_loras": [
+      {
+        "name": "MJCN_Style_000005000.safetensors",
+        "strength": 0.85,
+        "enabled": true
+      }
+    ]
+  },
+  "c_k2_hyuki": {
+    "label": "K2 Hiyuki",
+    "branch": "anime",
+    "base_model": "krea-2-turbo.safetensors",
+    "trigger": "hiyuki  1girl, solo  red eyes, white hair, long hair, ornate headpiece  white and red outfit, kimono, red obi, red accents, sheer fabric  high-heeled sandals, floral details, ",
+    "default_loras": [
+      {
+        "name": "wlop_c1-st4000.safetensors",
+        "strength": 0.4,
+        "enabled": true
+      },
+      {
+        "name": "Afterlight_v1.safetensors",
+        "strength": 0.4,
+        "enabled": true
+      },
+      {
+        "name": "Krea2Rella_c1-st8000.safetensors",
+        "strength": 0.4,
+        "enabled": true
+      },
+      {
+        "name": "KREA_MIDJ_1.safetensors",
+        "strength": 0.5,
+        "enabled": true
+      },
+      {
+        "name": "z3zz4-k2-5_c1-st6000.safetensors",
+        "strength": 0.55,
+        "enabled": true
+      },
+      {
+        "name": "si_(wooupp)_000001000.safetensors",
+        "strength": 0.6,
+        "enabled": true
+      },
+      {
+        "name": "suoming_krea2_raw_v3.safetensors",
+        "strength": 0.85,
+        "enabled": true
+      }
+    ],
+    "sampler": "euler",
+    "scheduler": "simple",
+    "arch": "",
+    "hint": ""
+  },
+  "c_k2_chisa": {
+    "label": "K2 Lyly",
+    "branch": "anime",
+    "base_model": "krea-2-turbo.safetensors",
+    "trigger": "lily  1girl, solo  purple eyes, flower pupils, lavender hair, long hair, braided hair, pink hair tips, floral crown, white lilies, black lace veil  black dress, off-shoulder dress, corset, ruffled skirt, white bow, white gloves, black choker  thigh-high stockings  white boots, black heels, ",
+    "default_loras": [
+      {
+        "name": "wlop_c1-st4000.safetensors",
+        "strength": 0.4,
+        "enabled": true
+      },
+      {
+        "name": "Afterlight_v1.safetensors",
+        "strength": 0.4,
+        "enabled": true
+      },
+      {
+        "name": "Krea2Rella_c1-st8000.safetensors",
+        "strength": 0.4,
+        "enabled": true
+      },
+      {
+        "name": "KREA_MIDJ_1.safetensors",
+        "strength": 0.5,
+        "enabled": true
+      },
+      {
+        "name": "z3zz4-k2-5_c1-st6000.safetensors",
+        "strength": 0.55,
+        "enabled": true
+      },
+      {
+        "name": "si_(wooupp)_000001000.safetensors",
+        "strength": 0.6,
+        "enabled": true
+      },
+      {
+        "name": "绯雪.safetensors",
+        "strength": 0.85,
+        "enabled": true
+      }
+    ],
+    "sampler": "euler",
+    "scheduler": "simple",
+    "arch": "",
+    "hint": ""
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "119": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "120": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "127": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "MiniMax-H3_DenoMix_ref2va_pruned_int8_v3.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "128": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "186": {
+    "class_type": "DenoPromptText",
+    "inputs": {
+      "text": "subject_definitions:\n<Picture 1> (EXACT 1 CHARACTER — NO DUPLICATES: Main character reference)\n<Picture 2> (Environment / background reference)\n<Picture 3> (Additional character or prop reference)\n\nsummary:\nA 5s single continuous 16:9 shot featuring <Picture 1> in <Picture 2> with <Picture 3>.\n\nretention_analysis:\nMaintain <Picture 1>'s exact facial identity, hair, and outfit continuously across all frames; preserve <Picture 2> and <Picture 3> consistently.\n\ndetailed_description:\nACTING & EYE LIFE: Wet living eyes with warm catchlights, subtle micro-saccades, eyes reach the target before the head turns, natural blink timing tied to breath.\n(0.0-1.5s) Opening posture and steady breathing rhythm.\n(1.5-3.5s) Triggered action with natural cloth and hair inertia.\n(3.5-5.0s) Residual reaction and calm settling.\n\noverall_soundscape:\nOnly ambient sound and sound effects are heard. Natural room tone, cloth rustle, and subtle foley.\n\nnon_diegetic_music:\nNo music."
+    }
+  },
+  "142": {
+    "class_type": "DenoMiniMaxH3ReferenceImageLoader",
+    "inputs": {
+      "image_paths": "char_ref.png\nbg_ref.png\nextra_ref.png"
+    }
+  },
+  "141": {
+    "class_type": "DenoMiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "128",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ],
+      "audio_vae": [
+        "120",
+        0
+      ],
+      "prompt": [
+        "186",
+        0
+      ],
+      "width": 960,
+      "height": 544,
+      "length": 124,
+      "ref_image_size": "max",
+      "ref_images": [
+        "142",
+        0
+      ]
+    }
+  },
+  "195": {
+    "class_type": "DenoTextEncoderUnload",
+    "inputs": {
+      "positive_conditioning": [
+        "141",
+        0
+      ],
+      "text_encoder": [
+        "128",
+        0
+      ]
+    }
+  },
+  "191": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "model": [
+        "127",
+        0
+      ],
+      "attention": "comfy kitchen attention"
+    }
+  },
+  "192": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "191",
+        0
+      ],
+      "lora_name": "pika_h3_flex_ref2va_v1_avg_rank_55_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "193": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "model": [
+        "192",
+        0
+      ],
+      "shift_video": 12.0,
+      "shift_audio": 3.0
+    }
+  },
+  "126": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "193",
+        0
+      ],
+      "conditioning": [
+        "195",
+        0
+      ]
+    }
+  },
+  "129": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 20261203
+    }
+  },
+  "184": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "400": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1, 0.972972972973, 0.923076923077, 0.8, 0.571428571429, 0.333333333333, 0"
+    }
+  },
+  "125": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "129",
+        0
+      ],
+      "guider": [
+        "126",
+        0
+      ],
+      "sampler": [
+        "184",
+        0
+      ],
+      "sigmas": [
+        "400",
+        0
+      ],
+      "latent_image": [
+        "141",
+        1
+      ]
+    }
+  },
+  "8107": {
+    "class_type": "VRAM_Debug",
+    "inputs": {
+      "any_input": [
+        "125",
+        1
+      ],
+      "empty_cache": true,
+      "gc_collect": true,
+      "unload_all_models": true
+    }
+  },
+  "5211": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "8107",
+        0
+      ]
+    }
+  },
+  "5201": {
+    "class_type": "LatentUpscaleModelLoader",
+    "inputs": {
+      "model_name": "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors"
+    }
+  },
+  "5202": {
+    "class_type": "MiniMaxH3LatentUpscaleWithModel",
+    "inputs": {
+      "model": [
+        "5201",
+        0
+      ],
+      "samples": [
+        "5211",
+        0
+      ],
+      "width": 1920,
+      "height": 1088
+    }
+  },
+  "5212": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "video_latent": [
+        "5202",
+        0
+      ],
+      "audio_latent": [
+        "5211",
+        1
+      ]
+    }
+  },
+  "7400": {
+    "class_type": "H3SparseAttentionAdvanced",
+    "inputs": {
+      "model": [
+        "191",
+        0
+      ],
+      "video_budget": 0.15,
+      "early_steps": 0,
+      "early_kv": 0.5,
+      "late_steps": 0,
+      "late_kv": 0.35,
+      "backend": "Kitchen INT8 64Q x 64KV (Quality)",
+      "early_schedule": "Ramp",
+      "video_token_order": "1x8x8"
+    }
+  },
+  "7401": {
+    "class_type": "H3MemoryOptimization",
+    "inputs": {
+      "model": [
+        "7400",
+        0
+      ],
+      "fused_qkv": "auto",
+      "mlp_memory": "auto",
+      "chunk_rows": 4096,
+      "preserve_precision": true,
+      "precision_mode": "Preserve native",
+      "qkv_streaming_mode": "Auto",
+      "embedding_memory_mode": "Auto",
+      "kitchen_v_memory_mode": "Standard"
+    }
+  },
+  "199": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "7401",
+        0
+      ],
+      "lora_name": "minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "200": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "model": [
+        "199",
+        0
+      ],
+      "shift_video": 12.0,
+      "shift_audio": 3.0
+    }
+  },
+  "185": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "200",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "194": {
+    "class_type": "SplitSigmas",
+    "inputs": {
+      "sigmas": [
+        "185",
+        0
+      ],
+      "step": 7
+    }
+  },
+  "109": {
+    "class_type": "DenoMiniMaxH3TiledSampler",
+    "inputs": {
+      "model": [
+        "200",
+        0
+      ],
+      "positive": [
+        "195",
+        0
+      ],
+      "latent": [
+        "5212",
+        0
+      ],
+      "sigmas": [
+        "194",
+        1
+      ],
+      "seed": 20261203,
+      "tile_width": 896,
+      "tile_height": 704,
+      "overlap_x": 256,
+      "overlap_y": 320
+    }
+  },
+  "8105": {
+    "class_type": "VRAM_Debug",
+    "inputs": {
+      "any_input": [
+        "109",
+        0
+      ],
+      "empty_cache": true,
+      "gc_collect": true,
+      "unload_all_models": true
+    }
+  },
+  "8103": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "8105",
+        0
+      ]
+    }
+  },
+  "121": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "8103",
+        1
+      ],
+      "vae": [
+        "120",
+        0
+      ]
+    }
+  },
+  "8106": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "8103",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ]
+    }
+  },
+  "144": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "8106",
+        0
+      ],
+      "audio": [
+        "121",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "xpai/xuong_anh/h3_2pass_v15",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 15,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}

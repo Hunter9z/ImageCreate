@@ -1,0 +1,26 @@
+{
+  "real": {
+    "label": "Real",
+    "branch": "real",
+    "base_model": "krea2_photographic_turbo_fp8_scaled.safetensors",
+    "arch": "",
+    "trigger": "fluxtrait, ",
+    "hint": ""
+  },
+  "k2_chalk": {
+    "label": "K2 Suoming",
+    "branch": "anime",
+    "base_model": "krea-2-turbo.safetensors",
+    "arch": "",
+    "trigger": "suoming, wearing her default outfit, 3dgamestyle, ",
+    "hint": ""
+  },
+  "anime_in_real": {
+    "label": "Anime in real",
+    "branch": "anime",
+    "base_model": "krea-2-turbo.safetensors",
+    "arch": "",
+    "trigger": "Kani2reR, ",
+    "hint": ""
+  }
+}

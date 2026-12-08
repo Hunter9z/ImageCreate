@@ -1,0 +1,186 @@
+{
+  "real": [
+    {
+      "name": "detail_slider_krea2_loraholic.safetensors",
+      "strength": 0.85,
+      "enabled": true
+    }
+  ],
+  "anim": [
+    {
+      "name": "NSFWFilterXL_animagine.safetensors",
+      "strength": 1,
+      "enabled": true
+    }
+  ],
+  "mj_v2": [
+    {
+      "name": "Krea_2_zidiusArt_Melancholy_v2.safetensors",
+      "strength": 0.2,
+      "enabled": true
+    },
+    {
+      "name": "TJFilmStyleKrea2_V2.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Krea2-另类现实alternative_reality_v1p.safetensors",
+      "strength": 0.5,
+      "enabled": true
+    },
+    {
+      "name": "krea2-Cc-MJ-影视柔光.safetensors",
+      "strength": 0.8,
+      "enabled": true
+    },
+    {
+      "name": "krea2-Cc-MJ-风格滤镜.safetensors",
+      "strength": 0.8,
+      "enabled": true
+    }
+  ],
+  "yume": [],
+  "anime_in_real": [
+    {
+      "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+      "strength": 0.9,
+      "enabled": true
+    }
+  ],
+  "c_mjcn": [
+    {
+      "name": "MJCN_Style_000005000.safetensors",
+      "strength": 0.8,
+      "enabled": true
+    },
+    {
+      "name": "TJFilmStyleKrea2_V2.safetensors",
+      "strength": 0.85,
+      "enabled": true
+    },
+    {
+      "name": "krea2-Cc-MJ-影视柔光.safetensors",
+      "strength": 0.8,
+      "enabled": true
+    }
+  ],
+  "absolute_cine": [
+    {
+      "name": "Absolute_Cinema_-_KREA2_epoch_10.safetensors",
+      "strength": 0.6,
+      "enabled": true
+    }
+  ],
+  "k2_chalk": [
+    {
+      "name": "wlop_c1-st4000.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Afterlight_v1.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Krea2Rella_c1-st8000.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "KREA_MIDJ_1.safetensors",
+      "strength": 0.5,
+      "enabled": true
+    },
+    {
+      "name": "z3zz4-k2-5_c1-st6000.safetensors",
+      "strength": 0.55,
+      "enabled": true
+    },
+    {
+      "name": "si_(wooupp)_000001000.safetensors",
+      "strength": 0.6,
+      "enabled": true
+    },
+    {
+      "name": "suoming_krea2_raw_v3.safetensors",
+      "strength": 0.85,
+      "enabled": true
+    }
+  ],
+  "c_k2_hyuki": [
+    {
+      "name": "wlop_c1-st4000.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Afterlight_v1.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Krea2Rella_c1-st8000.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "KREA_MIDJ_1.safetensors",
+      "strength": 0.5,
+      "enabled": true
+    },
+    {
+      "name": "z3zz4-k2-5_c1-st6000.safetensors",
+      "strength": 0.55,
+      "enabled": true
+    },
+    {
+      "name": "si_(wooupp)_000001000.safetensors",
+      "strength": 0.6,
+      "enabled": true
+    },
+    {
+      "name": "绯雪.safetensors",
+      "strength": 0.85,
+      "enabled": true
+    }
+  ],
+  "c_k2_chisa": [
+    {
+      "name": "wlop_c1-st4000.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Afterlight_v1.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "Krea2Rella_c1-st8000.safetensors",
+      "strength": 0.4,
+      "enabled": true
+    },
+    {
+      "name": "KREA_MIDJ_1.safetensors",
+      "strength": 0.5,
+      "enabled": true
+    },
+    {
+      "name": "z3zz4-k2-5_c1-st6000.safetensors",
+      "strength": 0.55,
+      "enabled": true
+    },
+    {
+      "name": "si_(wooupp)_000001000.safetensors",
+      "strength": 0.6,
+      "enabled": true
+    },
+    {
+      "name": "莉莉_v2.safetensors",
+      "strength": 0.85,
+      "enabled": true
+    }
+  ]
+}
